@@ -5,7 +5,11 @@ import * as dotenv from "dotenv";
 dotenv.config();
 
 const SEPOLIA_RPC_URL = process.env.SEPOLIA_RPC_URL || "https://ethereum-sepolia-rpc.publicnode.com";
-const DEPLOYER_PRIVATE_KEY = process.env.DEPLOYER_PRIVATE_KEY || "";
+const DEPLOYER_PRIVATE_KEY = (
+  process.env.DEPLOYER_PRIVATE_KEY ||
+  process.env.SEPOLIA_PRIVATE_KEY ||
+  ""
+).trim();
 const ETHERSCAN_API_KEY = process.env.ETHERSCAN_API_KEY || "";
 const REPORT_GAS = process.env.REPORT_GAS === "true";
 

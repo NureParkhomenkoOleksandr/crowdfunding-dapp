@@ -143,41 +143,68 @@ async function main(): Promise<void> {
     });
   }
 
-  const rawPrivateKey = (process.env.DEPLOYER_PRIVATE_KEY || "").trim();
+  const KNOWN_HARDHAT_ADDRESSES = new Set([
+    "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+    "0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+    "0x3c44cdddb6a900fa2b585dd299e03d12fa4293bc",
+    "0x90f79bf6eb2c4f870365e785982e1f101e93b906"
+  ]);
+
+  const rawPrivateKey = (
+    process.env.DEPLOYER_PRIVATE_KEY ||
+    process.env.SEPOLIA_PRIVATE_KEY ||
+    ""
+  ).trim();
+  const keyVarLabel = process.env.DEPLOYER_PRIVATE_KEY
+    ? "DEPLOYER_PRIVATE_KEY"
+    : process.env.SEPOLIA_PRIVATE_KEY
+      ? "SEPOLIA_PRIVATE_KEY"
+      : "DEPLOYER_PRIVATE_KEY";
   let deployerAddress: string | null = null;
   if (!rawPrivateKey) {
     record({
       section: "ENV",
       name: "DEPLOYER_PRIVATE_KEY",
       status: "FAIL",
-      details: "Not configured.",
+      details: "Not configured (accepts DEPLOYER_PRIVATE_KEY or SEPOLIA_PRIVATE_KEY).",
       action:
-        "Set DEPLOYER_PRIVATE_KEY in .env (0x + 64 hex characters) for a dedicated Sepolia testnet wallet."
+        "Set DEPLOYER_PRIVATE_KEY (or SEPOLIA_PRIVATE_KEY) in .env (0x + 64 hex characters) for a dedicated Sepolia testnet wallet."
     });
   } else if (!PRIVATE_KEY_REGEX.test(rawPrivateKey)) {
     record({
       section: "ENV",
-      name: "DEPLOYER_PRIVATE_KEY",
+      name: keyVarLabel,
       status: "FAIL",
       details: "Invalid format (expected 0x followed by 64 hexadecimal characters).",
-      action: "Fix DEPLOYER_PRIVATE_KEY in .env to strict 0x + 64 hex chars format."
+      action: `Fix ${keyVarLabel} in .env to strict 0x + 64 hex chars format.`
     });
   } else {
     try {
-      deployerAddress = new Wallet(rawPrivateKey).address;
-      record({
-        section: "ENV",
-        name: "DEPLOYER_PRIVATE_KEY",
-        status: "PASS",
-        details: `Valid private key format; derived public deployer address: ${deployerAddress}`
-      });
+      const derived = new Wallet(rawPrivateKey).address;
+      if (KNOWN_HARDHAT_ADDRESSES.has(derived.toLowerCase())) {
+        record({
+          section: "ENV",
+          name: keyVarLabel,
+          status: "FAIL",
+          details: `Derived address ${derived} is a publicly known Hardhat default account — forbidden on Sepolia!`,
+          action: "Use a dedicated private Sepolia testnet wallet instead of a public Hardhat key."
+        });
+      } else {
+        deployerAddress = derived;
+        record({
+          section: "ENV",
+          name: keyVarLabel,
+          status: "PASS",
+          details: `Valid private key format; derived public deployer address: ${deployerAddress}`
+        });
+      }
     } catch {
       record({
         section: "ENV",
-        name: "DEPLOYER_PRIVATE_KEY",
+        name: keyVarLabel,
         status: "FAIL",
-        details: "Could not derive Ethereum wallet from DEPLOYER_PRIVATE_KEY.",
-        action: "Verify DEPLOYER_PRIVATE_KEY in .env is a valid secp256k1 private key."
+        details: `Could not derive Ethereum wallet from ${keyVarLabel}.`,
+        action: `Verify ${keyVarLabel} in .env is a valid secp256k1 private key.`
       });
     }
   }

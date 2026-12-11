@@ -4,12 +4,13 @@
 
 services:
   ipfs:
-    image: ipfs/kubo:v0.32.1
+    image: ipfs/kubo:v0.43.1
+    pull_policy: if_not_present
     container_name: crowdfund-ipfs-kubo
     restart: unless-stopped
     ports:
       - "127.0.0.1:5001:5001"
-      - "127.0.0.1:8080:8080"
+      - "127.0.0.1:8088:8080"
     volumes:
       - ipfs_data:/data/ipfs
     entrypoint:

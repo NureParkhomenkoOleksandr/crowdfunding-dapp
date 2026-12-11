@@ -960,13 +960,23 @@ async function main(): Promise<void> {
     // ------------------------------------------------------------------------
     // 3. Spawn Real Event Indexer + IPFS CIDv1 Gateway (Isolated Temp Storage)
     // ------------------------------------------------------------------------
-    console.log("[e2e] Starting real Event Indexer + IPFS server on 127.0.0.1:4000...");
+    const e2eIpfsMode = (process.env.IPFS_MODE || "local").toLowerCase();
+    const e2eIpfsApiUrl = process.env.IPFS_API_URL || "http://127.0.0.1:5001";
+    const e2eIpfsGatewayUrl =
+      process.env.IPFS_GATEWAY_URL ||
+      (e2eIpfsMode === "kubo" ? "http://127.0.0.1:8080/ipfs" : "http://127.0.0.1:4000/ipfs");
+
+    console.log(
+      `[e2e] Starting real Event Indexer + IPFS server on 127.0.0.1:4000 (IPFS_MODE=${e2eIpfsMode})...`
+    );
     const indexerProc = spawnManagedProcess("indexer", "npx", ["tsx", "indexer/server.ts"], {
       INDEXER_PORT: "4000",
       INDEXER_POLL_INTERVAL_MS: "500",
       INDEXER_RPC_URL: HARDHAT_RPC_URL,
       INDEXER_STATE_FILE: tempIndexerState,
-      IPFS_MODE: "local",
+      IPFS_MODE: e2eIpfsMode,
+      IPFS_API_URL: e2eIpfsApiUrl,
+      IPFS_GATEWAY_URL: e2eIpfsGatewayUrl,
       IPFS_STORE_DIR: tempIpfsStore,
       DEPLOYMENTS_FILE: path.join(ROOT_DIR, "deployments", "localhost.json")
     });
@@ -1919,7 +1929,10 @@ async function main(): Promise<void> {
         note:
           "Automated headless browser verification uses an injected EIP-1193 window.ethereum bridge " +
           "backed by real ethers.Wallet signers for Hardhat local accounts (#0-#3) broadcasting real " +
-          "signed transactions to the live Hardhat node, real Event Indexer, local offline IPFS CIDv1 gateway, " +
+          "signed transactions to the live Hardhat node, real Event Indexer, " +
+          ((process.env.IPFS_MODE || "local").toLowerCase() === "kubo"
+            ? "real IPFS Kubo daemon (IPFS_MODE=kubo), "
+            : "local offline IPFS CIDv1 gateway (IPFS_MODE=local), ") +
           "and real Vite frontend.",
         rpcUrl: HARDHAT_RPC_URL,
         accounts: HARDHAT_ACCOUNTS.map(({ index, label, address }) => ({ index, label, address }))

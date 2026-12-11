@@ -1,5 +1,14 @@
 # Посібник із розгортання та верифікації CrowdFund dApp у мережі Ethereum Sepolia (PZ2-04)
 
+> **Швидкий старт із перевикористанням існуючої інфраструктури ЛР №1–4 (`hybrid-image-storage`):**
+> Якщо на цьому ПК вже виконувалися ЛР №1–4, нові реєстрації на Alchemy, Etherscan чи Pinata **не потрібні**:
+> 1. **Sepolia RPC, Etherscan та тестові гаманці** вже налаштовані у локальному `C:\Users\havch\source\repos\hybrid-image-storage\.env` — вручну перенесіть звідти `SEPOLIA_RPC_URL`, `ETHERSCAN_API_KEY` та `SEPOLIA_PRIVATE_KEY` у `c:\Users\havch\crowdfunding-dapp\.env` (`SEPOLIA_PRIVATE_KEY` підтримується напряму без перейменування!).
+> 2. **MetaMask** вже встановлено у профілі браузера **Google Chrome `Profile 3`**.
+> 3. **Реальний вузол IPFS Kubo `v0.43.1`** уже є на ПК без завантаження:
+>    - нативний `ipfs.exe`: `$env:IPFS_PATH="$PWD\.kubo-repo"; & "C:\Users\havch\source\repos\hybrid-image-storage\runtime\tools\kubo\ipfs.exe" daemon --offline` (шлюз `8088`, API `5001`), або
+>    - Docker Compose: `docker compose -f docker-compose.ipfs.yml up -d` (використовує кешований образ `ipfs/kubo:v0.43.1`, порт шлюзу `8088`).
+>    У `.env` задайте `IPFS_MODE=kubo`, `IPFS_API_URL=http://127.0.0.1:5001`, `IPFS_GATEWAY_URL=http://127.0.0.1:8088/ipfs`.
+
 Цей посібник містить покрокову інструкцію для виконання етапу **PZ2-04** — розгортання трьох виробничих смарт-контрактів (`CreatorRegistry`, `RewardToken`, `Crowdfunding`) у публічній тестовій мережі **Ethereum Sepolia (`chainId: 11155111`)**, верифікації вихідного коду на **Sepolia Etherscan**, налаштування реального IPFS-сховища та підключення індексатора подій і вебінтерфейсу.
 
 > **Важливо:** навчальні вразливі контракти з каталогу `contracts/test/` (`VulnerableCrowdfunding.sol`, `ReentrancyAttacker.sol`, `CrowdfundingBaseline.sol`, `CrowdfundingOpt1.sol`) **ніколи не розгортаються** у Sepolia — скрипт `scripts/deploy.ts` деплоїть виключно три виробничі контракти.

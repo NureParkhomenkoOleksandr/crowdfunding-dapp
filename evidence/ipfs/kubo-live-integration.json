@@ -1,0 +1,23 @@
+{
+  "verifiedAt": "2026-12-11T21:54:36.381Z",
+  "ipfsMode": "kubo",
+  "isRealIpfs": true,
+  "apiUrl": "http://127.0.0.1:5001",
+  "gatewayUrl": "http://127.0.0.1:8088/ipfs",
+  "kuboAgentVersion": "kubo/0.43.1",
+  "kuboPeerId": "12D3KooWNguXuPRr4cqpB9qLng3vYHUus9SNmQCd15RbqMrvRNLP",
+  "connectivity": "Connected to Kubo IPFS node at http://127.0.0.1:5001 (version 0.43.1)",
+  "cid": "bafkreibkremjej6w56t4n3kb3624veecfoc7bjkkquohhrm4pvqcunfzgq",
+  "pinType": "recursive",
+  "sizeBytes": 258,
+  "gatewayFetchVerified": true,
+  "rpcCatFetchVerified": true,
+  "cidv1IntegrityVerified": true,
+  "metadata": {
+    "schemaVersion": "1.0.0",
+    "title": "CrowdFund Live Kubo Integration Campaign",
+    "description": "Verified real IPFS Kubo v0.43.1 content-addressed metadata upload, pinning, and gateway retrieval.",
+    "category": "Infrastructure",
+    "createdAt": "2026-12-11T21:54:36.226Z"
+  }
+}

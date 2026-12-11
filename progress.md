@@ -33,5 +33,8 @@
 - [x] Створено `scripts/preflight-sepolia.ts` (read-only перевірка `.env`, RPC, `chainId === 11155111`, балансу ETH, IPFS та гігієни секретів; dry-run збережено в `evidence/deploy/sepolia-preflight-dryrun.txt`).
 - [x] Створено автономний верифікатор `scripts/verify-sepolia.ts` (читає `deployments/sepolia.json`, верифікує всі 3 контракти на Sepolia Etherscan і зберігає посилання у `evidence/deploy/sepolia-verification.{json,md}`).
 - [x] Створено українську документацію: `docs/sepolia-deployment-guide.md`, `docs/report-materials.md` (усі розділи звіту + відповіді на 8 питань захисту), `docs/defense-demo-guide.md` (покроковий сценарій демонстрації).
-- [ ] Виконати фактичний деплой і верифікацію у Sepolia (очікує заповнення `.env` користувачем і підтвердження запуску `npm run deploy:sepolia`).
-- [ ] Підключити реальний `IPFS_MODE=pinata` або `kubo` на Sepolia та зняти фінальні скріншоти Etherscan і MetaMask.
+- [x] Проведено аудит наявної інфраструктури ЛР №1–4 (`hybrid-image-storage`, Docker Desktop `29.9.1`, кешований образ `ipfs/kubo:v0.43.1`, нативний `ipfs.exe v0.43.1`, Chrome `Profile 3` із MetaMask) без зміни файлів і без копіювання секретів.
+- [x] Проведено реальну живу інтеграційну перевірку з **IPFS Kubo `v0.43.1`** (`npm run verify:kubo` → `evidence/ipfs/kubo-live-integration.{json,txt}`) та повторний повний прогін **Playwright E2E 10/10** із `IPFS_MODE=kubo` (`IPFS: kubo (мережа)` підтверджено на скріншоті `06-indexer-operation-history.png`).
+- [x] Додано підтримку `SEPOLIA_PRIVATE_KEY` (сумісно з `hybrid-image-storage/.env`) + блокування відомих Hardhat-ключів у `scripts/preflight-sepolia.ts`, оновлено `docker-compose.ipfs.yml` на кешований образ `ipfs/kubo:v0.43.1` (порт шлюзу `8088`).
+- [ ] Виконати фактичний деплой і верифікацію у Sepolia (очікує ручного копіювання користувачем `SEPOLIA_RPC_URL`, `ETHERSCAN_API_KEY`, `SEPOLIA_PRIVATE_KEY` у `.env` і підтвердження запуску `npm run deploy:sepolia`).
+- [ ] Зняти фінальні скріншоти Etherscan та інтерактивного MetaMask (`Chrome Profile 3`) після деплою в Sepolia.

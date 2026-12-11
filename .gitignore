@@ -15,8 +15,9 @@ typechain-types/
 /coverage.json
 frontend/dist/
 
-# Local runtime state (IPFS local store, indexer checkpoint)
+# Local runtime state (IPFS local store, Kubo repo, indexer checkpoint)
 .ipfs-store/
+.kubo-repo/
 .indexer-state*.json
 
 # Python / Slither local virtual environment

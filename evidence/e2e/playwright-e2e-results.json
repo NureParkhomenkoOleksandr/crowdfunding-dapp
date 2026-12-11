@@ -1,7 +1,7 @@
 {
   "suite": "CrowdFund dApp Real Browser Playwright E2E Suite",
-  "executedAt": "2026-12-11T19:46:25.469Z",
-  "durationMs": 22086,
+  "executedAt": "2026-12-11T21:55:28.453Z",
+  "durationMs": 26060,
   "browserExecutable": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
   "viewport": {
     "width": 1440,
@@ -9,7 +9,7 @@
   },
   "walletBridge": {
     "type": "EIP-1193 Test Wallet Bridge (real ethers.Wallet signers -> live Hardhat node)",
-    "note": "Automated headless browser verification uses an injected EIP-1193 window.ethereum bridge backed by real ethers.Wallet signers for Hardhat local accounts (#0-#3) broadcasting real signed transactions to the live Hardhat node, real Event Indexer, real IPFS CIDv1 gateway, and real Vite frontend.",
+    "note": "Automated headless browser verification uses an injected EIP-1193 window.ethereum bridge backed by real ethers.Wallet signers for Hardhat local accounts (#0-#3) broadcasting real signed transactions to the live Hardhat node, real Event Indexer, real IPFS Kubo daemon (IPFS_MODE=kubo), and real Vite frontend.",
     "rpcUrl": "http://127.0.0.1:8545",
     "accounts": [
       {
@@ -47,14 +47,14 @@
       "id": "T01",
       "name": "Read-Only Load & Wallet Connection",
       "status": "passed",
-      "durationMs": 955,
+      "durationMs": 1074,
       "details": "Read-only mode verified (0 campaigns, 0 creators, 100 CFR); connected Admin 0xf39F...2266 (9999.9961 ETH), badges: [АдміністраторВкладник]."
     },
     {
       "id": "T02",
       "name": "Wrong-Network Detection & One-Click Switch",
       "status": "passed",
-      "durationMs": 347,
+      "durationMs": 365,
       "details": "Detected Sepolia (0xaa36a7), displayed wrong-network alert, and switched back to Hardhat Local (0x7a69) via #switchNetworkBtn.",
       "screenshot": "evidence/screenshots/01-wrong-network-banner.png"
     },
@@ -62,7 +62,7 @@
       "id": "T03",
       "name": "Admin Registers Creator & Account Switch",
       "status": "passed",
-      "durationMs": 1110,
+      "durationMs": 1201,
       "details": "Registered Лабораторія сонячної енергетики КПІ (0x7099...79C8); tx confirmed ('Реєстрація автора успішно виконано (блок #5).'); switched to Creator #1 with badges [Активний авторВкладник].",
       "screenshot": "evidence/screenshots/02-admin-panel.png"
     },
@@ -70,22 +70,22 @@
       "id": "T04",
       "name": "Campaign Creation with IPFS CID",
       "status": "passed",
-      "durationMs": 693,
-      "details": "Created Campaign #1 with real IPFS CIDv1 (bafkreibeuvej6bhjri6h3q7gocgar6ibjr4z7v56xoyll5tdj73pwu4q5i), goal 1 ETH, duration 10 min; rendered title, category 'Технології', and description from IPFS.",
+      "durationMs": 718,
+      "details": "Created Campaign #1 with real IPFS CIDv1 (bafkreib7cgxv2nho47oexytoci4y5pjueeuapn24rdg57aghp2vmckiffm), goal 1 ETH, duration 10 min; rendered title, category 'Технології', and description from IPFS.",
       "screenshot": "evidence/screenshots/03-campaign-created-ipfs.png"
     },
     {
       "id": "T05",
       "name": "Contribution from Backer Account & Live UI Update",
       "status": "passed",
-      "durationMs": 682,
+      "durationMs": 646,
       "details": "Backer #1 (0x3C44...93BC) contributed 1.5 ETH to Campaign #1; UI live-updated to 1.5 ETH (150.0%), user contribution 1.5 ETH, expected reward 150 CFR."
     },
     {
       "id": "T06",
       "name": "Error Handling on Invalid Transactions (Ukrainian Decoding, No Raw Hex)",
       "status": "passed",
-      "durationMs": 567,
+      "durationMs": 595,
       "details": "Decoded both contract reverts in Ukrainian with zero raw hex: (1) 'Кампанія ще триває: фіналізація можлива лише після настання дедлайну.'; (2) 'Створювати кампанії може лише зареєстрований та активний автор (CREATOR_ROLE).'.",
       "screenshot": "evidence/screenshots/04-error-decoding-uk.png"
     },
@@ -93,14 +93,14 @@
       "id": "T07",
       "name": "Finalize Successful, Creator Pull Payout & Backer CFR Reward Claim",
       "status": "passed",
-      "durationMs": 2020,
+      "durationMs": 2487,
       "details": "Campaign #1 finalized -> Успішна -> Creator #1 pulled +1.4999 ETH (state Виплачено) -> Backer #1 (0x3C44...93BC) claimed CFR reward (0 CFR -> 150 CFR)."
     },
     {
       "id": "T08",
       "name": "Failed Campaign & Pull Refund",
       "status": "passed",
-      "durationMs": 2830,
+      "durationMs": 3213,
       "details": "Campaign #2 (5 ETH goal, 0.5 ETH raised) finalized -> Провалена; Backer #2 (0x90F7...b906) claimed pull refund (+0.5000 ETH), contribution reset to 0 ETH.",
       "screenshot": "evidence/screenshots/05-campaigns-paidout-and-failed.png"
     },
@@ -108,15 +108,15 @@
       "id": "T09",
       "name": "Emergency Pause & Unpause",
       "status": "passed",
-      "durationMs": 810,
+      "durationMs": 817,
       "details": "Admin #0 paused Crowdfunding (#pausedBanner visible, status 'На паузі') and unpaused it (#pausedBanner hidden, status 'Активний')."
     },
     {
       "id": "T10",
       "name": "Event Indexer Operation History & Filtering",
       "status": "passed",
-      "durationMs": 511,
-      "details": "Indexer online ('Індексатор активний (блок #16 • IPFS: local (офлайн CIDv1))'); verified 13 indexed events with real formatted timestamps; filtering by Campaign #1 narrowed to 5 rows while preserving totalIndexed=13.",
+      "durationMs": 1060,
+      "details": "Indexer online ('Індексатор активний (блок #18 • IPFS: kubo (мережа))'); verified 13 indexed events with real formatted timestamps; filtering by Campaign #1 narrowed to 5 rows while preserving totalIndexed=13.",
       "screenshot": "evidence/screenshots/06-indexer-operation-history.png"
     }
   ],

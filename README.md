@@ -46,7 +46,10 @@ npm run gas:benchmark
 # 7. Статичний аналіз Slither
 npm run slither
 
-# 8. Автоматизовані браузерні E2E-тести (Playwright + жива нода Hardhat + індексатор + Vite, 10 сценаріїв)
+# 8. Жива перевірка інтеграції з реальним IPFS Kubo (після запуску Kubo на 5001/8088)
+npm run verify:kubo
+
+# 9. Автоматизовані браузерні E2E-тести (Playwright + жива нода Hardhat + індексатор + Vite, 10 сценаріїв)
 npm run test:e2e:browser
 ```
 
