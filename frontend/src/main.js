@@ -961,7 +961,23 @@ function renderCampaignsGrid() {
     return;
   }
 
+  // Preserve user-typed contribution amounts across event-driven re-renders
+  const savedAmounts = new Map();
+  dom.campaignsGrid.querySelectorAll("[data-contribute-input]").forEach((input) => {
+    const cid = input.getAttribute("data-contribute-input");
+    if (cid && input.value) {
+      savedAmounts.set(cid, input.value);
+    }
+  });
+
   dom.campaignsGrid.innerHTML = state.campaigns.map(renderCampaignCard).join("");
+
+  savedAmounts.forEach((val, cid) => {
+    const input = dom.campaignsGrid.querySelector(`[data-contribute-input="${cid}"]`);
+    if (input) {
+      input.value = val;
+    }
+  });
 }
 
 function renderCampaignCard(c) {
@@ -1379,8 +1395,10 @@ async function loadOperationHistory() {
     const health = await fetchIndexerHealth();
     dom.indexerHealthBadge.className = "pill pill-ok";
     const syncedBlock = health.lastSyncedBlock ?? health.syncedBlock ?? "—";
-    const ipfsMode = health.ipfsMode ? ` • IPFS: ${health.ipfsMode}` : "";
-    dom.indexerHealthText.textContent = `Індексатор активний (блок #${syncedBlock}${ipfsMode})`;
+    const ipfsSuffix = health.ipfsMode
+      ? ` • IPFS: ${health.ipfsMode} (${health.ipfsIsReal ? "мережа" : "офлайн CIDv1"})`
+      : "";
+    dom.indexerHealthText.textContent = `Індексатор активний (блок #${syncedBlock}${ipfsSuffix})`;
   } catch {
     dom.indexerHealthBadge.className = "pill pill-error";
     dom.indexerHealthText.textContent = `Індексатор офлайн (${INDEXER_URL})`;

@@ -1,0 +1,48 @@
+============================================================================
+CrowdFund dApp — Playwright Real Browser E2E Test Report
+============================================================================
+Executed At:        2026-12-11T19:46:25.469Z
+Duration:           22.09s
+Browser Executable: C:\Program Files\Google\Chrome\Application\chrome.exe
+Viewport:           1440x1100
+Wallet Bridge:      EIP-1193 Test Wallet Bridge (real ethers.Wallet signers -> live Hardhat node)
+Note:               Automated headless browser verification uses an injected EIP-1193 window.ethereum bridge backed by real ethers.Wallet signers for Hardhat local accounts (#0-#3) broadcasting real signed transactions to the live Hardhat node, real Event Indexer, real IPFS CIDv1 gateway, and real Vite frontend.
+Overall Status:     PASSED (10/10 passed)
+Page Errors:        0
+Console Errors:     0
+
+Test Accounts (Real Hardhat Localhost Node, chainId 31337):
+  #0 Admin #0 (Deployer / Pauser): 0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266
+  #1 Creator #1: 0x70997970C51812dc3A010C7d01b50e0d17dc79C8
+  #2 Backer #1: 0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC
+  #3 Backer #2: 0x90F79bf6EB2c4f870365E785982E1f101E93b906
+
+Scenario Results:
+----------------------------------------------------------------------------
+[PASS] T01 — Read-Only Load & Wallet Connection (955 ms)
+       Details: Read-only mode verified (0 campaigns, 0 creators, 100 CFR); connected Admin 0xf39F...2266 (9999.9961 ETH), badges: [АдміністраторВкладник].
+[PASS] T02 — Wrong-Network Detection & One-Click Switch (347 ms)
+       Details: Detected Sepolia (0xaa36a7), displayed wrong-network alert, and switched back to Hardhat Local (0x7a69) via #switchNetworkBtn.
+       Screenshot: evidence/screenshots/01-wrong-network-banner.png
+[PASS] T03 — Admin Registers Creator & Account Switch (1110 ms)
+       Details: Registered Лабораторія сонячної енергетики КПІ (0x7099...79C8); tx confirmed ('Реєстрація автора успішно виконано (блок #5).'); switched to Creator #1 with badges [Активний авторВкладник].
+       Screenshot: evidence/screenshots/02-admin-panel.png
+[PASS] T04 — Campaign Creation with IPFS CID (693 ms)
+       Details: Created Campaign #1 with real IPFS CIDv1 (bafkreibeuvej6bhjri6h3q7gocgar6ibjr4z7v56xoyll5tdj73pwu4q5i), goal 1 ETH, duration 10 min; rendered title, category 'Технології', and description from IPFS.
+       Screenshot: evidence/screenshots/03-campaign-created-ipfs.png
+[PASS] T05 — Contribution from Backer Account & Live UI Update (682 ms)
+       Details: Backer #1 (0x3C44...93BC) contributed 1.5 ETH to Campaign #1; UI live-updated to 1.5 ETH (150.0%), user contribution 1.5 ETH, expected reward 150 CFR.
+[PASS] T06 — Error Handling on Invalid Transactions (Ukrainian Decoding, No Raw Hex) (567 ms)
+       Details: Decoded both contract reverts in Ukrainian with zero raw hex: (1) 'Кампанія ще триває: фіналізація можлива лише після настання дедлайну.'; (2) 'Створювати кампанії може лише зареєстрований та активний автор (CREATOR_ROLE).'.
+       Screenshot: evidence/screenshots/04-error-decoding-uk.png
+[PASS] T07 — Finalize Successful, Creator Pull Payout & Backer CFR Reward Claim (2020 ms)
+       Details: Campaign #1 finalized -> Успішна -> Creator #1 pulled +1.4999 ETH (state Виплачено) -> Backer #1 (0x3C44...93BC) claimed CFR reward (0 CFR -> 150 CFR).
+[PASS] T08 — Failed Campaign & Pull Refund (2830 ms)
+       Details: Campaign #2 (5 ETH goal, 0.5 ETH raised) finalized -> Провалена; Backer #2 (0x90F7...b906) claimed pull refund (+0.5000 ETH), contribution reset to 0 ETH.
+       Screenshot: evidence/screenshots/05-campaigns-paidout-and-failed.png
+[PASS] T09 — Emergency Pause & Unpause (810 ms)
+       Details: Admin #0 paused Crowdfunding (#pausedBanner visible, status 'На паузі') and unpaused it (#pausedBanner hidden, status 'Активний').
+[PASS] T10 — Event Indexer Operation History & Filtering (511 ms)
+       Details: Indexer online ('Індексатор активний (блок #16 • IPFS: local (офлайн CIDv1))'); verified 13 indexed events with real formatted timestamps; filtering by Campaign #1 narrowed to 5 rows while preserving totalIndexed=13.
+       Screenshot: evidence/screenshots/06-indexer-operation-history.png
+============================================================================

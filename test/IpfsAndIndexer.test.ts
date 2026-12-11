@@ -7,6 +7,7 @@ import * as path from "path";
 import {
   computeCidV1,
   verifyCid,
+  isRealIpfsMode,
   IpfsService,
   IpfsIntegrityError,
   IpfsNotFoundError,
@@ -104,6 +105,72 @@ describe("Additional Tasks: IPFS Metadata & Event Indexer", function () {
         validationFailed = err instanceof IpfsValidationError;
       }
       expect(validationFailed).to.equal(true);
+    });
+
+    it("distinguishes real IPFS modes (kubo/pinata) from offline local store and supports gateway fallbacks", async function () {
+      expect(isRealIpfsMode("local")).to.equal(false);
+      expect(isRealIpfsMode("kubo")).to.equal(true);
+      expect(isRealIpfsMode("pinata")).to.equal(true);
+
+      const storeDir = path.join(tmpDir, "ipfs-check");
+      const localIpfs = new IpfsService({ mode: "local", storeDir });
+      expect(localIpfs.isRealIpfs()).to.equal(false);
+      const localConn = await localIpfs.checkConnectivity();
+      expect(localConn.ok).to.equal(true);
+      expect(localConn.isRealIpfs).to.equal(false);
+
+      // Verify Pinata multi-gateway fallback and Kubo /api/v0/cat fallback with controlled fetch stub
+      const sampleJson = JSON.stringify({
+        schemaVersion: "1.0.0",
+        title: "Real IPFS Campaign",
+        description: "Verified via public gateway fallback",
+        category: "Infrastructure",
+        createdAt: "2026-12-11T19:00:00.000Z"
+      });
+      const sampleCid = computeCidV1(sampleJson);
+      const origFetch = globalThis.fetch;
+
+      try {
+        // 1. Pinata: primary gateway returns 429 -> fallback to ipfs.io succeeds
+        const pinataCalls: string[] = [];
+        globalThis.fetch = (async (input: string | URL | Request) => {
+          const url = String(input);
+          pinataCalls.push(url);
+          if (url.includes("gateway.pinata.cloud")) {
+            return new Response("Too Many Requests", { status: 429 });
+          }
+          return new Response(sampleJson, { status: 200 });
+        }) as typeof fetch;
+
+        const pinataIpfs = new IpfsService({ mode: "pinata", pinataJwt: "test-jwt" });
+        expect(pinataIpfs.isRealIpfs()).to.equal(true);
+        const fetchedPinata = await pinataIpfs.fetchMetadata(sampleCid);
+        expect(fetchedPinata.title).to.equal("Real IPFS Campaign");
+        expect(pinataCalls.length).to.equal(2);
+        expect(pinataCalls[1]).to.include("https://ipfs.io/ipfs/");
+
+        // 2. Kubo: gateway fails -> fallback to POST /api/v0/cat succeeds
+        const kuboCalls: string[] = [];
+        globalThis.fetch = (async (input: string | URL | Request) => {
+          const url = String(input);
+          kuboCalls.push(url);
+          if (url.includes("/ipfs/")) {
+            throw new Error("ECONNREFUSED");
+          }
+          return new Response(sampleJson, { status: 200 });
+        }) as typeof fetch;
+
+        const kuboIpfs = new IpfsService({
+          mode: "kubo",
+          apiUrl: "http://127.0.0.1:5001",
+          gatewayUrl: "http://127.0.0.1:8080/ipfs"
+        });
+        const fetchedKubo = await kuboIpfs.fetchMetadata(sampleCid);
+        expect(fetchedKubo.title).to.equal("Real IPFS Campaign");
+        expect(kuboCalls[1]).to.include("/api/v0/cat?arg=");
+      } finally {
+        globalThis.fetch = origFetch;
+      }
     });
   });
 
