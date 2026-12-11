@@ -13,16 +13,25 @@
 - [x] **Infrastructure Agent**: реалізовано `ipfs/ipfsService.ts`, `indexer/eventIndexer.ts`, `indexer/server.ts`, `scripts/deploy.ts`, `scripts/demo-local.ts`, `scripts/gas-benchmark.ts`.
 - [x] **Frontend Agent**: реалізовано `frontend/index.html`, `frontend/src/style.css`, `frontend/src/config.js`, `frontend/src/errors.js`, `frontend/src/api.js`, `frontend/src/main.js` (успішний `vite build`).
 - [x] **Security & QA Agent**: реалізовано 47 тестів смарт-контрактів та атаки (`test/CreatorRegistry.test.ts`, `test/RewardToken.test.ts`, `test/Crowdfunding.test.ts`, `test/ReentrancyAttack.test.ts`).
+- [x] Виконано коміт етапу PZ2-02 (`11d9e9c`).
 
-## Етап PZ2-03 — Інтеграція, тестування та безпека
+## Етап PZ2-03 — Інтеграція, тестування, безпека та розширена браузерна перевірка
 - [x] Виправлено колізію імені `ReentrancyAttacker.target` -> `victimContract` для чистої компіляції TypeChain (`npx tsc --noEmit` — 0 помилок).
-- [x] Додано `test/IpfsAndIndexer.test.ts` (4 тести для IPFS CIDv1 та індексатора подій).
-- [x] Запущено повний набір тестів: **51/51 пройшли** (`evidence/tests/test-results.txt`).
+- [x] Додано `test/IpfsAndIndexer.test.ts` (5 тестів для IPFS CIDv1, реальних режимів `kubo`/`pinata` та індексатора подій).
+- [x] Запущено повний набір тестів: **52/52 пройшли** (`evidence/tests/test-results.txt`).
 - [x] Виконано аналіз покриття `solidity-coverage`: **100.00% Lines, 100.00% Stmts, 100.00% Funcs, 98.81% Branches** (`evidence/coverage/coverage-report.txt`).
 - [x] Проведено реальний запуск **Slither 0.11.6**: 0 High / 0 Medium / 0 Reentrancy на виробничих контрактах; підтверджено виявлення `reentrancy-eth` на `VulnerableCrowdfunding.sol` (`evidence/slither/`).
 - [x] Зібрано газовий звіт та відтворюваний бенчмарк двох оптимізацій «до і після» (`evidence/gas/`).
-- [x] Проведено повний локальний E2E-сценарій на живій ноді Hardhat (`localhost:8545`) від 4 акаунтів (Admin, Creator, Backer 1, Backer 2) + живий індексатор (`localhost:4000`) + IPFS-шлюз + вебінтерфейс (`localhost:5173`) та знято реальний скріншот (`evidence/screenshots/ui-campaigns-live.png`).
-- [x] Проведено незалежний аудит (`Independent Reviewer`), виправлено обидва знайдені зауваження інтеграції фронтенду (`blockTimestamp`, `totalIndexed`) та мінорні зауваження, виконано фінальну верифікацію та коміт локального релізу.
+- [x] Проведено повний локальний CLI E2E-сценарій від 4 акаунтів (`evidence/e2e/demo-local.txt`, `local-e2e-summary.json`).
+- [x] Проведено незалежний аудит (`f2bf40f`, `b21c662`) та виправлено невідповідність полів індексатора у фронтенді (`blockTimestamp`, `totalIndexed`).
+- [x] Реалізовано та виконано автоматизовані браузерні E2E-тести **Playwright (`e2e/frontend.e2e.ts`)**: **10/10 сценаріїв пройдено** (`pageErrors = 0`, `consoleErrors = 0`), виявлено і виправлено реальний UX-баг скидання поля суми внеску під час event-driven перерендеру у `frontend/src/main.js`, знято 6 реальних скріншотів у `evidence/screenshots/01..06*.png`.
 
-## Етап PZ2-04 — Публічне розгортання (Sepolia)
-- [ ] Очікує надання користувачем тестового ключа (`DEPLOYER_PRIVATE_KEY`), `ETHERSCAN_API_KEY`, RPC-конфігурації та тестового Sepolia ETH (після погодження).
+## Етап PZ2-04 (Підготовка) та PZ2-05 (Матеріали звіту і захисту)
+- [x] Проведено чесний аудит IPFS і посилено реальні режими `kubo` (fallback `/api/v0/cat` + `docker-compose.ipfs.yml`) та `pinata` (multi-gateway fallback `pinata -> ipfs.io -> dweb.link` + `checkConnectivity()`), додано прозору індикацію `ipfsIsReal` у `/health` та UI.
+- [x] Підтверджено сумісність `@nomicfoundation/hardhat-verify 2.1.4` з Etherscan API V2 (`apiKey: string`).
+- [x] Виправлено `scripts/deploy.ts` (персистентне збереження профілю deployer у IPFS, експорт `txHashes` та `constructorArgs`, захист від Mainnet `chainId === 1`).
+- [x] Створено `scripts/preflight-sepolia.ts` (read-only перевірка `.env`, RPC, `chainId === 11155111`, балансу ETH, IPFS та гігієни секретів; dry-run збережено в `evidence/deploy/sepolia-preflight-dryrun.txt`).
+- [x] Створено автономний верифікатор `scripts/verify-sepolia.ts` (читає `deployments/sepolia.json`, верифікує всі 3 контракти на Sepolia Etherscan і зберігає посилання у `evidence/deploy/sepolia-verification.{json,md}`).
+- [x] Створено українську документацію: `docs/sepolia-deployment-guide.md`, `docs/report-materials.md` (усі розділи звіту + відповіді на 8 питань захисту), `docs/defense-demo-guide.md` (покроковий сценарій демонстрації).
+- [ ] Виконати фактичний деплой і верифікацію у Sepolia (очікує заповнення `.env` користувачем і підтвердження запуску `npm run deploy:sepolia`).
+- [ ] Підключити реальний `IPFS_MODE=pinata` або `kubo` на Sepolia та зняти фінальні скріншоти Etherscan і MetaMask.

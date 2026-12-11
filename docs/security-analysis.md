@@ -31,7 +31,7 @@
 
 ## 3. Тестування та покриття коду
 
-- **Загальна кількість автоматичних тестів:** **51 тест** (`test/CreatorRegistry.test.ts` — 13, `test/RewardToken.test.ts` — 8, `test/Crowdfunding.test.ts` — 24, `test/ReentrancyAttack.test.ts` — 2, `test/IpfsAndIndexer.test.ts` — 4). Усі **51/51 пройшли** (`evidence/tests/test-results.txt`).
+- **Загальна кількість автоматичних тестів:** **52 тести** (`test/CreatorRegistry.test.ts` — 13, `test/RewardToken.test.ts` — 8, `test/Crowdfunding.test.ts` — 24, `test/ReentrancyAttack.test.ts` — 2, `test/IpfsAndIndexer.test.ts` — 5) + **10 браузерних E2E-сценаріїв Playwright** (`e2e/frontend.e2e.ts`). Усі **52/52** та **10/10** пройшли (`evidence/tests/test-results.txt`, `evidence/e2e/playwright-e2e-results.txt`).
 - **Звіт `solidity-coverage` v0.8.17** (`evidence/coverage/coverage-report.txt`):
 
 | Контракт | % Stmts | % Branch | % Funcs | % Lines | Непокриті рядки |

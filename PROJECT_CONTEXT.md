@@ -41,20 +41,25 @@
 - **`ReentrancyAttacker.sol`** — контракт-атакувальник для локального тесту успішної атаки на вразливу версію та відбитої атаки на виправлену версію.
 
 ## 4. Інфраструктура додаткових завдань
-- **`ipfs/`**: детермінований розрахунок специфікаційного IPFS CIDv1 (`bafkrei...`, raw codec + SHA-256 multihash + base32), підтримка режимів `local` (контентно-адресоване сховище `.ipfs-store/`), `kubo` (локальний IPFS daemon), `pinata` (Pinata REST API).
-- **`indexer/`**: мінімальний HTTP-сервіс на Node.js/TypeScript, що індексує історичні та нові події трьох контрактів із дедуплікацією за `${txHash}:${logIndex}` без зайвої СУБД (in-memory + JSON-чекпоінт) та віддає API `/api/events`, `/api/ipfs`, `/ipfs/:cid`, `/health`.
+- **`ipfs/`**: детермінований розрахунок специфікаційного IPFS CIDv1 (`bafkrei...`, raw codec + SHA-256 multihash + base32), підтримка реальних режимів `pinata` (Pinata REST API + multi-gateway fallback `gateway.pinata.cloud` -> `ipfs.io` -> `dweb.link`) і `kubo` (локальний IPFS Kubo через `docker-compose.ipfs.yml` + `/api/v0/cat` fallback), а також офлайн-режиму `local` (`.ipfs-store/`) виключно для локального тестування без мережі.
+- **`indexer/`**: мінімальний HTTP-сервіс на Node.js/TypeScript, що індексує історичні та нові події трьох контрактів із дедуплікацією за `${txHash}:${logIndex}` без зайвої СУБД (in-memory + JSON-чекпоінт) та віддає API `/api/events`, `/api/ipfs`, `/ipfs/:cid`, `/health` (з полем `ipfsIsReal`).
 
-## 5. Команди запуску (оновлюються після налаштування `package.json`)
+## 5. Команди запуску
 - `npm run compile` — компіляція смарт-контрактів
-- `npm test` — запуск усіх автоматичних тестів
+- `npm test` — запуск 52 модульних та інтеграційних тестів
 - `npm run coverage` — звіт про покриття рядків та гілок
 - `npm run gas-report` — газовий звіт по функціях
+- `npm run gas:benchmark` — відтворюваний бенчмарк оптимізацій «до і після»
+- `npm run slither` — статичний аналіз виробничих контрактів
+- `npm run test:e2e:browser` — автоматизований браузерний E2E-набір Playwright (10 сценаріїв у Chrome)
 - `npm run node` — запуск локальної мережі Hardhat
-- `npm run deploy:local` — розгортання у локальній мережі з експортом конфігурації для фронтенду та індексатора
+- `npm run deploy:local` — локальне розгортання з експортом конфігурації
+- `npm run preflight:sepolia` — read-only перевірка готовності до розгортання в Sepolia
+- `npm run deploy:sepolia` — розгортання виробничих контрактів у Sepolia
+- `npm run verify:sepolia` — автономна верифікація в Sepolia Etherscan V2
 - `npm run indexer` — запуск індексатора подій та IPFS-шлюзу
 - `npm run frontend:dev` — запуск вебінтерфейсу Vite
-- `npm run demo:local` — автоматизований локальний E2E-сценарій від двох акаунтів
-- `npm run slither` — статичний аналіз виробничих контрактів
+- `npm run demo:local` — консольний локальний E2E-сценарій від 4 акаунтів
 
 ## 6. Прийняті обмеження
 - Не виконувати транзакцій у Ethereum Mainnet.
