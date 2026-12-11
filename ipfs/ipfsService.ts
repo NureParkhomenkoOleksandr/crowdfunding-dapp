@@ -2,7 +2,20 @@ import * as crypto from "node:crypto";
 import * as fs from "node:fs";
 import * as path from "node:path";
 
+/**
+ * Supported IPFS storage modes:
+ * - `"local"`: offline content-addressed CIDv1 store on disk for local testing (NOT a live IPFS node/network).
+ * - `"kubo"`: real IPFS Kubo daemon via HTTP RPC API & gateway.
+ * - `"pinata"`: real public IPFS network via Pinata Pinning API & gateways.
+ */
 export type IpfsMode = "local" | "kubo" | "pinata";
+
+export interface IpfsConnectivityResult {
+  ok: boolean;
+  mode: IpfsMode;
+  isRealIpfs: boolean;
+  details: string;
+}
 
 export interface CampaignMetadataInput {
   title: string;
@@ -221,6 +234,29 @@ export function getIpfsConfig(overrides?: Partial<IpfsConfig>): IpfsConfig {
   };
 }
 
+/**
+ * Returns true when backed by a real IPFS daemon or pinning network ("kubo" or "pinata").
+ * Returns false for "local", which is an offline content-addressed CIDv1 store for local testing,
+ * NOT a live IPFS node or network.
+ */
+export function isRealIpfsMode(mode?: IpfsMode): boolean {
+  const resolvedMode = mode ?? getIpfsConfig().mode;
+  return resolvedMode === "kubo" || resolvedMode === "pinata";
+}
+
+/**
+ * Verifies strict CIDv1 raw-codec (bafkrei...) integrity by recomputing SHA-256 CIDv1.
+ * Valid dag-pb CIDs returned by Pinata/Kubo (bafy... or Qm...) are accepted without false mismatch errors.
+ */
+function verifyRawCidIntegrity(cid: string, raw: string): void {
+  if (cid.startsWith("bafkrei")) {
+    const computed = computeCidV1(raw);
+    if (computed !== cid) {
+      throw new IpfsIntegrityError(cid, computed);
+    }
+  }
+}
+
 export class IpfsService {
   private readonly config: IpfsConfig;
 
@@ -232,15 +268,136 @@ export class IpfsService {
     return this.config.mode;
   }
 
+  public isRealIpfs(): boolean {
+    return isRealIpfsMode(this.config.mode);
+  }
+
   public getConfig(): IpfsConfig {
     return { ...this.config };
   }
 
+  public getGatewayBaseUrl(): string {
+    return this.config.mode === "pinata" ? this.config.pinataGatewayUrl : this.config.gatewayUrl;
+  }
+
   public getGatewayUrl(cid: string): string {
     const safeCid = validateCidFormat(cid);
-    const base =
-      this.config.mode === "pinata" ? this.config.pinataGatewayUrl : this.config.gatewayUrl;
-    return `${base}/${safeCid}`;
+    return `${this.getGatewayBaseUrl()}/${safeCid}`;
+  }
+
+  public async checkConnectivity(): Promise<IpfsConnectivityResult> {
+    const mode = this.config.mode;
+
+    if (mode === "local") {
+      try {
+        fs.mkdirSync(this.config.storeDir, { recursive: true });
+        const probeFile = path.join(
+          this.config.storeDir,
+          `.connectivity-probe-${process.pid}-${Date.now()}`
+        );
+        fs.writeFileSync(probeFile, "ok", "utf8");
+        fs.rmSync(probeFile, { force: true });
+        return {
+          ok: true,
+          mode: "local",
+          isRealIpfs: false,
+          details: "Local offline CIDv1 store (not connected to a live IPFS daemon/network)"
+        };
+      } catch (err) {
+        const message = err instanceof Error ? err.message : String(err);
+        return {
+          ok: false,
+          mode: "local",
+          isRealIpfs: false,
+          details: `Local offline CIDv1 store directory is not writable (${this.config.storeDir}): ${message}`
+        };
+      }
+    }
+
+    if (mode === "kubo") {
+      const endpoint = `${this.config.apiUrl}/api/v0/version`;
+      try {
+        const response = await fetch(endpoint, {
+          method: "POST",
+          signal: AbortSignal.timeout(5_000)
+        });
+        if (!response.ok) {
+          const text = await response.text().catch(() => "");
+          return {
+            ok: false,
+            mode: "kubo",
+            isRealIpfs: true,
+            details: `Kubo RPC responded with HTTP ${response.status} at ${endpoint}${
+              text ? `: ${text.slice(0, 160)}` : ""
+            }`
+          };
+        }
+        const data = (await response.json()) as { Version?: string };
+        const version = data.Version || "unknown";
+        return {
+          ok: true,
+          mode: "kubo",
+          isRealIpfs: true,
+          details: `Connected to Kubo IPFS node at ${this.config.apiUrl} (version ${version})`
+        };
+      } catch (err) {
+        const message = err instanceof Error ? err.message : String(err);
+        return {
+          ok: false,
+          mode: "kubo",
+          isRealIpfs: true,
+          details: `Cannot reach Kubo IPFS RPC at ${endpoint}: ${message}`
+        };
+      }
+    }
+
+    // mode === "pinata"
+    if (!this.config.pinataJwt) {
+      return {
+        ok: false,
+        mode: "pinata",
+        isRealIpfs: true,
+        details: "PINATA_JWT environment variable is required when IPFS_MODE=pinata"
+      };
+    }
+
+    const endpoint = "https://api.pinata.cloud/data/testAuthentication";
+    try {
+      const response = await fetch(endpoint, {
+        method: "GET",
+        headers: {
+          Authorization: `Bearer ${this.config.pinataJwt}`,
+          Accept: "application/json"
+        },
+        signal: AbortSignal.timeout(8_000)
+      });
+
+      if (!response.ok) {
+        return {
+          ok: false,
+          mode: "pinata",
+          isRealIpfs: true,
+          details: `Pinata authentication failed (HTTP ${response.status})`
+        };
+      }
+
+      const data = (await response.json().catch(() => ({}))) as { message?: string };
+      const authMessage = data.message || "Authenticated";
+      return {
+        ok: true,
+        mode: "pinata",
+        isRealIpfs: true,
+        details: `Pinata API authenticated: ${authMessage}`
+      };
+    } catch (err) {
+      const message = err instanceof Error ? err.message : String(err);
+      return {
+        ok: false,
+        mode: "pinata",
+        isRealIpfs: true,
+        details: `Failed to reach Pinata API: ${message}`
+      };
+    }
   }
 
   public async uploadMetadata(input: CampaignMetadataInput): Promise<IpfsUploadResult> {
@@ -280,36 +437,138 @@ export class IpfsService {
         throw new IpfsNotFoundError(safeCid);
       }
       const raw = fs.readFileSync(filePath, "utf8");
-      if (safeCid.startsWith("bafkrei")) {
-        const computed = computeCidV1(raw);
-        if (computed !== safeCid) {
-          throw new IpfsIntegrityError(safeCid, computed);
-        }
-      }
+      verifyRawCidIntegrity(safeCid, raw);
       return raw;
     }
 
-    const url = this.getGatewayUrl(safeCid);
-    const response = await fetch(url, {
-      method: "GET",
-      headers: { Accept: "application/json, text/plain" }
-    });
-
-    if (response.status === 404) {
-      throw new IpfsNotFoundError(safeCid);
-    }
-    if (!response.ok) {
-      throw new Error(`IPFS gateway request failed (${response.status}) for ${url}`);
+    if (this.config.mode === "kubo") {
+      return this.fetchFromKubo(safeCid);
     }
 
-    const raw = await response.text();
-    if (safeCid.startsWith("bafkrei")) {
-      const computed = computeCidV1(raw);
-      if (computed !== safeCid) {
-        throw new IpfsIntegrityError(safeCid, computed);
+    return this.fetchFromPinata(safeCid);
+  }
+
+  private async fetchFromKubo(safeCid: string): Promise<string> {
+    const gatewayUrl = `${this.config.gatewayUrl}/${safeCid}`;
+    let gatewayError = "";
+    let gatewayNotFound = false;
+
+    try {
+      const response = await fetch(gatewayUrl, {
+        method: "GET",
+        headers: { Accept: "application/json, text/plain" },
+        signal: AbortSignal.timeout(10_000)
+      });
+
+      if (response.status === 200) {
+        const raw = await response.text();
+        verifyRawCidIntegrity(safeCid, raw);
+        return raw;
+      }
+
+      if (response.status === 404) {
+        gatewayNotFound = true;
+      }
+      gatewayError = `HTTP ${response.status}`;
+    } catch (err) {
+      gatewayError = err instanceof Error ? err.message : String(err);
+    }
+
+    const rpcUrl = `${this.config.apiUrl}/api/v0/cat?arg=${encodeURIComponent(safeCid)}`;
+    try {
+      const rpcResponse = await fetch(rpcUrl, {
+        method: "POST",
+        signal: AbortSignal.timeout(15_000)
+      });
+
+      if (rpcResponse.status === 200) {
+        const raw = await rpcResponse.text();
+        verifyRawCidIntegrity(safeCid, raw);
+        return raw;
+      }
+
+      const rpcBody = await rpcResponse.text().catch(() => "");
+      const lowerBody = rpcBody.toLowerCase();
+      if (
+        rpcResponse.status === 404 ||
+        lowerBody.includes("not found") ||
+        lowerBody.includes("no link named")
+      ) {
+        throw new IpfsNotFoundError(safeCid);
+      }
+
+      throw new Error(
+        `Kubo fetch failed for ${safeCid} (gateway ${gatewayUrl}: ${gatewayError}; RPC ${rpcUrl}: HTTP ${rpcResponse.status})`
+      );
+    } catch (err) {
+      if (err instanceof IpfsNotFoundError || err instanceof IpfsIntegrityError) {
+        throw err;
+      }
+      if (gatewayNotFound) {
+        throw new IpfsNotFoundError(safeCid);
+      }
+      const rpcError = err instanceof Error ? err.message : String(err);
+      throw new Error(
+        `Kubo fetch failed for ${safeCid} (gateway ${gatewayUrl}: ${gatewayError}; RPC fallback: ${rpcError})`
+      );
+    }
+  }
+
+  private async fetchFromPinata(safeCid: string): Promise<string> {
+    const primaryUrl = `${this.config.pinataGatewayUrl}/${safeCid}`;
+    const fallbackBases = ["https://ipfs.io/ipfs", "https://dweb.link/ipfs"];
+    const candidateUrls = [primaryUrl];
+    for (const base of fallbackBases) {
+      const candidate = `${base}/${safeCid}`;
+      if (!candidateUrls.includes(candidate)) {
+        candidateUrls.push(candidate);
       }
     }
-    return raw;
+
+    const errors: string[] = [];
+    let anyNotFound = false;
+
+    for (let i = 0; i < candidateUrls.length; i += 1) {
+      const url = candidateUrls[i];
+      const isPrimary = i === 0;
+      try {
+        const response = await fetch(url, {
+          method: "GET",
+          headers: { Accept: "application/json, text/plain" },
+          signal: AbortSignal.timeout(15_000)
+        });
+
+        if (response.ok) {
+          const raw = await response.text();
+          verifyRawCidIntegrity(safeCid, raw);
+          return raw;
+        }
+
+        if (response.status === 404) {
+          if (isPrimary) {
+            throw new IpfsNotFoundError(safeCid);
+          }
+          anyNotFound = true;
+          errors.push(`${url}: HTTP 404`);
+          continue;
+        }
+
+        // Non-404 error or 429 rate-limit -> fall back sequentially to public IPFS gateways
+        errors.push(`${url}: HTTP ${response.status}`);
+      } catch (err) {
+        if (err instanceof IpfsNotFoundError || err instanceof IpfsIntegrityError) {
+          throw err;
+        }
+        const message = err instanceof Error ? err.message : String(err);
+        errors.push(`${url}: ${message}`);
+      }
+    }
+
+    if (anyNotFound) {
+      throw new IpfsNotFoundError(safeCid);
+    }
+
+    throw new Error(`IPFS Pinata/public gateway fetch failed for ${safeCid}: ${errors.join("; ")}`);
   }
 
   public async fetchMetadata(cid: string): Promise<CampaignMetadata> {
@@ -336,7 +595,8 @@ export class IpfsService {
 
     const response = await fetch(endpoint, {
       method: "POST",
-      body: form
+      body: form,
+      signal: AbortSignal.timeout(30_000)
     });
 
     if (!response.ok) {
@@ -386,7 +646,8 @@ export class IpfsService {
           cidVersion: 1
         },
         pinataContent: metadata
-      })
+      }),
+      signal: AbortSignal.timeout(30_000)
     });
 
     if (!response.ok) {

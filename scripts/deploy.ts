@@ -2,7 +2,7 @@ import * as fs from "node:fs";
 import * as path from "node:path";
 import hre, { ethers } from "hardhat";
 import * as dotenv from "dotenv";
-import { computeCidV1 } from "../ipfs/ipfsService";
+import { IpfsService } from "../ipfs/ipfsService";
 
 dotenv.config();
 
@@ -20,6 +20,17 @@ interface ExportedDeployment {
   rewardTokenName: string;
   rewardTokenSymbol: string;
   rewardRate: string;
+  txHashes: {
+    CreatorRegistry: string;
+    RewardToken: string;
+    Crowdfunding: string;
+    grantMinterRole: string;
+  };
+  constructorArgs: {
+    CreatorRegistry: [string];
+    RewardToken: [string, string, string];
+    Crowdfunding: [string, string, string, string];
+  };
   contracts: {
     CreatorRegistry: ExportedContractInfo;
     RewardToken: ExportedContractInfo;
@@ -72,6 +83,9 @@ async function main(): Promise<void> {
   const networkInfo = await ethers.provider.getNetwork();
   const chainId = Number(networkInfo.chainId);
   const networkName = hre.network.name;
+  if (chainId === 1) {
+    throw new Error("Refusing deployment to Ethereum Mainnet (chainId=1).");
+  }
   const isLocalNetwork = chainId === 31337;
   const isSepolia = chainId === 11155111;
 
@@ -81,28 +95,42 @@ async function main(): Promise<void> {
   console.log(`Token:     ${rewardTokenName} (${rewardTokenSymbol}), rewardRate=${rewardRate}`);
 
   // 1. Deploy CreatorRegistry
+  const creatorRegistryArgs: [string] = [deployer.address];
   const CreatorRegistryFactory = await ethers.getContractFactory("CreatorRegistry");
-  const creatorRegistry = await CreatorRegistryFactory.deploy(deployer.address);
+  const creatorRegistry = await CreatorRegistryFactory.deploy(...creatorRegistryArgs);
   const creatorRegistryTx = creatorRegistry.deploymentTransaction();
   const creatorRegistryReceipt = creatorRegistryTx ? await creatorRegistryTx.wait() : null;
   await creatorRegistry.waitForDeployment();
   const creatorRegistryAddress = await creatorRegistry.getAddress();
+  const creatorRegistryTxHash = creatorRegistryReceipt?.hash ?? creatorRegistryTx?.hash ?? "";
   const deployBlock =
     creatorRegistryReceipt?.blockNumber ?? (await ethers.provider.getBlockNumber());
-  console.log(`CreatorRegistry deployed: ${creatorRegistryAddress} (block ${deployBlock})`);
+  console.log(
+    `CreatorRegistry deployed: ${creatorRegistryAddress} (block ${deployBlock}, tx=${creatorRegistryTxHash})`
+  );
 
   // 2. Deploy RewardToken
-  const RewardTokenFactory = await ethers.getContractFactory("RewardToken");
-  const rewardToken = await RewardTokenFactory.deploy(
+  const rewardTokenArgs: [string, string, string] = [
     rewardTokenName,
     rewardTokenSymbol,
     deployer.address
-  );
+  ];
+  const RewardTokenFactory = await ethers.getContractFactory("RewardToken");
+  const rewardToken = await RewardTokenFactory.deploy(...rewardTokenArgs);
+  const rewardTokenTx = rewardToken.deploymentTransaction();
+  const rewardTokenReceipt = rewardTokenTx ? await rewardTokenTx.wait() : null;
   await rewardToken.waitForDeployment();
   const rewardTokenAddress = await rewardToken.getAddress();
-  console.log(`RewardToken deployed:     ${rewardTokenAddress}`);
+  const rewardTokenTxHash = rewardTokenReceipt?.hash ?? rewardTokenTx?.hash ?? "";
+  console.log(`RewardToken deployed:     ${rewardTokenAddress} (tx=${rewardTokenTxHash})`);
 
   // 3. Deploy Crowdfunding
+  const crowdfundingArgs: [string, string, string, string] = [
+    creatorRegistryAddress,
+    rewardTokenAddress,
+    rewardRate.toString(),
+    deployer.address
+  ];
   const CrowdfundingFactory = await ethers.getContractFactory("Crowdfunding");
   const crowdfunding = await CrowdfundingFactory.deploy(
     creatorRegistryAddress,
@@ -111,19 +139,24 @@ async function main(): Promise<void> {
     deployer.address
   );
   const crowdfundingTx = crowdfunding.deploymentTransaction();
+  const crowdfundingReceipt = crowdfundingTx ? await crowdfundingTx.wait() : null;
   await crowdfunding.waitForDeployment();
   const crowdfundingAddress = await crowdfunding.getAddress();
-  console.log(`Crowdfunding deployed:    ${crowdfundingAddress}`);
+  const crowdfundingTxHash = crowdfundingReceipt?.hash ?? crowdfundingTx?.hash ?? "";
+  console.log(`Crowdfunding deployed:    ${crowdfundingAddress} (tx=${crowdfundingTxHash})`);
 
   // 4. Wire MINTER_ROLE on RewardToken -> Crowdfunding
   const minterRole = await rewardToken.MINTER_ROLE();
   const grantTx = await rewardToken.grantRole(minterRole, crowdfundingAddress);
-  await grantTx.wait();
+  const grantReceipt = await grantTx.wait();
+  const grantMinterRoleTxHash = grantReceipt?.hash ?? grantTx.hash;
   const hasMinterRole = await rewardToken.hasRole(minterRole, crowdfundingAddress);
   if (!hasMinterRole) {
     throw new Error("Failed to grant MINTER_ROLE to Crowdfunding contract");
   }
-  console.log(`Wired MINTER_ROLE on RewardToken -> ${crowdfundingAddress}`);
+  console.log(
+    `Wired MINTER_ROLE on RewardToken -> ${crowdfundingAddress} (tx=${grantMinterRoleTxHash})`
+  );
 
   // 5. Optional deployer creator registration (default ON for local demo, default OFF for Sepolia)
   const shouldRegisterDeployer = isLocalNetwork
@@ -131,13 +164,13 @@ async function main(): Promise<void> {
     : process.env.REGISTER_DEPLOYER_CREATOR === "true";
 
   if (shouldRegisterDeployer) {
-    const profileJson = JSON.stringify({
-      schemaVersion: "1.0.0",
-      role: "creator",
-      name: "Platform Admin Creator",
-      account: deployer.address
+    const ipfsService = new IpfsService();
+    const profileUpload = await ipfsService.uploadMetadata({
+      title: "Platform Admin Creator",
+      description: `Initial authorized platform creator profile for ${deployer.address} on ${networkName}.`,
+      category: "CreatorProfile"
     });
-    const profileCid = computeCidV1(profileJson);
+    const profileCid = profileUpload.cid;
     const registerTx = await creatorRegistry.registerCreator(
       deployer.address,
       "Platform Admin Creator",
@@ -145,7 +178,7 @@ async function main(): Promise<void> {
     );
     await registerTx.wait();
     console.log(
-      `Registered deployer as initial active creator (${deployer.address}, cid=${profileCid})`
+      `Registered deployer as initial active creator (${deployer.address}, cid=${profileCid}, ipfsMode=${profileUpload.mode})`
     );
   }
 
@@ -163,6 +196,17 @@ async function main(): Promise<void> {
     rewardTokenName,
     rewardTokenSymbol,
     rewardRate: rewardRate.toString(),
+    txHashes: {
+      CreatorRegistry: creatorRegistryTxHash,
+      RewardToken: rewardTokenTxHash,
+      Crowdfunding: crowdfundingTxHash,
+      grantMinterRole: grantMinterRoleTxHash
+    },
+    constructorArgs: {
+      CreatorRegistry: creatorRegistryArgs,
+      RewardToken: rewardTokenArgs,
+      Crowdfunding: crowdfundingArgs
+    },
     contracts: {
       CreatorRegistry: {
         address: creatorRegistryAddress,
@@ -201,18 +245,9 @@ async function main(): Promise<void> {
       console.log(`[verify] Waiting for 5 block confirmations before Etherscan verification...`);
       await crowdfundingTx.wait(5);
     }
-    await verifyContract("CreatorRegistry", creatorRegistryAddress, [deployer.address]);
-    await verifyContract("RewardToken", rewardTokenAddress, [
-      rewardTokenName,
-      rewardTokenSymbol,
-      deployer.address
-    ]);
-    await verifyContract("Crowdfunding", crowdfundingAddress, [
-      creatorRegistryAddress,
-      rewardTokenAddress,
-      rewardRate,
-      deployer.address
-    ]);
+    await verifyContract("CreatorRegistry", creatorRegistryAddress, creatorRegistryArgs);
+    await verifyContract("RewardToken", rewardTokenAddress, rewardTokenArgs);
+    await verifyContract("Crowdfunding", crowdfundingAddress, crowdfundingArgs);
   }
 
   console.log(`=== Deployment Completed Successfully ===`);

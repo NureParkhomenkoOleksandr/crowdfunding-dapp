@@ -86,13 +86,16 @@ export function createIndexerServer(options: IndexerServerOptions): http.Server 
 
       if (method === "GET" && pathname === "/health") {
         const status = indexer.getStatus();
+        const ipfsGatewayUrl = ipfsService.getGatewayBaseUrl();
         sendJson(res, 200, {
           status: "ok",
           network: status.network,
           chainId: status.chainId,
           lastSyncedBlock: status.lastSyncedBlock,
           indexedEventsCount: status.indexedEventsCount,
-          ipfsMode: ipfsService.getMode()
+          ipfsMode: ipfsService.getMode(),
+          ipfsIsReal: ipfsService.isRealIpfs(),
+          ...(ipfsGatewayUrl ? { ipfsGatewayUrl } : {})
         });
         return;
       }
@@ -218,7 +221,8 @@ async function main(): Promise<void> {
   server.listen(port, "127.0.0.1", () => {
     console.log(
       `[indexer] Listening on http://127.0.0.1:${port} ` +
-        `(network=${deployments.network}, chainId=${deployments.chainId}, ipfsMode=${ipfsService.getMode()})`
+        `(network=${deployments.network}, chainId=${deployments.chainId}, ` +
+        `ipfsMode=${ipfsService.getMode()}, ipfsIsReal=${ipfsService.isRealIpfs()})`
     );
   });
 

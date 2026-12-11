@@ -15,6 +15,7 @@
     "hardhat.config.ts",
     "scripts/**/*.ts",
     "test/**/*.ts",
+    "e2e/**/*.ts",
     "indexer/**/*.ts",
     "ipfs/**/*.ts",
     "typechain-types/**/*.ts"

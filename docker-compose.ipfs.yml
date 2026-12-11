@@ -1,0 +1,38 @@
+# Minimal local IPFS Kubo node for CrowdFund dApp (IPFS_MODE=kubo)
+# Start: docker compose -f docker-compose.ipfs.yml up -d
+# Stop:  docker compose -f docker-compose.ipfs.yml down
+
+services:
+  ipfs:
+    image: ipfs/kubo:v0.32.1
+    container_name: crowdfund-ipfs-kubo
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:5001:5001"
+      - "127.0.0.1:8080:8080"
+    volumes:
+      - ipfs_data:/data/ipfs
+    entrypoint:
+      - /bin/sh
+      - -c
+      - |
+        mkdir -p /container-init.d
+        cat <<'EOF' > /container-init.d/001-cors.sh
+        #!/bin/sh
+        set -e
+        ipfs config --json API.HTTPHeaders.Access-Control-Allow-Origin '["http://127.0.0.1:5173", "http://localhost:5173", "http://127.0.0.1:4000", "http://localhost:4000", "http://127.0.0.1:5001", "http://localhost:5001"]'
+        ipfs config --json API.HTTPHeaders.Access-Control-Allow-Methods '["PUT", "POST", "GET", "OPTIONS"]'
+        ipfs config --json Gateway.HTTPHeaders.Access-Control-Allow-Origin '["*"]'
+        ipfs config --json Gateway.HTTPHeaders.Access-Control-Allow-Methods '["GET", "OPTIONS"]'
+        EOF
+        chmod +x /container-init.d/001-cors.sh
+        exec /sbin/tini -- /usr/local/bin/start_ipfs daemon --migrate=true --agent-version-suffix=docker
+    healthcheck:
+      test: ["CMD-SHELL", "ipfs id >/dev/null 2>&1 || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+
+volumes:
+  ipfs_data:

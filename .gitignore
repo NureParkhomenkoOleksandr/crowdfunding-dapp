@@ -17,7 +17,7 @@ frontend/dist/
 
 # Local runtime state (IPFS local store, indexer checkpoint)
 .ipfs-store/
-.indexer-state.json
+.indexer-state*.json
 
 # Python / Slither local virtual environment
 .venv-slither/
