@@ -16,6 +16,7 @@
     "indexer": "tsx indexer/server.ts",
     "frontend:dev": "npm --prefix frontend run dev",
     "frontend:build": "npm --prefix frontend run build",
+    "slither": "node -e \"const fs=require('fs'),path=require('path'),cp=require('child_process');const venv=path.join(process.cwd(),'.venv-slither','Scripts');const bin=fs.existsSync(path.join(venv,'slither.exe'))?path.join(venv,'slither.exe'):'slither';const env={...process.env,PATH:(fs.existsSync(venv)?venv+path.delimiter:'')+(process.env.PATH||'')};cp.execFileSync(bin,['.','--compile-force-framework','hardhat','--filter-paths','node_modules|contracts/test|contracts\\\\test'],{stdio:'inherit',env});\"",
     "clean": "hardhat clean"
   },
   "dependencies": {

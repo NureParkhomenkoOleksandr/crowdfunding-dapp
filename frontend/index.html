@@ -1,0 +1,667 @@
+<!doctype html>
+<html lang="uk" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CrowdFund dApp — Децентралізований краудфандинг</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <!-- Top Header -->
+      <header class="topbar">
+        <div class="topbar-inner">
+          <div class="brand">
+            <div class="brand-logo" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+                <path
+                  d="M12 2L3 7v10l9 5 9-5V7l-9-5z"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M12 22V12M12 12L3 7M12 12l9-5"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linejoin="round"
+                />
+                <circle cx="12" cy="12" r="2.2" fill="currentColor" />
+              </svg>
+            </div>
+            <div class="brand-text">
+              <h1>CrowdFund dApp</h1>
+              <p>Децентралізований краудфандинг із поверненням коштів</p>
+            </div>
+          </div>
+
+          <div class="topbar-actions">
+            <span id="networkBadge" class="pill pill-neutral" title="Поточна мережа блокчейну">
+              <span class="dot"></span>
+              <span id="networkBadgeText">Підключення...</span>
+            </span>
+
+            <button
+              id="themeToggleBtn"
+              type="button"
+              class="btn btn-ghost btn-sm"
+              title="Перемкнути тему оформлення"
+            >
+              Світла тема
+            </button>
+
+            <button id="connectWalletBtn" type="button" class="btn btn-primary">
+              Підключити MetaMask
+            </button>
+
+            <div id="walletConnectedChip" class="wallet-chip hidden">
+              <span class="wallet-dot"></span>
+              <span id="walletAddressShort" class="mono">0x0000...0000</span>
+              <button
+                id="copyAccountBtn"
+                type="button"
+                class="icon-btn"
+                title="Скопіювати адресу"
+              >
+                Копіювати
+              </button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="container">
+        <!-- Connected Account Details Strip -->
+        <section id="accountBar" class="account-bar card hidden" aria-label="Інформація про акаунт">
+          <div class="account-metrics">
+            <div class="account-metric">
+              <span class="label">Баланс ETH</span>
+              <strong id="ethBalance" class="mono">0.0000 ETH</strong>
+            </div>
+            <div class="account-metric">
+              <span class="label">Винагороди CFR</span>
+              <strong id="cfrBalance" class="mono accent-text">0.00 CFR</strong>
+            </div>
+            <div class="account-metric account-roles">
+              <span class="label">Активні ролі</span>
+              <div id="roleBadges" class="badges-row">
+                <span class="badge badge-neutral">Вкладник</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Dynamic Status & Warning Banners -->
+        <section class="banners-stack" aria-live="polite">
+          <div id="wrongNetworkBanner" class="banner banner-warning hidden" role="alert">
+            <div class="banner-body">
+              <strong>Невідповідна мережа в MetaMask.</strong>
+              <span id="wrongNetworkText">
+                Перемкніться на мережу розгортання контрактів для виконання транзакцій.
+              </span>
+            </div>
+            <button id="switchNetworkBtn" type="button" class="btn btn-warning btn-sm">
+              Перемкнути мережу
+            </button>
+          </div>
+
+          <div id="pausedBanner" class="banner banner-danger hidden" role="alert">
+            <div class="banner-body">
+              <strong>Аварійна пауза активна.</strong>
+              <span>
+                Контракт <code>Crowdfunding</code> тимчасово призупинено адміністратором. Створення
+                кампаній, внески, виплати, повернення та отримання винагород заблоковано до
+                відновлення роботи.
+              </span>
+            </div>
+          </div>
+
+          <div id="readOnlyBanner" class="banner banner-info hidden">
+            <div class="banner-body">
+              <strong>Режим перегляду (Read-Only):</strong>
+              <span>
+                Дані блокчейну, IPFS-метадані та історія операцій завантажено через RPC. Підключіть
+                MetaMask для виконання транзакцій.
+              </span>
+            </div>
+            <button id="readOnlyConnectBtn" type="button" class="btn btn-primary btn-sm">
+              Підключити MetaMask
+            </button>
+          </div>
+
+          <div id="setupErrorBanner" class="banner banner-danger hidden" role="alert">
+            <div class="banner-body">
+              <strong>Помилка ініціалізації dApp:</strong>
+              <span id="setupErrorText"></span>
+            </div>
+            <button id="retryInitBtn" type="button" class="btn btn-secondary btn-sm">
+              Повторити
+            </button>
+          </div>
+
+          <div id="txBanner" class="banner hidden" role="status">
+            <div class="banner-body">
+              <span id="txSpinner" class="spinner hidden" aria-hidden="true"></span>
+              <div class="tx-banner-content">
+                <strong id="txBannerTitle">Статус транзакції</strong>
+                <span id="txBannerMessage"></span>
+                <div id="txBannerMeta" class="tx-meta hidden"></div>
+              </div>
+            </div>
+            <button
+              id="txBannerCloseBtn"
+              type="button"
+              class="btn btn-ghost btn-sm"
+              aria-label="Закрити сповіщення"
+            >
+              ✕
+            </button>
+          </div>
+        </section>
+
+        <!-- Live Blockchain Event Notification Pill -->
+        <div id="liveEventToast" class="live-toast hidden" role="status" aria-live="polite">
+          <span class="pulse-dot"></span>
+          <span id="liveEventToastText">Оновлено за подією блокчейну</span>
+        </div>
+
+        <!-- Dashboard Overview Stats -->
+        <section class="stats-grid" aria-label="Огляд платформи">
+          <article class="stat-card card">
+            <span class="stat-label">Усього кампаній</span>
+            <strong id="statCampaigns" class="stat-value">—</strong>
+            <span class="stat-sub">Пагінація on-chain</span>
+          </article>
+          <article class="stat-card card">
+            <span class="stat-label">Зареєстровані автори</span>
+            <strong id="statCreators" class="stat-value">—</strong>
+            <span class="stat-sub">CreatorRegistry</span>
+          </article>
+          <article class="stat-card card">
+            <span class="stat-label">Ставка винагороди</span>
+            <strong id="statRewardRate" class="stat-value">—</strong>
+            <span class="stat-sub">ERC-20 токенів CFR за 1 ETH</span>
+          </article>
+          <article class="stat-card card">
+            <span class="stat-label">Стан Crowdfunding</span>
+            <strong id="statContractStatus" class="stat-value">—</strong>
+            <span id="statNetworkLabel" class="stat-sub">Мережа не визначена</span>
+          </article>
+        </section>
+
+        <!-- Deployed Contract Addresses Bar -->
+        <details class="contracts-drawer card">
+          <summary>
+            <span>Адреси розгорнутих смарт-контрактів та інфраструктура</span>
+            <span id="contractsSummaryHint" class="muted mono">deployments.json</span>
+          </summary>
+          <div id="contractsInfoGrid" class="contracts-grid">
+            <div class="muted">Дані розгортання завантажуються...</div>
+          </div>
+        </details>
+
+        <!-- Primary Navigation Tabs -->
+        <nav class="tabs-bar" role="tablist" aria-label="Розділи застосунку">
+          <button
+            class="tab-btn active"
+            type="button"
+            role="tab"
+            aria-selected="true"
+            data-tab="campaigns"
+          >
+            Кампанії <span id="campaignsTabCount" class="tab-count">0</span>
+          </button>
+          <button
+            class="tab-btn"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            data-tab="create"
+          >
+            Створити кампанію
+          </button>
+          <button
+            class="tab-btn"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            data-tab="admin"
+          >
+            Адміністрування
+          </button>
+          <button
+            class="tab-btn"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            data-tab="history"
+          >
+            Історія операцій <span id="historyTabCount" class="tab-count">0</span>
+          </button>
+        </nav>
+
+        <!-- TAB 1: Campaigns Explorer (Paginated) -->
+        <section id="panel-campaigns" class="tab-panel active" role="tabpanel">
+          <div class="panel-header">
+            <div>
+              <h2>Каталог кампаній</h2>
+              <p class="muted">
+                Метадані завантажуються з IPFS за CIDv1, збереженим у блокчейні.
+              </p>
+            </div>
+            <div class="panel-controls">
+              <span id="paginationInfo" class="muted">Сторінка 1 з 1</span>
+              <div class="btn-group">
+                <button id="prevPageBtn" type="button" class="btn btn-secondary btn-sm" disabled>
+                  ← Попередня
+                </button>
+                <button id="nextPageBtn" type="button" class="btn btn-secondary btn-sm" disabled>
+                  Наступна →
+                </button>
+              </div>
+              <button id="refreshCampaignsBtn" type="button" class="btn btn-ghost btn-sm">
+                Оновити
+              </button>
+            </div>
+          </div>
+
+          <div id="campaignsGrid" class="campaigns-grid">
+            <div class="empty-state card">
+              <p>Завантаження кампаній зі смарт-контракту...</p>
+            </div>
+          </div>
+
+          <div id="campaignsFooterPagination" class="panel-footer-pagination hidden">
+            <button id="prevPageBtnBottom" type="button" class="btn btn-secondary btn-sm" disabled>
+              ← Попередня
+            </button>
+            <span id="paginationInfoBottom" class="muted">Сторінка 1 з 1</span>
+            <button id="nextPageBtnBottom" type="button" class="btn btn-secondary btn-sm" disabled>
+              Наступна →
+            </button>
+          </div>
+        </section>
+
+        <!-- TAB 2: Creator Panel (IPFS + Create Campaign) -->
+        <section id="panel-create" class="tab-panel" role="tabpanel">
+          <div class="panel-header">
+            <div>
+              <h2>Створення нової кампанії</h2>
+              <p class="muted">
+                Опис кампанії зберігається в IPFS; у блокчейн записується лише незмінний
+                <code>metadataCid</code>.
+              </p>
+            </div>
+          </div>
+
+          <div id="creatorRoleNotice" class="banner banner-info mb-16">
+            <div class="banner-body">
+              <span id="creatorRoleNoticeText">
+                Підключіть MetaMask, щоб перевірити статус активного автора кампаній.
+              </span>
+            </div>
+          </div>
+
+          <form id="createCampaignForm" class="card form-card" novalidate>
+            <div class="form-grid">
+              <div class="form-field">
+                <label for="campaignTitle">Назва кампанії *</label>
+                <input
+                  id="campaignTitle"
+                  name="title"
+                  type="text"
+                  maxlength="120"
+                  required
+                  placeholder="Напр.: Сонячна мікростанція для університетської лабораторії"
+                />
+              </div>
+
+              <div class="form-field">
+                <label for="campaignCategory">Категорія *</label>
+                <select id="campaignCategory" name="category" required>
+                  <option value="Технології">Технології</option>
+                  <option value="Освіта">Освіта</option>
+                  <option value="Відкритий код">Відкритий код</option>
+                  <option value="Екологія">Екологія</option>
+                  <option value="Медицина">Медицина</option>
+                  <option value="Спільнота">Спільнота</option>
+                  <option value="Інше">Інше</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label for="campaignDescription">Детальний опис кампанії (зберігається в IPFS) *</label>
+              <textarea
+                id="campaignDescription"
+                name="description"
+                rows="4"
+                maxlength="2000"
+                required
+                placeholder="Опишіть мету проєкту, план використання коштів та очікувані результати..."
+              ></textarea>
+            </div>
+
+            <div class="form-grid">
+              <div class="form-field">
+                <label for="campaignGoal">Цільова сума збору (ETH) *</label>
+                <input
+                  id="campaignGoal"
+                  name="goal"
+                  type="number"
+                  step="0.001"
+                  min="0.0001"
+                  required
+                  placeholder="1.5"
+                />
+                <small class="field-hint">Мінімум > 0 ETH. Винагорода вкладникам нараховується у CFR.</small>
+              </div>
+
+              <div class="form-field">
+                <label>Спосіб задання дедлайну *</label>
+                <div class="radio-row">
+                  <label class="radio-option">
+                    <input
+                      type="radio"
+                      name="deadlineMode"
+                      value="duration"
+                      checked
+                    />
+                    <span>Тривалість від часу блоку</span>
+                  </label>
+                  <label class="radio-option">
+                    <input type="radio" name="deadlineMode" value="datetime" />
+                    <span>Точна дата і час</span>
+                  </label>
+                </div>
+
+                <div id="durationInputs" class="inline-inputs">
+                  <input
+                    id="campaignDurationValue"
+                    type="number"
+                    min="1"
+                    step="1"
+                    value="60"
+                    aria-label="Значення тривалості"
+                  />
+                  <select id="campaignDurationUnit" aria-label="Одиниця тривалості">
+                    <option value="60">хвилин</option>
+                    <option value="3600">годин</option>
+                    <option value="86400">днів</option>
+                  </select>
+                </div>
+
+                <div id="datetimeInputs" class="hidden">
+                  <input id="campaignDeadlineDatetime" type="datetime-local" />
+                </div>
+                <small id="deadlineHint" class="field-hint">
+                  Дедлайн обчислюється відносно актуального часу блокчейну.
+                </small>
+              </div>
+            </div>
+
+            <div id="ipfsPreviewBox" class="ipfs-preview hidden">
+              <span class="badge badge-ipfs">IPFS CIDv1</span>
+              <code id="ipfsPreviewCid" class="mono"></code>
+              <a
+                id="ipfsPreviewLink"
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="link-sm"
+              >
+                Відкрити JSON ↗
+              </a>
+            </div>
+
+            <div class="form-actions">
+              <button id="createCampaignBtn" type="submit" class="btn btn-primary">
+                Завантажити метадані в IPFS та створити кампанію
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <!-- TAB 3: Admin Panel -->
+        <section id="panel-admin" class="tab-panel" role="tabpanel">
+          <div class="panel-header">
+            <div>
+              <h2>Панель адміністратора</h2>
+              <p class="muted">
+                Керування реєстром авторів (<code>CreatorRegistry</code>) та аварійною паузою
+                (<code>Pausable</code>).
+              </p>
+            </div>
+          </div>
+
+          <div id="adminRoleNotice" class="banner banner-info mb-16">
+            <div class="banner-body">
+              <span id="adminRoleNoticeText">
+                Адміністративні дії вимагають ролей <code>DEFAULT_ADMIN_ROLE</code> або
+                <code>PAUSER_ROLE</code>.
+              </span>
+            </div>
+          </div>
+
+          <div class="admin-grid">
+            <!-- Register Creator Card -->
+            <form id="registerCreatorForm" class="card form-card" novalidate>
+              <h3>Реєстрація нового автора</h3>
+              <p class="muted small-text">
+                Призначає роль <code>CREATOR_ROLE</code> та активує профіль у
+                <code>CreatorRegistry</code>.
+              </p>
+
+              <div class="form-field">
+                <div class="label-with-action">
+                  <label for="creatorAddress">Ethereum-адреса автора *</label>
+                  <button
+                    id="fillSelfAddressBtn"
+                    type="button"
+                    class="link-btn"
+                  >
+                    Вставити поточний акаунт
+                  </button>
+                </div>
+                <input
+                  id="creatorAddress"
+                  type="text"
+                  required
+                  placeholder="0x..."
+                  class="mono"
+                />
+              </div>
+
+              <div class="form-field">
+                <label for="creatorName">Ім'я або назва організації *</label>
+                <input
+                  id="creatorName"
+                  type="text"
+                  maxlength="100"
+                  required
+                  placeholder="Напр.: Лабораторія блокчейн-рішень"
+                />
+              </div>
+
+              <div class="form-field">
+                <label for="creatorBio">Опис профілю (зберігається в IPFS як CID)</label>
+                <textarea
+                  id="creatorBio"
+                  rows="2"
+                  maxlength="500"
+                  placeholder="Короткий опис автора або команди (необов'язково)"
+                ></textarea>
+              </div>
+
+              <div class="form-actions">
+                <button id="registerCreatorBtn" type="submit" class="btn btn-primary">
+                  Зареєструвати автора
+                </button>
+              </div>
+            </form>
+
+            <!-- Emergency Pause Controls Card -->
+            <div class="card form-card">
+              <h3>Аварійне керування (Pause / Unpause)</h3>
+              <p class="muted small-text">
+                Миттєва зупинка критичних функцій контрактів у разі виявлення інциденту безпеки.
+              </p>
+
+              <div class="pause-control-item">
+                <div>
+                  <strong>Crowdfunding</strong>
+                  <div id="cfPauseStatus" class="status-inline muted">Стан: завантаження...</div>
+                </div>
+                <button id="toggleCfPauseBtn" type="button" class="btn btn-warning btn-sm">
+                  Поставити на паузу
+                </button>
+              </div>
+
+              <div class="pause-control-item">
+                <div>
+                  <strong>CreatorRegistry</strong>
+                  <div id="crPauseStatus" class="status-inline muted">Стан: завантаження...</div>
+                </div>
+                <button id="toggleCrPauseBtn" type="button" class="btn btn-secondary btn-sm">
+                  Поставити на паузу
+                </button>
+              </div>
+
+              <div class="security-note">
+                <strong>Підказка для захисту:</strong>
+                спробуйте виконати адміністративну дію від звичайного акаунта — інтерфейс
+                розшифрує помилку <code>AccessControlUnauthorizedAccount</code> українською мовою.
+              </div>
+            </div>
+          </div>
+
+          <!-- Registered Creators List -->
+          <div class="card mt-20">
+            <div class="card-header-row">
+              <div>
+                <h3>Зареєстровані автори</h3>
+                <p class="muted small-text">Дані отримано через <code>getCreators(0, 20)</code></p>
+              </div>
+              <button id="refreshCreatorsBtn" type="button" class="btn btn-ghost btn-sm">
+                Оновити список
+              </button>
+            </div>
+
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Ім'я</th>
+                    <th>Адреса</th>
+                    <th>Профіль IPFS CID</th>
+                    <th>Дата реєстрації</th>
+                    <th>Статус</th>
+                    <th>Дія</th>
+                  </tr>
+                </thead>
+                <tbody id="creatorsTableBody">
+                  <tr>
+                    <td colspan="6" class="table-empty">Завантаження списку авторів...</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 4: Operation History (Event Indexer) -->
+        <section id="panel-history" class="tab-panel" role="tabpanel">
+          <div class="panel-header">
+            <div>
+              <h2>Історія операцій (Event Indexer)</h2>
+              <p class="muted">
+                Події контрактів <code>Crowdfunding</code>, <code>CreatorRegistry</code> та
+                <code>RewardToken</code> із дедуплікацією.
+              </p>
+            </div>
+            <div class="panel-controls">
+              <span id="indexerHealthBadge" class="pill pill-neutral">
+                <span class="dot"></span>
+                <span id="indexerHealthText">Перевірка індексатора...</span>
+              </span>
+              <button id="refreshHistoryBtn" type="button" class="btn btn-secondary btn-sm">
+                Оновити
+              </button>
+            </div>
+          </div>
+
+          <form id="historyFiltersForm" class="card filters-bar">
+            <div class="filter-field">
+              <label for="filterEventName">Тип події</label>
+              <select id="filterEventName">
+                <option value="">Усі події</option>
+                <option value="CampaignCreated">CampaignCreated (Створення кампанії)</option>
+                <option value="ContributionReceived">ContributionReceived (Внесок ETH)</option>
+                <option value="CampaignFinalized">CampaignFinalized (Фіналізація)</option>
+                <option value="FundsWithdrawn">FundsWithdrawn (Виведення коштів)</option>
+                <option value="RefundClaimed">RefundClaimed (Повернення внеску)</option>
+                <option value="RewardClaimed">RewardClaimed (Винагорода CFR)</option>
+                <option value="RewardsMinted">RewardsMinted (Карбування CFR)</option>
+                <option value="CreatorRegistered">CreatorRegistered (Реєстрація автора)</option>
+                <option value="CreatorStatusUpdated">CreatorStatusUpdated (Статус автора)</option>
+                <option value="Paused">Paused (Пауза)</option>
+                <option value="Unpaused">Unpaused (Відновлення)</option>
+              </select>
+            </div>
+
+            <div class="filter-field filter-narrow">
+              <label for="filterCampaignId">ID кампанії</label>
+              <input id="filterCampaignId" type="number" min="1" placeholder="Напр. 1" />
+            </div>
+
+            <div class="filter-field">
+              <label for="filterActor">Учасник (адреса)</label>
+              <input id="filterActor" type="text" placeholder="0x..." class="mono" />
+            </div>
+
+            <div class="filter-actions">
+              <button type="submit" class="btn btn-primary btn-sm">Фільтрувати</button>
+              <button id="resetFiltersBtn" type="button" class="btn btn-ghost btn-sm">
+                Скинути
+              </button>
+            </div>
+          </form>
+
+          <div class="card mt-16">
+            <div class="card-header-row">
+              <span id="historyMetaSummary" class="muted small-text">Завантаження подій...</span>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Блок / Час</th>
+                    <th>Подія</th>
+                    <th>Кампанія</th>
+                    <th>Учасник</th>
+                    <th>Деталі</th>
+                    <th>Транзакція</th>
+                  </tr>
+                </thead>
+                <tbody id="eventsTableBody">
+                  <tr>
+                    <td colspan="6" class="table-empty">Завантаження історії операцій...</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <div class="container footer-inner">
+          <span>CrowdFund dApp • Варіант A (Краудфандинг із поверненням коштів)</span>
+          <span class="muted">OpenZeppelin v5 • IPFS CIDv1 • Event Indexer • ethers.js v6</span>
+        </div>
+      </footer>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
