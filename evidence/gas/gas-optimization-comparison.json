@@ -1,0 +1,184 @@
+{
+  "generatedAt": "2026-12-11T18:04:24.117Z",
+  "compiler": {
+    "version": "0.8.24",
+    "evmVersion": "shanghai",
+    "optimizer": {
+      "enabled": true,
+      "runs": 200
+    }
+  },
+  "variants": {
+    "baseline": {
+      "contractName": "CrowdfundingBaseline",
+      "deploy": 1841474,
+      "createCampaignFirst": 199812,
+      "createCampaignSecond": 182712,
+      "contributeFirst": 100028,
+      "contributeRepeat": 43505,
+      "finalizeCampaign": 57270,
+      "withdrawFunds": 46989,
+      "claimReward": 113625,
+      "claimRefund": 39834,
+      "getCampaignsPage5Estimate": 132657
+    },
+    "opt1": {
+      "contractName": "CrowdfundingOpt1",
+      "deploy": 1950914,
+      "createCampaignFirst": 171299,
+      "createCampaignSecond": 154199,
+      "contributeFirst": 59734,
+      "contributeRepeat": 41991,
+      "finalizeCampaign": 36129,
+      "withdrawFunds": 44941,
+      "claimReward": 113683,
+      "claimRefund": 39902,
+      "getCampaignsPage5Estimate": 90994
+    },
+    "final": {
+      "contractName": "Crowdfunding",
+      "deploy": 1823720,
+      "createCampaignFirst": 171027,
+      "createCampaignSecond": 153927,
+      "contributeFirst": 58325,
+      "contributeRepeat": 40922,
+      "finalizeCampaign": 35659,
+      "withdrawFunds": 44632,
+      "claimReward": 113255,
+      "claimRefund": 39897,
+      "getCampaignsPage5Estimate": 90534
+    }
+  },
+  "comparison": [
+    {
+      "metric": "deploy",
+      "label": "Deployment (`Crowdfunding`)",
+      "baseline": 1841474,
+      "opt1": 1950914,
+      "final": 1823720,
+      "opt1Delta": 109440,
+      "opt1DeltaPct": 5.94,
+      "finalVsOpt1Delta": -127194,
+      "finalVsOpt1DeltaPct": -6.52,
+      "totalDelta": -17754,
+      "totalDeltaPct": -0.96
+    },
+    {
+      "metric": "createCampaignFirst",
+      "label": "`createCampaign` (1st campaign)",
+      "baseline": 199812,
+      "opt1": 171299,
+      "final": 171027,
+      "opt1Delta": -28513,
+      "opt1DeltaPct": -14.27,
+      "finalVsOpt1Delta": -272,
+      "finalVsOpt1DeltaPct": -0.16,
+      "totalDelta": -28785,
+      "totalDeltaPct": -14.41
+    },
+    {
+      "metric": "createCampaignSecond",
+      "label": "`createCampaign` (2nd campaign)",
+      "baseline": 182712,
+      "opt1": 154199,
+      "final": 153927,
+      "opt1Delta": -28513,
+      "opt1DeltaPct": -15.61,
+      "finalVsOpt1Delta": -272,
+      "finalVsOpt1DeltaPct": -0.18,
+      "totalDelta": -28785,
+      "totalDeltaPct": -15.75
+    },
+    {
+      "metric": "contributeFirst",
+      "label": "`contribute` (1st contribution)",
+      "baseline": 100028,
+      "opt1": 59734,
+      "final": 58325,
+      "opt1Delta": -40294,
+      "opt1DeltaPct": -40.28,
+      "finalVsOpt1Delta": -1409,
+      "finalVsOpt1DeltaPct": -2.36,
+      "totalDelta": -41703,
+      "totalDeltaPct": -41.69
+    },
+    {
+      "metric": "contributeRepeat",
+      "label": "`contribute` (repeat backer)",
+      "baseline": 43505,
+      "opt1": 41991,
+      "final": 40922,
+      "opt1Delta": -1514,
+      "opt1DeltaPct": -3.48,
+      "finalVsOpt1Delta": -1069,
+      "finalVsOpt1DeltaPct": -2.55,
+      "totalDelta": -2583,
+      "totalDeltaPct": -5.94
+    },
+    {
+      "metric": "finalizeCampaign",
+      "label": "`finalizeCampaign`",
+      "baseline": 57270,
+      "opt1": 36129,
+      "final": 35659,
+      "opt1Delta": -21141,
+      "opt1DeltaPct": -36.91,
+      "finalVsOpt1Delta": -470,
+      "finalVsOpt1DeltaPct": -1.3,
+      "totalDelta": -21611,
+      "totalDeltaPct": -37.74
+    },
+    {
+      "metric": "withdrawFunds",
+      "label": "`withdrawFunds`",
+      "baseline": 46989,
+      "opt1": 44941,
+      "final": 44632,
+      "opt1Delta": -2048,
+      "opt1DeltaPct": -4.36,
+      "finalVsOpt1Delta": -309,
+      "finalVsOpt1DeltaPct": -0.69,
+      "totalDelta": -2357,
+      "totalDeltaPct": -5.02
+    },
+    {
+      "metric": "claimReward",
+      "label": "`claimReward`",
+      "baseline": 113625,
+      "opt1": 113683,
+      "final": 113255,
+      "opt1Delta": 58,
+      "opt1DeltaPct": 0.05,
+      "finalVsOpt1Delta": -428,
+      "finalVsOpt1DeltaPct": -0.38,
+      "totalDelta": -370,
+      "totalDeltaPct": -0.33
+    },
+    {
+      "metric": "claimRefund",
+      "label": "`claimRefund`",
+      "baseline": 39834,
+      "opt1": 39902,
+      "final": 39897,
+      "opt1Delta": 68,
+      "opt1DeltaPct": 0.17,
+      "finalVsOpt1Delta": -5,
+      "finalVsOpt1DeltaPct": -0.01,
+      "totalDelta": 63,
+      "totalDeltaPct": 0.16
+    },
+    {
+      "metric": "getCampaignsPage5Estimate",
+      "label": "`getCampaigns(0, 5)` (view gas estimate)",
+      "baseline": 132657,
+      "opt1": 90994,
+      "final": 90534,
+      "opt1Delta": -41663,
+      "opt1DeltaPct": -31.41,
+      "finalVsOpt1Delta": -460,
+      "finalVsOpt1DeltaPct": -0.51,
+      "totalDelta": -42123,
+      "totalDeltaPct": -31.75
+    }
+  ]
+}

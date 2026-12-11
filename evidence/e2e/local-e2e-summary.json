@@ -1,0 +1,71 @@
+{
+  "executedAt": "2026-12-11T18:06:54.126Z",
+  "network": "localhost",
+  "chainId": 31337,
+  "contracts": {
+    "CreatorRegistry": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+    "RewardToken": "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+    "Crowdfunding": "0x9fE46736679d2D9a65F0992F2272dE9f3c7fa6e0"
+  },
+  "accounts": {
+    "admin": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+    "creator": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+    "backer1": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+    "backer2": "0x90F79bf6EB2c4f870365E785982E1f101E93b906"
+  },
+  "scenarioA_SuccessfulCampaign": {
+    "campaignId": "1",
+    "ipfsCid": "bafkreihlldupnpim43whpqxbqk3sfzehmlimucfmeaeh2mphja2ep2all4",
+    "ipfsVerified": true,
+    "goalEth": "2.0",
+    "totalRaisedEth": "2.2",
+    "finalState": "PaidOut",
+    "creatorPayoutEth": "2.2",
+    "backer1RewardCfr": "120.0",
+    "txHashes": {
+      "registerCreator": "0x60e5db6e08d066658738e0deeb113ac9f0a255a926d73d6f3e94c70e5d02973d",
+      "createCampaign": "0x004e041294a5e981f0ca043c71c60cc8089f57413cabbfe2509012b55193d8dc",
+      "contributeBacker1": "0x890337ca1cdb56a43d62fe476779a8bbce614a35d427d27bbef3d24a596c54d0",
+      "contributeBacker2": "0xcfeaac85d6b2b96bf832f91cedb0ce735960ccb7763779a2bdf36888cc7eee29",
+      "finalizeCampaign": "0xfd87868862918422e01497e94fa8517abe841c90652be05b5026354d9c7107c7",
+      "withdrawFunds": "0x5571b48b8549091e79cdb47286471cee09c11d8dd9c71ceed62ea7532520a81a",
+      "claimReward": "0xaf9446d66c5057f3485e5687371dd94016ff3ceb8b6946737dd74f3abe0bb2f2"
+    }
+  },
+  "scenarioB_FailedCampaignRefund": {
+    "campaignId": "2",
+    "ipfsCid": "bafkreidoip6qqpm2pinwqgqe56ivxbot65mvwxarjlohekca4ceh7bj4f4",
+    "ipfsVerified": true,
+    "goalEth": "5.0",
+    "totalRaisedEth": "0.75",
+    "finalState": "Failed",
+    "backer1RefundEth": "0.75",
+    "doubleRefundRejected": true,
+    "txHashes": {
+      "createCampaign": "0x29eb9aa2d7bd8cc8cf2a94642289e5cc28d21607fcc2b2dd99a09c3fc58345e6",
+      "contributeBacker1": "0xb5299e0c823e07e5fac7b02cdfea5f073dea0b1da0bee3d567f555cbb5990f15",
+      "finalizeCampaign": "0xb341fe960a908a4afd29bcaf1d45c778fbeb3663ad537164e52115a2d32cbabd",
+      "claimRefund": "0x9d2d01639eb99d93e9fac9e648c9d6b4e4748e59fce06b391c26b4ce9b8b7ce5"
+    }
+  },
+  "indexerVerification": {
+    "firstSync": {
+      "fromBlock": 1,
+      "toBlock": 19,
+      "newlyIndexed": 13,
+      "totalIndexed": 13,
+      "lastSyncedBlock": 19
+    },
+    "resyncFromDeployBlock": {
+      "fromBlock": 1,
+      "toBlock": 19,
+      "newlyIndexed": 0,
+      "totalIndexed": 13,
+      "lastSyncedBlock": 19
+    },
+    "deduplicationPassed": true,
+    "campaignAEventCount": 6,
+    "campaignBEventCount": 4,
+    "rewardsMintedEventCount": 1
+  }
+}

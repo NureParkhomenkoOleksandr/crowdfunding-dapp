@@ -1,0 +1,8 @@
+﻿{
+    "status":  "ok",
+    "network":  "localhost",
+    "chainId":  31337,
+    "lastSyncedBlock":  19,
+    "indexedEventsCount":  13,
+    "ipfsMode":  "local"
+}

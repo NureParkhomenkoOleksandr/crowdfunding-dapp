@@ -1,0 +1,8 @@
+﻿{
+    "schemaVersion":  "1.0.0",
+    "title":  "Open Solar Telemetry Kit",
+    "description":  "Hardware and firmware kit for university labs to measure solar microgrid efficiency.",
+    "category":  "CleanTech",
+    "image":  "ipfs://solar-kit-preview",
+    "createdAt":  "2026-12-11T18:06:53.961Z"
+}
