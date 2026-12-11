@@ -1,0 +1,62 @@
+# PROJECT_CONTEXT.md — Актуальний контекст проєкту CrowdFund dApp
+
+## 1. Загальна інформація
+- **Назва проєкту:** CrowdFund dApp
+- **Варіант методички:** A — «Краудфандинг із поверненням коштів»
+- **Дисципліна:** Технологія блокчейн та машинне навчання (ПЗ № 2)
+- **Додаткові завдання (рівно 2):**
+  1. Зберігання метаданих кампаній в IPFS із фіксацією лише CID у блокчейні.
+  2. Власний мінімальний індексатор подій (історична + жива синхронізація, дедуплікація) та відображення історії операцій у вебінтерфейсі.
+
+## 2. Технологічний стек та версії
+- **Node.js:** v24.16.0 (локальне середовище)
+- **npm:** 11.13.0
+- **Solidity:** `0.8.24` (`evmVersion: "shanghai"`, optimizer enabled `runs: 200`)
+- **Hardhat:** v2.x (точна версія зафіксована у `package.json`)
+- **OpenZeppelin Contracts:** v5.x (`ERC20`, `AccessControl`, `Pausable`, `ReentrancyGuard`)
+- **TypeScript + ethers.js v6** (тести, скрипти розгортання, індексатор, IPFS-модуль)
+- **Frontend:** Vite + Vanilla JavaScript + ethers.js v6 (без важких фреймворків)
+- **Статичний аналіз:** Slither (`slither-analyzer` в ізольованому `.venv-slither`)
+- **Тестові мережі:** Hardhat local (`chainId: 31337`), Ethereum Sepolia (`chainId: 11155111`)
+
+## 3. Архітектура смарт-контрактів
+### Виробничі контракти (`contracts/`)
+1. **`CreatorRegistry.sol`** (`ICreatorRegistry`):
+   - Реєстр авторів кампаній (`struct CreatorProfile` + `mapping(address => CreatorProfile)` + масив адрес для пагінації `getCreators(offset, limit)`).
+   - Ролі: `DEFAULT_ADMIN_ROLE`, `CREATOR_ROLE`, `PAUSER_ROLE`.
+   - Аварійна зупинка (`Pausable`).
+2. **`RewardToken.sol`** (`IRewardToken`):
+   - ERC-20 токен винагород `CrowdFund Reward (CFR)` на базі OpenZeppelin `ERC20`, `AccessControl`, `Pausable`.
+   - Роль `MINTER_ROLE` надається виключно контракту `Crowdfunding`.
+3. **`Crowdfunding.sol`** (`ICrowdfunding`):
+   - Головний контракт управління кампаніями, внесками, фіналізацією, виведенням коштів автором, поверненням внесків та нарахуванням ERC-20 винагород.
+   - Взаємодіє з `CreatorRegistry` через `ICreatorRegistry` та з `RewardToken` через `IRewardToken`.
+   - Стани кампанії (`CampaignState`): `Active` -> `Successful` -> `PaidOut`, або `Active` -> `Failed`.
+   - Лише CID метаданих IPFS зберігається у блокчейні (`metadataCid`).
+   - Пагінація `getCampaigns(offset, limit)` із жорстким обмеженням `MAX_PAGE_SIZE = 50`.
+   - Pull Payments + CEI + `ReentrancyGuard` + `Pausable`.
+
+### Ізольовані демонстраційні контракти (`contracts/test/`)
+- **`VulnerableCrowdfunding.sol`** — навмисно вразлива копія механізму `claimRefund` (відправка ETH до обнулення балансу, без `ReentrancyGuard`). Виключена з публічного деплою.
+- **`ReentrancyAttacker.sol`** — контракт-атакувальник для локального тесту успішної атаки на вразливу версію та відбитої атаки на виправлену версію.
+
+## 4. Інфраструктура додаткових завдань
+- **`ipfs/`**: детермінований розрахунок специфікаційного IPFS CIDv1 (`bafkrei...`, raw codec + SHA-256 multihash + base32), підтримка режимів `local` (контентно-адресоване сховище `.ipfs-store/`), `kubo` (локальний IPFS daemon), `pinata` (Pinata REST API).
+- **`indexer/`**: мінімальний HTTP-сервіс на Node.js/TypeScript, що індексує історичні та нові події трьох контрактів із дедуплікацією за `${txHash}:${logIndex}` без зайвої СУБД (in-memory + JSON-чекпоінт) та віддає API `/api/events`, `/api/ipfs`, `/ipfs/:cid`, `/health`.
+
+## 5. Команди запуску (оновлюються після налаштування `package.json`)
+- `npm run compile` — компіляція смарт-контрактів
+- `npm test` — запуск усіх автоматичних тестів
+- `npm run coverage` — звіт про покриття рядків та гілок
+- `npm run gas-report` — газовий звіт по функціях
+- `npm run node` — запуск локальної мережі Hardhat
+- `npm run deploy:local` — розгортання у локальній мережі з експортом конфігурації для фронтенду та індексатора
+- `npm run indexer` — запуск індексатора подій та IPFS-шлюзу
+- `npm run frontend:dev` — запуск вебінтерфейсу Vite
+- `npm run demo:local` — автоматизований локальний E2E-сценарій від двох акаунтів
+- `npm run slither` — статичний аналіз виробничих контрактів
+
+## 6. Прийняті обмеження
+- Не виконувати транзакцій у Ethereum Mainnet.
+- Не зберігати приватні ключі в коді або репозиторії.
+- Не реалізовувати додаткові завдання, окрім обраних двох (IPFS + індексатор подій).

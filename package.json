@@ -1,0 +1,34 @@
+{
+  "name": "crowdfunding-dapp",
+  "version": "1.0.0",
+  "description": "CrowdFund dApp — Smart Contracts, IPFS Metadata, Event Indexer & Web UI (PZ2 Variant A)",
+  "private": true,
+  "scripts": {
+    "compile": "hardhat compile",
+    "test": "hardhat test",
+    "coverage": "hardhat coverage",
+    "gas-report": "node -e \"process.env.REPORT_GAS='true'; require('child_process').execSync('npx hardhat test', {stdio:'inherit', env: process.env})\"",
+    "node": "hardhat node",
+    "deploy:local": "hardhat run scripts/deploy.ts --network localhost",
+    "deploy:sepolia": "hardhat run scripts/deploy.ts --network sepolia",
+    "demo:local": "hardhat run scripts/demo-local.ts --network localhost",
+    "gas:benchmark": "hardhat run scripts/gas-benchmark.ts",
+    "indexer": "tsx indexer/server.ts",
+    "frontend:dev": "npm --prefix frontend run dev",
+    "frontend:build": "npm --prefix frontend run build",
+    "clean": "hardhat clean"
+  },
+  "dependencies": {
+    "@openzeppelin/contracts": "5.6.1",
+    "dotenv": "16.6.1",
+    "ethers": "6.17.0"
+  },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox": "6.1.2",
+    "@types/node": "22.15.3",
+    "hardhat": "2.30.0",
+    "ts-node": "10.9.2",
+    "tsx": "4.23.15",
+    "typescript": "5.9.3"
+  }
+}

@@ -1,0 +1,31 @@
+# Dependencies
+node_modules/
+frontend/node_modules/
+
+# Environment & Secrets (NEVER commit secrets!)
+.env
+.env.local
+.env.*.local
+
+# Hardhat & Build Artifacts
+artifacts/
+cache/
+typechain-types/
+coverage/
+coverage.json
+frontend/dist/
+
+# Local runtime state (IPFS local store, indexer checkpoint)
+.ipfs-store/
+.indexer-state.json
+
+# Python / Slither local virtual environment
+.venv-slither/
+__pycache__/
+*.pyc
+
+# Logs & OS files
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
