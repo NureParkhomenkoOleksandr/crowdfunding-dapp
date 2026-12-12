@@ -34,3 +34,4 @@ Thumbs.db
 # Original university methodology DOCX & local handover archive (do not publish to GitHub)
 materials/*.docx
 PZ2_FINAL_HANDOVER.zip
+SHA256SUMS.txt

@@ -117,5 +117,5 @@ function claimRefund(uint256 campaignId) external {
 ### Контрольний запуск Slither на `contracts/test/VulnerableCrowdfunding.sol`
 Контрольний прогін Slither (`evidence/slither/slither-vulnerable.txt`) знайшов **6 зауважень**, підтвердивши здатність статичного аналізатора виявляти обидві критичні вразливості повторного входу, відсутні у виробничій версії:
 - **`reentrancy-eth` (High)** у `VulnerableCrowdfunding.claimRefund(uint256)` (`VulnerableCrowdfunding.sol:101-114`): запис `contributions[campaignId][msg.sender] = 0` (рядок 112) після зовнішнього `.call` (рядок 109);
-- **`reentrancy-events` (Medium)** у `VulnerableCrowdfunding.claimRefund(uint256)`: емісія `RefundClaimed` (рядок 113) після зовнішнього `.call` (рядок 109);
+- **`reentrancy-events` (Low, confidence: Medium)** у `VulnerableCrowdfunding.claimRefund(uint256)`: емісія `RefundClaimed` (рядок 113) після зовнішнього `.call` (рядок 109);
 - а також 3 зауваження `timestamp` (рядки 55, 76, 90) та 1 `low-level-calls` (рядок 109).

@@ -129,7 +129,7 @@ npm run frontend:build     # Продакшн-збірка фронтенду Vi
 | **Slither `0.11.6`** | **0 High, 0 Medium, 0 Reentrancy** у виробничих контрактах (7 Low/Info обґрунтовано) | `evidence/slither/slither-production.txt`, `docs/security-analysis.md` |
 | **Оптимізації газу (2 оптимізації)** | До **−41.69%** (`contribute`), **−37.74%** (`finalizeCampaign`), **−31.75%** (`getCampaigns`) | `evidence/gas/gas-optimization-comparison.md` |
 | **Playwright browser E2E** | **10 / 10 passing** (`pageErrors = 0`, `consoleErrors = 0`) | `evidence/e2e/playwright-e2e-results.txt` |
-| **IPFS Kubo `v0.43.1`** | Підключено у мережевому режимі (`21` P2P-пір, `pinType = recursive`, `CIDv1` перевірено) | `evidence/ipfs/kubo-live-integration.json` |
+| **IPFS Kubo `v0.43.1`** | Підключено у мережевому режимі (`isRealIpfs = true`, `pinType = recursive`, `CIDv1` перевірено) | `evidence/ipfs/kubo-live-integration.json` |
 | **Ручна демонстрація в Sepolia (MetaMask, 2 акаунти)** | 2 кампанії (`#1 PaidOut`: `0.001 ETH` + `0.1 CFR`; `#2 Failed`: повернення `0.0005 ETH`), 10 tx / 11 подій без дублікатів, перевірено негативний сценарій та IPFS | `evidence/e2e/sepolia-manual-demo-results.md`, `evidence/screenshots/manual-sepolia/` |
 
 ---

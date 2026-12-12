@@ -23,12 +23,12 @@
   3. **`local` (`isRealIpfs = false`):** офлайн-сховище `.ipfs-store/<cid>.json` виключно для автономних unit/CLI-тестів без зовнішнього демона (прозоро маркується як локальне сховище, а не P2P-мережа).
 
 ### Жива перевірка на реальному вузлі IPFS Kubo `v0.43.1`
-Для перевірки запущено реальний Docker-контейнер **`crowdfund-ipfs-kubo`** (`docker-compose.ipfs.yml`, образ **`ipfs/kubo:v0.43.1`**, агент `kubo/0.43.1/acc53c0/docker`) у повному мережевому режимі (**21 активний P2P-пір**). Перевірка виконана скриптом `scripts/verify-kubo-integration.ts` (`npm run verify:kubo`), результати збережено у `evidence/ipfs/kubo-live-integration.json` та `.txt`:
+Для перевірки запущено реальний Docker-контейнер **`crowdfund-ipfs-kubo`** (`docker-compose.ipfs.yml`, образ **`ipfs/kubo:v0.43.1`**, агент `kubo/0.43.1/acc53c0/docker`) у повному мережевому режимі (`isRealIpfs: true`). Перевірка виконана скриптом `scripts/verify-kubo-integration.ts` (`npm run verify:kubo`), результати збережено у `evidence/ipfs/kubo-live-integration.json` та `.txt`:
 
 | Параметр перевірки | Фактичне перевірене значення |
 |---|---|
 | **Контейнер / Версія** | `crowdfund-ipfs-kubo` (`ipfs/kubo:v0.43.1`, `kubo/0.43.1/acc53c0/docker`) |
-| **Режим та P2P-мережа** | `ipfsMode: "kubo"`, `isRealIpfs: true`, **21 активний P2P-пір** |
+| **Режим та мережа** | `ipfsMode: "kubo"`, `isRealIpfs: true` (мережевий режим Docker) |
 | **Kubo PeerID** | `12D3KooWGzrCJdmoEek2NvZCteKXJuLmw8UdbPGNZKAhQLnmhUdU` |
 | **RPC API / HTTP Gateway** | `http://127.0.0.1:5001` / `http://127.0.0.1:8088/ipfs` |
 | **Завантажений CIDv1** | `bafkreih65rnvi5ex7azigo3bp4uz2ftnjeu4jd7hacun4mvryerc36army` |
@@ -61,7 +61,7 @@
   - `POST /api/ipfs` та `GET /ipfs/:cid` — проксі для завантаження й верифікованого читання JSON-метаданих кампаній (ліміт тіла запиту `256 KB`).
 
 ### Жива робота індексатора та IPFS Kubo під час ручної демонстрації в Ethereum Sepolia
-Під час ручної демонстрації в **Ethereum Sepolia (`chainId: 11155111`)** із контейнером **IPFS Kubo `v0.43.1`** (`21` P2P-пір) у блокчейн записано **3 реальні `CIDv1`**, усі з яких закріплені в Kubo та зчитуються у вебінтерфейсі:
+Під час ручної демонстрації в **Ethereum Sepolia (`chainId: 11155111`)** із контейнером **IPFS Kubo `v0.43.1`** (`isRealIpfs: true`, мережевий режим) у блокчейн записано **3 реальні `CIDv1`**, усі з яких закріплені в Kubo та зчитуються у вебінтерфейсі:
 - Профіль автора «Лабораторія Web3»: `bafkreiayc4nseqn7bfkfmr3s4axgmiq6s5y76adwricfm6e6vgqycxw3tm`
 - Кампанія #1 («Розумний сонячний датчик»): `bafkreibivxor6a5wfrz4h6nvcshw3qgz53qy4jg5mylnaqwlmxkp52idf4`
 - Кампанія #2 («Розумна система очищення води»): `bafkreibm4xnyqtzhc2cvgpwu6uj4ov2zrlssiclbr524csz5jaamlh4xvy`

@@ -71,7 +71,7 @@
 ### 4.2. Контрольний запуск Slither на `VulnerableCrowdfunding.sol`
 На ізольованому вразливому контракті Slither негайно виявив критичні вразливості, які відсутні у виробничій версії:
 - **`reentrancy-eth` (High)** у `VulnerableCrowdfunding.claimRefund(uint256)` — зміна `contributions[campaignId][msg.sender] = 0` після зовнішнього `.call`.
-- **`reentrancy-events` (Medium)** у `VulnerableCrowdfunding.claimRefund(uint256)` — емісія `RefundClaimed` після зовнішнього `.call`.
+- **`reentrancy-events` (Low, confidence: Medium)** у `VulnerableCrowdfunding.claimRefund(uint256)` — емісія `RefundClaimed` після зовнішнього `.call`.
 
 ---
 

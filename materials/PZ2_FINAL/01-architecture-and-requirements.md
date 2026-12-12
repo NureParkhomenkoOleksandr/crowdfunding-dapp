@@ -162,5 +162,5 @@ stateDiagram-v2
 
 | ID | Вимога методички | Статус | Перевірені докази / Артефакти |
 |---|---|---|---|
-| **A01** | Файли або метадані в IPFS, у контракті зберігається лише їхній ідентифікатор (CID) | **Виконано** | `ipfs/ipfsService.ts` (`CIDv1` `bafkrei...`), живий **IPFS Kubo `v0.43.1`** (`21` P2P-пір, `evidence/ipfs/kubo-live-integration.json`), 3 живі `CIDv1` у Sepolia (автор + Кампанії #1 і #2), `screenshots/manual-sepolia/sepolia-11-technical-info.png`, `sepolia-12-ipfs-metadata.png` |
+| **A01** | Файли або метадані в IPFS, у контракті зберігається лише їхній ідентифікатор (CID) | **Виконано** | `ipfs/ipfsService.ts` (`CIDv1` `bafkrei...`), живий **IPFS Kubo `v0.43.1`** (`isRealIpfs = true`, `pinType = recursive`, `evidence/ipfs/kubo-live-integration.json`), 3 живі `CIDv1` у Sepolia (автор + Кампанії #1 і #2), `screenshots/manual-sepolia/sepolia-11-technical-info.png`, `sepolia-12-ipfs-metadata.png` |
 | **A02** | Власний мінімальний індексатор подій та історія операцій в інтерфейсі (без дублікатів) | **Виконано** | `indexer/eventIndexer.ts` (`provider.getLogs` чанками по 2000 блоків + live polling, дедуплікація `${txHash}:${logIndex}` — `0` дублікатів), `11` живих подій Sepolia (`evidence/indexer/sepolia-{health,events}-response.json`), `screenshots/manual-sepolia/sepolia-10-indexer-history.png` |
