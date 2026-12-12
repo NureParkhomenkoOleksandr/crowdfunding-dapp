@@ -1,46 +1,47 @@
-# Опис скріншотів комплекту звіту (`materials/PZ2_FINAL/screenshots/`)
+# Каталог відібраних оригінальних скріншотів для звіту (`materials/PZ2_FINAL/screenshots/`)
 
-У цьому каталозі зібрано **11 автентичних скріншотів**, автоматично скопійованих із каталогу перевірених доказів `evidence/screenshots/` (жодного вигаданого чи згенерованого зображення). Також нижче наведено точні назви файлів для ручних скріншотів, які користувач може додати після проходження Etherscan / термінала / MetaMask на Sepolia.
-
----
-
-## 1. Наявні 11 автентичних скріншотів (уже в цьому каталозі)
-
-| № | Назва файлу | Розмір (байт) | Що зображено | Де згадано у звіті |
-|---|---|---:|---|---|
-| 1 | `01-wrong-network-banner.png` | `105,753` | Попереджувальний банер неправильної мережі в MetaMask та кнопка перемикання (`Playwright T02`) | Розділ 1 (`M18`), Розділ 3, Розділ 6 |
-| 2 | `02-admin-panel.png` | `169,796` | Вкладка «Адміністрування»: реєстрація автора та таблиця зареєстрованих авторів (`Playwright T03`) | Розділ 3, Розділ 6 |
-| 3 | `03-campaign-created-ipfs.png` | `130,453` | Створення Кампанії #1 із реальним IPFS Kubo `CIDv1` (`bafkrei...`) і завантаженням метаданих (`Playwright T04`) | Розділ 3, Розділ 5, Розділ 6 |
-| 4 | `04-error-decoding-uk.png` | `128,666` | Декодування власних помилок контракту українською мовою без жодного сирого hex (`Playwright T06`) | Розділ 1 (`M20`), Розділ 3, Розділ 6 |
-| 5 | `05-campaigns-paidout-and-failed.png` | `158,452` | Картки кампаній у станах «Виплачено» (`PaidOut`) та «Провалена» (`Failed`) після pull-виплати та pull-повернення (`Playwright T08`) | Розділ 3, Розділ 6 |
-| 6 | `06-indexer-operation-history.png` | `152,537` | Вкладка «Історія операцій»: статус `Індексатор активний (блок #18 • IPFS: kubo (мережа))`, 13 подій, фільтрація за кампанією #1 (`Playwright T10`) | Розділ 1 (`A02`), Розділ 3, Розділ 5, Розділ 6 |
-| 7 | `coverage-contracts-html.png` | `27,334` | HTML-звіт `solidity-coverage` по трьох виробничих контрактах (`100% Stmts, 98.81% Branch, 100% Funcs, 100% Lines`) | Розділ 1 (`M11`), Розділ 3 |
-| 8 | `coverage-html-report.png` | `17,772` | Загальна підсумкова сторінка HTML-звіту `solidity-coverage` | Розділ 3 |
-| 9 | `sepolia-ui-live.png` | `104,696` | Вебінтерфейс CrowdFund dApp, підключений наживо до контрактів у Ethereum Sepolia (`chainId: 11155111`) | Розділ 1 (`M19`), Розділ 4, Розділ 6 |
-| 10 | `sepolia-indexer-kubo-live.png` | `120,590` | Жива робота вкладки «Історія операцій» проти Ethereum Sepolia (`11155111`) разом із реальним IPFS Kubo `v0.43.1` | Розділ 5, Розділ 6 |
-| 11 | `ui-campaigns-live.png` | `123,509` | Каталог кампаній у локальному живому режимі (після CLI E2E `demo:local`) | Розділ 6 |
+У цьому каталозі зібрано автентичні скріншоти реальної ручної демонстрації в **Ethereum Sepolia** через **MetaMask** (фінальний інтерфейс), HTML-звіту покриття `solidity-coverage` та перевірки неправильної мережі. Жодного штучного чи згенерованого зображення немає.
 
 ---
 
-## 2. Рекомендовані назви файлів для ручних скріншотів (залишкові кроки користувача)
+## 1. Рекомендований основний набір для звіту (18 відібраних оригінальних скріншотів без дублювання)
 
-Після ручного зняття скріншотів збережіть їх у цей самий каталог `materials/PZ2_FINAL/screenshots/` під наведеними нижче іменами:
+| Рисунок | Файл | Підпис для звіту (українською) | Підтверджувані вимоги методички |
+|---|---|---|---|
+| **Рис. 1** | `coverage-contracts-html.png` | Звіт `solidity-coverage` по трьох виробничих контрактах (`100% Stmts`, `98.81% Branch`, `100% Funcs`, `100% Lines`) | `M11` |
+| **Рис. 2** | `01-wrong-network-banner.png` | Автоматичне виявлення невідповідної мережі в гаманці та кнопка перемикання мережі в один клік | `M18` |
+| **Рис. 3** | `manual-sepolia/sepolia-01-metamask-connect-network.png` | Підключення реального MetaMask (`CrowdFund Admin`, `0x97ef...D2eF`) до Ethereum Sepolia з відображенням балансів і ролей | `M03`, `M18`, `M19`, `M21` |
+| **Рис. 4** | `manual-sepolia/sepolia-02-register-creator.png` | Панель адміністрування: реєстрація автора «Лабораторія Web3», таблиця авторів та блок аварійного керування | `M03`, `M04`, `M08`, `M19` |
+| **Рис. 5** | `manual-sepolia/sepolia-03-campaign-form.png` | Заповнена форма створення Кампанії #1 «Розумний сонячний датчик» (ціль `0.001 ETH`, тривалість `5 хв`) | `M19`, `A01` |
+| **Рис. 6** | `manual-sepolia/sepolia-03-campaign-confirmed.png` | Підтвердження транзакції створення Кампанії #1 в Ethereum Sepolia (блок `#12322781`) із посиланням на Explorer | `M19` |
+| **Рис. 7** | `manual-sepolia/sepolia-04-backer-metamask.png` | Перемикання на другий акаунт MetaMask (`CrowdFund Backer`, `0xf7DB...9345`) у Sepolia та підготовка внеску `0.001 ETH` | `M18`, `M21` |
+| **Рис. 8** | `manual-sepolia/sepolia-04-contribute.png` | Внесення `0.001 ETH` у Кампанію #1 (`100.0%` цілі, очікувана винагорода `~0,1 CFR`) та миттєве оновлення за подією | `M06`, `M19` |
+| **Рис. 9** | `manual-sepolia/sepolia-05-error.png` | Негативний сценарій: декодування помилки передчасної фіналізації українською мовою без сирого hex (`CampaignStillActive`) | `M06`, `M20` |
+| **Рис. 10** | `manual-sepolia/sepolia-06-finalized.png` | Успішна фіналізація Кампанії #1 після дедлайну (блок `#12322853`, перехід у стан «Успішна») | `M06`, `M19` |
+| **Рис. 11** | `manual-sepolia/sepolia-06-success-payout.png` | Самостійне pull-виведення `0.001 ETH` автором (блок `#12322883`, статус «Виплачено» та оновлення за подією) | `M05`, `M19`, `M21` |
+| **Рис. 12** | `manual-sepolia/sepolia-07-reward.png` | Отримання ERC-20 винагороди `0,1 CFR` вкладником у блоці `#12322888` та оновлення балансу CFR у шапці | `M02`, `M05`, `M21` |
+| **Рис. 13** | `manual-sepolia/sepolia-08-failed-campaign.png` | Неуспішна Кампанія #2 «Розумна система очищення води» (`10.0%`, стан «Провалена») з кнопкою pull-повернення `0.0005 ETH` | `M05`, `M06`, `M19` |
+| **Рис. 14** | `manual-sepolia/sepolia-09-refund.png` | Підтвердження транзакції повернення `0.0005 ETH` вкладнику в блоці `#12322936` із посиланням на Etherscan | `M05`, `M19` |
+| **Рис. 15** | `manual-sepolia/sepolia-09-final-campaigns.png` | Фінальний стан обох кампаній: #1 «Виплачено» (`Винагороду CFR отримано ✓`) та #2 «Провалена» (`Ваш внесок: 0 ETH`) | `M05`, `M21` |
+| **Рис. 16** | `manual-sepolia/sepolia-10-indexer-history.png` | Вкладка «Історія операцій»: 11 проіндексованих подій Sepolia без дублікатів, фільтри та посилання на транзакції | `A02` |
+| **Рис. 17** | `manual-sepolia/sepolia-11-technical-info.png` | Розкритий розділ «Технічна інформація»: Sepolia (`Chain ID 11155111`), `IPFS kubo • підключено`, статус індексатора та адреси 3 контрактів з Etherscan | `M16`, `M17`, `A01`, `A02` |
+| **Рис. 18** | `manual-sepolia/sepolia-12-ipfs-metadata.png` | Розкриті «Технічні деталі» Кампанії #2: `IPFS CIDv1` (`bafkreibm4xnyqtzhc2cvgpwu6uj...`), копіювання CID та перехід до метаданих | `A01` |
 
-### А. Верифікований код у Sepolia Etherscan (відкрити у звичайному браузері)
-- `etherscan-01-creator-registry.png` — `https://sepolia.etherscan.io/address/0x2c4670C6aa68F935bEa0efD57374BE50Cd84FE3e#code`
-- `etherscan-02-reward-token.png` — `https://sepolia.etherscan.io/address/0x82837F6Af510246bf61a7B7480FdEc26153aca50#code`
-- `etherscan-03-crowdfunding.png` — `https://sepolia.etherscan.io/address/0xb1053A78EAd18984D9Bd074Fa9BC2Af5187562e7#code`
+---
 
-### Б. Термінальні скріншоти CLI-інструментів (за бажанням для звіту; текстові логи вже у `evidence/`)
-- `terminal-01-tests-52.png` — вивід команди `npm test` (52 passing)
-- `terminal-02-slither.png` — вивід команди `npm run slither` (0 High / 0 Medium)
-- `terminal-03-gas-benchmark.png` — вивід команди `npm run gas:benchmark` (таблиця оптимізацій «до і після»)
+## 2. Додаткові архівні скріншоти (збережені в каталозі, не обов'язкові для звіту)
 
-### В. Ручний інтерактивний прогін MetaMask у Sepolia (Chrome `Profile 3`, 2 акаунти, інструкція в `../06-defense-and-qa.md`)
-- `sepolia-01-metamask-connect-and-network.png` — виявлення неправильної мережі та підключення `Account 1` у Sepolia
-- `sepolia-02-register-creator.png` — реєстрація `Account 1` як активного автора у Sepolia
-- `sepolia-03-campaign1-created-ipfs.png` — створення Кампанії #1 (`0.001 ETH`, `2 хв`) із реальним IPFS Kubo `CIDv1`
-- `sepolia-04-backer2-contribute-and-error.png` — внесок `0.001 ETH` від `Account 2` та декодована помилка `CampaignStillActive` українською
-- `sepolia-05-campaign1-paidout-and-cfr.png` — фіналізація #1, pull-виведення `0.001 ETH` автором (`PaidOut`) та отримання `0.10 CFR` вкладником
-- `sepolia-06-campaign2-failed-refund.png` — провал Кампанії #2 (`0.01 ETH` ціль, `0.0005 ETH` внесок) та pull-повернення `0.0005 ETH`
-- `sepolia-07-indexer-history-live.png` — вкладка «Історія операцій» із реальними подіями Sepolia та фільтрацією без дублікатів
+- `manual-sepolia/sepolia-03-campaign1-created-ipfs.png` — проміжний вигляд новоствореної картки Кампанії #1 від акаунта автора (вже охоплено на Рис. 6–7).
+- `manual-sepolia/sepolia-08-campaign2-contribute.png` — активний внесок `0.0005 ETH` у Кампанію #2 до завершення дедлайну (вже охоплено на Рис. 13).
+- `02-admin-panel.png`..`06-indexer-operation-history.png`, `coverage-html-report.png`, `sepolia-ui-live.png`, `sepolia-indexer-kubo-live.png`, `ui-campaigns-live.png` — архівні скріншоти автоматизованих перевірок етапів `PZ2-03`–`PZ2-05`.
+
+---
+
+## 3. Примітка щодо сторінок Sepolia Etherscan `#code`
+
+Автоматичне зняття headless-скріншотів сторінок `sepolia.etherscan.io` обмежене захистом Cloudflare (обхід захисту не застосовується). Натомість факт верифікації **3/3 контрактів** підтверджено:
+1. Відповідями офіційного **Etherscan API V2** (`evidence/deploy/sepolia-verification.json`, `sepolia-verify.txt`, `allVerified: true`);
+2. Прямими робочими посиланнями `#code` на верифікований код (Розділ 4.3 та `README.md`);
+3. Скріншотом **Рис. 17** (`sepolia-11-technical-info.png`) з адресами та посиланнями `Відкрити в Explorer ↗`.
+
+Якщо викладач додатково попросить візуальні скріншоти зелених галочок `#code` на Etherscan, користувач може відкрити 3 посилання у звичайному Chrome за 1 хвилину.

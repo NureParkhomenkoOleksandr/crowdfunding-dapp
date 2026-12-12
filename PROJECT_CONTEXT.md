@@ -61,11 +61,13 @@
 - `npm run frontend:dev` — запуск вебінтерфейсу Vite
 - `npm run demo:local` — консольний локальний E2E-сценарій від 4 акаунтів
 
-## 6. Розгортання в Ethereum Sepolia (`chainId: 11155111`, блок `12322074`)
+## 6. Розгортання в Ethereum Sepolia (`chainId: 11155111`, блок `12322074`) та GitHub
+- **Публічний репозиторій GitHub:** https://github.com/NureParkhomenkoOleksandr/crowdfunding-dapp
 - **`CreatorRegistry`:** `0x2c4670C6aa68F935bEa0efD57374BE50Cd84FE3e` (верифіковано в Etherscan V2)
 - **`RewardToken` (`CFR`):** `0x82837F6Af510246bf61a7B7480FdEc26153aca50` (верифіковано в Etherscan V2)
 - **`Crowdfunding`:** `0xb1053A78EAd18984D9Bd074Fa9BC2Af5187562e7` (верифіковано в Etherscan V2)
-- Повні докази: `deployments/sepolia.json`, `evidence/deploy/sepolia-verification.md`, `evidence/deploy/sepolia-onchain-check.json`.
+- **Ручна демонстрація в Sepolia (2 акаунти MetaMask):** 2 кампанії (`#1` «Розумний сонячний датчик» — `PaidOut`, `0.001 ETH` + `0.1 CFR`; `#2` «Розумна система очищення води» — `Failed`, повернення `0.0005 ETH`, баланс контракту `0.0 ETH`), 10 tx / 11 індексованих подій.
+- Повні докази: `deployments/sepolia.json`, `evidence/deploy/sepolia-verification.md`, `evidence/e2e/sepolia-manual-demo-results.{json,md}`.
 
 ## 7. Прийняті обмеження
 - Не виконувати транзакцій у Ethereum Mainnet.

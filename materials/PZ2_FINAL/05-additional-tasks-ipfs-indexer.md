@@ -60,22 +60,30 @@
   - `GET /api/events?campaignId=&eventName=&actor=&contractName=&limit=` — фільтрований список подій із часовими мітками `blockTimestamp`, посиланнями на `transactionHash` та загальним лічильником `totalIndexed`;
   - `POST /api/ipfs` та `GET /ipfs/:cid` — проксі для завантаження й верифікованого читання JSON-метаданих кампаній (ліміт тіла запиту `256 KB`).
 
-### Жива робота індексатора проти Ethereum Sepolia + IPFS Kubo
-Індексатор і вебінтерфейс перевірено наживо проти розгорнутих контрактів у **Ethereum Sepolia (`chainId: 11155111`)** разом із реальним контейнером **IPFS Kubo `v0.43.1`**. Фактична відповідь `GET /health` (`evidence/indexer/sepolia-health-response.json`):
+### Жива робота індексатора та IPFS Kubo під час ручної демонстрації в Ethereum Sepolia
+Під час ручної демонстрації в **Ethereum Sepolia (`chainId: 11155111`)** із контейнером **IPFS Kubo `v0.43.1`** (`21` P2P-пір) у блокчейн записано **3 реальні `CIDv1`**, усі з яких закріплені в Kubo та зчитуються у вебінтерфейсі:
+- Профіль автора «Лабораторія Web3»: `bafkreiayc4nseqn7bfkfmr3s4axgmiq6s5y76adwricfm6e6vgqycxw3tm`
+- Кампанія #1 («Розумний сонячний датчик»): `bafkreibivxor6a5wfrz4h6nvcshw3qgz53qy4jg5mylnaqwlmxkp52idf4`
+- Кампанія #2 («Розумна система очищення води»): `bafkreibm4xnyqtzhc2cvgpwu6uj4ov2zrlssiclbr524csz5jaamlh4xvy`
+
+Фактична відповідь `GET /health` індексатора після завершення демонстрації (`evidence/indexer/sepolia-health-response.json`):
 
 ```json
 {
   "status": "ok",
   "network": "sepolia",
   "chainId": 11155111,
-  "lastSyncedBlock": 12322354,
-  "indexedEventsCount": 0,
+  "lastSyncedBlock": 12323011,
+  "indexedEventsCount": 11,
   "ipfsMode": "kubo",
   "ipfsIsReal": true,
   "ipfsGatewayUrl": "http://127.0.0.1:8088/ipfs"
 }
 ```
 
+Усі **11 подій** із **10 унікальних транзакцій** Sepolia (`CreatorRegistered`, 2×`CampaignCreated`, 2×`ContributionReceived`, 2×`CampaignFinalized`, `FundsWithdrawn`, `RewardClaimed`, `RewardsMinted`, `RefundClaimed`) проіндексовані без жодного дубліката (`evidence/indexer/sepolia-events-response.json`).
+
 ### Візуальні докази у комплекті скріншотів
-- **`materials/PZ2_FINAL/screenshots/sepolia-indexer-kubo-live.png`** — вебінтерфейс, підключений до реальної мережі **Sepolia (`chainId: 11155111`)**, де активна вкладка «Історія операцій» відображає живий статус індексатора (`IPFS: kubo (мережа)`).
-- **`materials/PZ2_FINAL/screenshots/06-indexer-operation-history.png`** — вкладка **«Історія операцій»** під час браузерного E2E-прогону з `IPFS_MODE=kubo`, де видно живий індикатор (`Індексатор активний (блок #18 • IPFS: kubo (мережа))`), 13 проіндексованих подій із часовими мітками та фільтрацію за `ID кампанії = 1` (5 рядків).
+- **`materials/PZ2_FINAL/screenshots/manual-sepolia/sepolia-10-indexer-history.png`** — вкладка «Історія операцій» у Sepolia: 11 проіндексованих подій, часові мітки, фільтри та посилання на транзакції.
+- **`materials/PZ2_FINAL/screenshots/manual-sepolia/sepolia-11-technical-info.png`** — розкритий блок «Технічна інформація»: `IPFS kubo • підключено`, `Індексатор активний (блок #12322944)`, `Chain ID 11155111` та адреси 3 контрактів.
+- **`materials/PZ2_FINAL/screenshots/manual-sepolia/sepolia-12-ipfs-metadata.png`** — розкриті «Технічні деталі» Кампанії #2: `CIDv1` (`bafkreibm4xnyqtzhc2cvgpwu6uj...`), копіювання CID та відкриття JSON-метаданих.

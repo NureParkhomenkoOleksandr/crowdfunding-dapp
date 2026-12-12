@@ -1,0 +1,649 @@
+{
+  "verifiedAt": "2026-12-12T14:55:41.898Z",
+  "network": {
+    "name": "sepolia",
+    "chainId": 11155111,
+    "latestBlockChecked": 12322991,
+    "deployBlock": 12322074
+  },
+  "contracts": {
+    "CreatorRegistry": {
+      "address": "0x2c4670C6aa68F935bEa0efD57374BE50Cd84FE3e",
+      "etherscanUrl": "https://sepolia.etherscan.io/address/0x2c4670C6aa68F935bEa0efD57374BE50Cd84FE3e#code",
+      "paused": false,
+      "creatorCount": 1
+    },
+    "RewardToken": {
+      "address": "0x82837F6Af510246bf61a7B7480FdEc26153aca50",
+      "etherscanUrl": "https://sepolia.etherscan.io/address/0x82837F6Af510246bf61a7B7480FdEc26153aca50#code",
+      "symbol": "CFR",
+      "totalSupplyWei": "100000000000000000",
+      "totalSupplyCfr": "0.1"
+    },
+    "Crowdfunding": {
+      "address": "0xb1053A78EAd18984D9Bd074Fa9BC2Af5187562e7",
+      "etherscanUrl": "https://sepolia.etherscan.io/address/0xb1053A78EAd18984D9Bd074Fa9BC2Af5187562e7#code",
+      "paused": false,
+      "campaignCount": 2,
+      "contractBalanceWei": "0",
+      "contractBalanceEth": "0.0"
+    }
+  },
+  "accounts": {
+    "adminCreator": {
+      "label": "CrowdFund Admin",
+      "address": "0x97ef2AB0C68D957DEB13D4FAA9fF4BfF6D3CD2eF",
+      "ethBalanceWei": "30194177782117626",
+      "ethBalanceEth": "0.030194177782117626",
+      "cfrBalanceWei": "0",
+      "cfrBalanceCfr": "0.0",
+      "isAdmin": true,
+      "isActiveCreator": true
+    },
+    "backer": {
+      "label": "CrowdFund Backer",
+      "address": "0xf7DBf073DD40D8851396F6CB1d2157Ab11819345",
+      "ethBalanceWei": "43783708465551032",
+      "ethBalanceEth": "0.043783708465551032",
+      "cfrBalanceWei": "100000000000000000",
+      "cfrBalanceCfr": "0.1",
+      "isAdmin": false,
+      "isActiveCreator": false
+    }
+  },
+  "creators": [
+    {
+      "account": "0x97ef2AB0C68D957DEB13D4FAA9fF4BfF6D3CD2eF",
+      "name": "Лабораторія Web3",
+      "metadataCid": "bafkreiayc4nseqn7bfkfmr3s4axgmiq6s5y76adwricfm6e6vgqycxw3tm",
+      "active": true,
+      "registeredAt": 1797081480,
+      "registeredAtIso": "2026-12-12T13:18:00.000Z",
+      "ipfsMetadata": {
+        "schemaVersion": "1.0.0",
+        "title": "Лабораторія Web3",
+        "description": "Тестовий автор краудфандингових кампаній у мережі Ethereum Sepolia.",
+        "category": "Профіль автора",
+        "createdAt": "2026-12-12T13:17:44.284Z"
+      }
+    }
+  ],
+  "campaigns": [
+    {
+      "id": 1,
+      "creator": "0x97ef2AB0C68D957DEB13D4FAA9fF4BfF6D3CD2eF",
+      "goalWei": "1000000000000000",
+      "goalEth": "0.001",
+      "deadline": 1797084888,
+      "deadlineIso": "2026-12-12T14:14:48.000Z",
+      "totalRaisedWei": "1000000000000000",
+      "totalRaisedEth": "0.001",
+      "progressPercent": 100,
+      "contributorCount": 1,
+      "stateCode": 3,
+      "stateName": "PaidOut",
+      "metadataCid": "bafkreibivxor6a5wfrz4h6nvcshw3qgz53qy4jg5mylnaqwlmxkp52idf4",
+      "ipfsMetadata": {
+        "schemaVersion": "1.0.0",
+        "title": "Розумний сонячний датчик",
+        "description": "Розробка автономного датчика моніторингу навколишнього середовища із живленням від сонячної енергії. Зібрані кошти будуть спрямовані на створення та тестування прототипу.",
+        "category": "Технології",
+        "createdAt": "2026-12-12T14:10:04.332Z"
+      },
+      "backerActiveContributionWei": "1000000000000000",
+      "backerActiveContributionEth": "0.001",
+      "backerRewardClaimed": true,
+      "adminActiveContributionWei": "0"
+    },
+    {
+      "id": 2,
+      "creator": "0x97ef2AB0C68D957DEB13D4FAA9fF4BfF6D3CD2eF",
+      "goalWei": "5000000000000000",
+      "goalEth": "0.005",
+      "deadline": 1797086424,
+      "deadlineIso": "2026-12-12T14:40:24.000Z",
+      "totalRaisedWei": "500000000000000",
+      "totalRaisedEth": "0.0005",
+      "progressPercent": 10,
+      "contributorCount": 1,
+      "stateCode": 2,
+      "stateName": "Failed",
+      "metadataCid": "bafkreibm4xnyqtzhc2cvgpwu6uj4ov2zrlssiclbr524csz5jaamlh4xvy",
+      "ipfsMetadata": {
+        "schemaVersion": "1.0.0",
+        "title": "Розумна система очищення води",
+        "description": "Розробка компактної системи очищення води з автоматичним контролем її якості. Зібрані кошти будуть використані для закупівлі компонентів і виготовлення експериментального зразка.",
+        "category": "Технології",
+        "createdAt": "2026-12-12T14:35:51.692Z"
+      },
+      "backerActiveContributionWei": "0",
+      "backerActiveContributionEth": "0.0",
+      "backerRewardClaimed": false,
+      "adminActiveContributionWei": "0"
+    }
+  ],
+  "indexer": {
+    "health": {
+      "status": "ok",
+      "network": "sepolia",
+      "chainId": 11155111,
+      "lastSyncedBlock": 12322991,
+      "indexedEventsCount": 11,
+      "ipfsMode": "kubo",
+      "ipfsIsReal": true,
+      "ipfsGatewayUrl": "http://127.0.0.1:8088/ipfs"
+    },
+    "totalIndexedEvents": 11,
+    "lastSyncedBlock": 12322991
+  },
+  "transactions": [
+    {
+      "txHash": "0x429a95d3f34277375a211b28f27e2067570de2562a97ad8b1072d55ea2d952b6",
+      "etherscanUrl": "https://sepolia.etherscan.io/tx/0x429a95d3f34277375a211b28f27e2067570de2562a97ad8b1072d55ea2d952b6",
+      "blockNumber": 12322536,
+      "blockTimestamp": 1797081480,
+      "blockTimestampIso": "2026-12-12T13:18:00.000Z",
+      "from": "0x97ef2AB0C68D957DEB13D4FAA9fF4BfF6D3CD2eF",
+      "to": "0xdb9B1e94B5b69Df7e401DDbedE43491141047dB3",
+      "valueWei": "0",
+      "valueEth": "0",
+      "status": "success",
+      "gasUsed": "1244206",
+      "effectiveGasPriceWei": "1500000640",
+      "txFeeWei": "1866309796291840",
+      "txFeeEth": "0.00186630979629184",
+      "events": [
+        {
+          "contractName": "CreatorRegistry",
+          "eventName": "CreatorRegistered",
+          "campaignId": null,
+          "actor": "0x97ef2AB0C68D957DEB13D4FAA9fF4BfF6D3CD2eF",
+          "args": {
+            "creator": "0x97ef2AB0C68D957DEB13D4FAA9fF4BfF6D3CD2eF",
+            "name": "Лабораторія Web3",
+            "metadataCid": "bafkreiayc4nseqn7bfkfmr3s4axgmiq6s5y76adwricfm6e6vgqycxw3tm"
+          }
+        }
+      ]
+    },
+    {
+      "txHash": "0x342c57246f3fc877e184ce316dbd20694e4b6701e995f8bc2dc7fc335f2eb8c9",
+      "etherscanUrl": "https://sepolia.etherscan.io/tx/0x342c57246f3fc877e184ce316dbd20694e4b6701e995f8bc2dc7fc335f2eb8c9",
+      "blockNumber": 12322781,
+      "blockTimestamp": 1797084624,
+      "blockTimestampIso": "2026-12-12T14:10:24.000Z",
+      "from": "0x97ef2AB0C68D957DEB13D4FAA9fF4BfF6D3CD2eF",
+      "to": "0xdb9B1e94B5b69Df7e401DDbedE43491141047dB3",
+      "valueWei": "0",
+      "valueEth": "0",
+      "status": "success",
+      "gasUsed": "872956",
+      "effectiveGasPriceWei": "1500000045",
+      "txFeeWei": "1309434039283020",
+      "txFeeEth": "0.00130943403928302",
+      "events": [
+        {
+          "contractName": "Crowdfunding",
+          "eventName": "CampaignCreated",
+          "campaignId": "1",
+          "actor": "0x97ef2AB0C68D957DEB13D4FAA9fF4BfF6D3CD2eF",
+          "args": {
+            "campaignId": "1",
+            "creator": "0x97ef2AB0C68D957DEB13D4FAA9fF4BfF6D3CD2eF",
+            "goal": "1000000000000000",
+            "deadline": "1797084888",
+            "metadataCid": "bafkreibivxor6a5wfrz4h6nvcshw3qgz53qy4jg5mylnaqwlmxkp52idf4"
+          }
+        }
+      ]
+    },
+    {
+      "txHash": "0x7ee9aee7c356689720051c505088e99793b717747e10514692e270e08b66400f",
+      "etherscanUrl": "https://sepolia.etherscan.io/tx/0x7ee9aee7c356689720051c505088e99793b717747e10514692e270e08b66400f",
+      "blockNumber": 12322789,
+      "blockTimestamp": 1797084744,
+      "blockTimestampIso": "2026-12-12T14:12:24.000Z",
+      "from": "0xf7DBf073DD40D8851396F6CB1d2157Ab11819345",
+      "to": "0xb1053A78EAd18984D9Bd074Fa9BC2Af5187562e7",
+      "valueWei": "1000000000000000",
+      "valueEth": "0.001",
+      "status": "success",
+      "gasUsed": "153545",
+      "effectiveGasPriceWei": "1500000044",
+      "txFeeWei": "230317506755980",
+      "txFeeEth": "0.00023031750675598",
+      "events": [
+        {
+          "contractName": "Crowdfunding",
+          "eventName": "ContributionReceived",
+          "campaignId": "1",
+          "actor": "0xf7DBf073DD40D8851396F6CB1d2157Ab11819345",
+          "args": {
+            "campaignId": "1",
+            "backer": "0xf7DBf073DD40D8851396F6CB1d2157Ab11819345",
+            "amount": "1000000000000000",
+            "totalRaised": "1000000000000000"
+          }
+        }
+      ]
+    },
+    {
+      "txHash": "0x3a19021446f533b58547e3f13b1a33b8913debd245f33c19fb0d56cba0a3e969",
+      "etherscanUrl": "https://sepolia.etherscan.io/tx/0x3a19021446f533b58547e3f13b1a33b8913debd245f33c19fb0d56cba0a3e969",
+      "blockNumber": 12322853,
+      "blockTimestamp": 1797085572,
+      "blockTimestampIso": "2026-12-12T14:26:12.000Z",
+      "from": "0xf7DBf073DD40D8851396F6CB1d2157Ab11819345",
+      "to": "0xdb9B1e94B5b69Df7e401DDbedE43491141047dB3",
+      "valueWei": "0",
+      "valueEth": "0",
+      "status": "success",
+      "gasUsed": "259219",
+      "effectiveGasPriceWei": "1500000016",
+      "txFeeWei": "388828504147504",
+      "txFeeEth": "0.000388828504147504",
+      "events": [
+        {
+          "contractName": "Crowdfunding",
+          "eventName": "CampaignFinalized",
+          "campaignId": "1",
+          "actor": null,
+          "args": {
+            "campaignId": "1",
+            "newState": 1,
+            "totalRaised": "1000000000000000",
+            "goal": "1000000000000000",
+            "newStateLabel": "Successful"
+          }
+        }
+      ]
+    },
+    {
+      "txHash": "0x9b03fb2e9f2fad6b2dbc48efda53cc4e2939384e34b6c0e5072016bf6537f4ae",
+      "etherscanUrl": "https://sepolia.etherscan.io/tx/0x9b03fb2e9f2fad6b2dbc48efda53cc4e2939384e34b6c0e5072016bf6537f4ae",
+      "blockNumber": 12322883,
+      "blockTimestamp": 1797085932,
+      "blockTimestampIso": "2026-12-12T14:32:12.000Z",
+      "from": "0x97ef2AB0C68D957DEB13D4FAA9fF4BfF6D3CD2eF",
+      "to": "0xb1053A78EAd18984D9Bd074Fa9BC2Af5187562e7",
+      "valueWei": "0",
+      "valueEth": "0",
+      "status": "success",
+      "gasUsed": "51187",
+      "effectiveGasPriceWei": "1500000013",
+      "txFeeWei": "76780500665431",
+      "txFeeEth": "0.000076780500665431",
+      "events": [
+        {
+          "contractName": "Crowdfunding",
+          "eventName": "FundsWithdrawn",
+          "campaignId": "1",
+          "actor": "0x97ef2AB0C68D957DEB13D4FAA9fF4BfF6D3CD2eF",
+          "args": {
+            "campaignId": "1",
+            "creator": "0x97ef2AB0C68D957DEB13D4FAA9fF4BfF6D3CD2eF",
+            "amount": "1000000000000000"
+          }
+        }
+      ]
+    },
+    {
+      "txHash": "0xcdc6f55a18e7a814512a47c3abc7bd4311134da6b967d41ee8d58d69a050dd62",
+      "etherscanUrl": "https://sepolia.etherscan.io/tx/0xcdc6f55a18e7a814512a47c3abc7bd4311134da6b967d41ee8d58d69a050dd62",
+      "blockNumber": 12322888,
+      "blockTimestamp": 1797086004,
+      "blockTimestampIso": "2026-12-12T14:33:24.000Z",
+      "from": "0xf7DBf073DD40D8851396F6CB1d2157Ab11819345",
+      "to": "0xdb9B1e94B5b69Df7e401DDbedE43491141047dB3",
+      "valueWei": "0",
+      "valueEth": "0",
+      "status": "success",
+      "gasUsed": "585024",
+      "effectiveGasPriceWei": "1500000013",
+      "txFeeWei": "877536007605312",
+      "txFeeEth": "0.000877536007605312",
+      "events": [
+        {
+          "contractName": "Crowdfunding",
+          "eventName": "RewardClaimed",
+          "campaignId": "1",
+          "actor": "0xf7DBf073DD40D8851396F6CB1d2157Ab11819345",
+          "args": {
+            "campaignId": "1",
+            "backer": "0xf7DBf073DD40D8851396F6CB1d2157Ab11819345",
+            "rewardAmount": "100000000000000000"
+          }
+        },
+        {
+          "contractName": "RewardToken",
+          "eventName": "RewardsMinted",
+          "campaignId": null,
+          "actor": "0xf7DBf073DD40D8851396F6CB1d2157Ab11819345",
+          "args": {
+            "to": "0xf7DBf073DD40D8851396F6CB1d2157Ab11819345",
+            "amount": "100000000000000000"
+          }
+        }
+      ]
+    },
+    {
+      "txHash": "0x16e48dd315ec3044f3b25b6f57d3d93094af9bac9145413f641f08847e42dd47",
+      "etherscanUrl": "https://sepolia.etherscan.io/tx/0x16e48dd315ec3044f3b25b6f57d3d93094af9bac9145413f641f08847e42dd47",
+      "blockNumber": 12322900,
+      "blockTimestamp": 1797086160,
+      "blockTimestampIso": "2026-12-12T14:36:00.000Z",
+      "from": "0x97ef2AB0C68D957DEB13D4FAA9fF4BfF6D3CD2eF",
+      "to": "0xdb9B1e94B5b69Df7e401DDbedE43491141047dB3",
+      "valueWei": "0",
+      "valueEth": "0",
+      "status": "success",
+      "gasUsed": "775048",
+      "effectiveGasPriceWei": "1500000013",
+      "txFeeWei": "1162572010075624",
+      "txFeeEth": "0.001162572010075624",
+      "events": [
+        {
+          "contractName": "Crowdfunding",
+          "eventName": "CampaignCreated",
+          "campaignId": "2",
+          "actor": "0x97ef2AB0C68D957DEB13D4FAA9fF4BfF6D3CD2eF",
+          "args": {
+            "campaignId": "2",
+            "creator": "0x97ef2AB0C68D957DEB13D4FAA9fF4BfF6D3CD2eF",
+            "goal": "5000000000000000",
+            "deadline": "1797086424",
+            "metadataCid": "bafkreibm4xnyqtzhc2cvgpwu6uj4ov2zrlssiclbr524csz5jaamlh4xvy"
+          }
+        }
+      ]
+    },
+    {
+      "txHash": "0x89d0ce020f3e01df794abb96e8069958a1385abc9d3e97c3e975ff4bfbc43909",
+      "etherscanUrl": "https://sepolia.etherscan.io/tx/0x89d0ce020f3e01df794abb96e8069958a1385abc9d3e97c3e975ff4bfbc43909",
+      "blockNumber": 12322902,
+      "blockTimestamp": 1797086196,
+      "blockTimestampIso": "2026-12-12T14:36:36.000Z",
+      "from": "0xf7DBf073DD40D8851396F6CB1d2157Ab11819345",
+      "to": "0xb1053A78EAd18984D9Bd074Fa9BC2Af5187562e7",
+      "valueWei": "500000000000000",
+      "valueEth": "0.0005",
+      "status": "success",
+      "gasUsed": "153545",
+      "effectiveGasPriceWei": "1500000012",
+      "txFeeWei": "230317501842540",
+      "txFeeEth": "0.00023031750184254",
+      "events": [
+        {
+          "contractName": "Crowdfunding",
+          "eventName": "ContributionReceived",
+          "campaignId": "2",
+          "actor": "0xf7DBf073DD40D8851396F6CB1d2157Ab11819345",
+          "args": {
+            "campaignId": "2",
+            "backer": "0xf7DBf073DD40D8851396F6CB1d2157Ab11819345",
+            "amount": "500000000000000",
+            "totalRaised": "500000000000000"
+          }
+        }
+      ]
+    },
+    {
+      "txHash": "0x5a29c63303dc7272743d60a62c00a76ea42d64244fa6768b571649c176c155cf",
+      "etherscanUrl": "https://sepolia.etherscan.io/tx/0x5a29c63303dc7272743d60a62c00a76ea42d64244fa6768b571649c176c155cf",
+      "blockNumber": 12322933,
+      "blockTimestamp": 1797086568,
+      "blockTimestampIso": "2026-12-12T14:42:48.000Z",
+      "from": "0xf7DBf073DD40D8851396F6CB1d2157Ab11819345",
+      "to": "0xdb9B1e94B5b69Df7e401DDbedE43491141047dB3",
+      "valueWei": "0",
+      "valueEth": "0",
+      "status": "success",
+      "gasUsed": "216235",
+      "effectiveGasPriceWei": "1500000010",
+      "txFeeWei": "324352502162350",
+      "txFeeEth": "0.00032435250216235",
+      "events": [
+        {
+          "contractName": "Crowdfunding",
+          "eventName": "CampaignFinalized",
+          "campaignId": "2",
+          "actor": null,
+          "args": {
+            "campaignId": "2",
+            "newState": 2,
+            "totalRaised": "500000000000000",
+            "goal": "5000000000000000",
+            "newStateLabel": "Failed"
+          }
+        }
+      ]
+    },
+    {
+      "txHash": "0xcc3bd0ba5a97e9908ec75f656192bca190002bb7d67e2a86e61f813fba344c25",
+      "etherscanUrl": "https://sepolia.etherscan.io/tx/0xcc3bd0ba5a97e9908ec75f656192bca190002bb7d67e2a86e61f813fba344c25",
+      "blockNumber": 12322936,
+      "blockTimestamp": 1797086604,
+      "blockTimestampIso": "2026-12-12T14:43:24.000Z",
+      "from": "0xf7DBf073DD40D8851396F6CB1d2157Ab11819345",
+      "to": "0xb1053A78EAd18984D9Bd074Fa9BC2Af5187562e7",
+      "valueWei": "0",
+      "valueEth": "0",
+      "status": "success",
+      "gasUsed": "49002",
+      "effectiveGasPriceWei": "1500000009",
+      "txFeeWei": "73503000441018",
+      "txFeeEth": "0.000073503000441018",
+      "events": [
+        {
+          "contractName": "Crowdfunding",
+          "eventName": "RefundClaimed",
+          "campaignId": "2",
+          "actor": "0xf7DBf073DD40D8851396F6CB1d2157Ab11819345",
+          "args": {
+            "campaignId": "2",
+            "backer": "0xf7DBf073DD40D8851396F6CB1d2157Ab11819345",
+            "amount": "500000000000000"
+          }
+        }
+      ]
+    }
+  ],
+  "indexedEvents": [
+    {
+      "id": "0x429a95d3f34277375a211b28f27e2067570de2562a97ad8b1072d55ea2d952b6:1",
+      "contractName": "CreatorRegistry",
+      "contractAddress": "0x2c4670C6aa68F935bEa0efD57374BE50Cd84FE3e",
+      "eventName": "CreatorRegistered",
+      "blockNumber": 12322536,
+      "blockTimestamp": 1797081480,
+      "transactionHash": "0x429a95d3f34277375a211b28f27e2067570de2562a97ad8b1072d55ea2d952b6",
+      "logIndex": 1,
+      "campaignId": null,
+      "actor": "0x97ef2AB0C68D957DEB13D4FAA9fF4BfF6D3CD2eF",
+      "args": {
+        "creator": "0x97ef2AB0C68D957DEB13D4FAA9fF4BfF6D3CD2eF",
+        "name": "Лабораторія Web3",
+        "metadataCid": "bafkreiayc4nseqn7bfkfmr3s4axgmiq6s5y76adwricfm6e6vgqycxw3tm"
+      }
+    },
+    {
+      "id": "0x342c57246f3fc877e184ce316dbd20694e4b6701e995f8bc2dc7fc335f2eb8c9:0",
+      "contractName": "Crowdfunding",
+      "contractAddress": "0xb1053A78EAd18984D9Bd074Fa9BC2Af5187562e7",
+      "eventName": "CampaignCreated",
+      "blockNumber": 12322781,
+      "blockTimestamp": 1797084624,
+      "transactionHash": "0x342c57246f3fc877e184ce316dbd20694e4b6701e995f8bc2dc7fc335f2eb8c9",
+      "logIndex": 0,
+      "campaignId": "1",
+      "actor": "0x97ef2AB0C68D957DEB13D4FAA9fF4BfF6D3CD2eF",
+      "args": {
+        "campaignId": "1",
+        "creator": "0x97ef2AB0C68D957DEB13D4FAA9fF4BfF6D3CD2eF",
+        "goal": "1000000000000000",
+        "deadline": "1797084888",
+        "metadataCid": "bafkreibivxor6a5wfrz4h6nvcshw3qgz53qy4jg5mylnaqwlmxkp52idf4"
+      }
+    },
+    {
+      "id": "0x7ee9aee7c356689720051c505088e99793b717747e10514692e270e08b66400f:369",
+      "contractName": "Crowdfunding",
+      "contractAddress": "0xb1053A78EAd18984D9Bd074Fa9BC2Af5187562e7",
+      "eventName": "ContributionReceived",
+      "blockNumber": 12322789,
+      "blockTimestamp": 1797084744,
+      "transactionHash": "0x7ee9aee7c356689720051c505088e99793b717747e10514692e270e08b66400f",
+      "logIndex": 369,
+      "campaignId": "1",
+      "actor": "0xf7DBf073DD40D8851396F6CB1d2157Ab11819345",
+      "args": {
+        "campaignId": "1",
+        "backer": "0xf7DBf073DD40D8851396F6CB1d2157Ab11819345",
+        "amount": "1000000000000000",
+        "totalRaised": "1000000000000000"
+      }
+    },
+    {
+      "id": "0x3a19021446f533b58547e3f13b1a33b8913debd245f33c19fb0d56cba0a3e969:238",
+      "contractName": "Crowdfunding",
+      "contractAddress": "0xb1053A78EAd18984D9Bd074Fa9BC2Af5187562e7",
+      "eventName": "CampaignFinalized",
+      "blockNumber": 12322853,
+      "blockTimestamp": 1797085572,
+      "transactionHash": "0x3a19021446f533b58547e3f13b1a33b8913debd245f33c19fb0d56cba0a3e969",
+      "logIndex": 238,
+      "campaignId": "1",
+      "actor": null,
+      "args": {
+        "campaignId": "1",
+        "newState": 1,
+        "totalRaised": "1000000000000000",
+        "goal": "1000000000000000",
+        "newStateLabel": "Successful"
+      }
+    },
+    {
+      "id": "0x9b03fb2e9f2fad6b2dbc48efda53cc4e2939384e34b6c0e5072016bf6537f4ae:9",
+      "contractName": "Crowdfunding",
+      "contractAddress": "0xb1053A78EAd18984D9Bd074Fa9BC2Af5187562e7",
+      "eventName": "FundsWithdrawn",
+      "blockNumber": 12322883,
+      "blockTimestamp": 1797085932,
+      "transactionHash": "0x9b03fb2e9f2fad6b2dbc48efda53cc4e2939384e34b6c0e5072016bf6537f4ae",
+      "logIndex": 9,
+      "campaignId": "1",
+      "actor": "0x97ef2AB0C68D957DEB13D4FAA9fF4BfF6D3CD2eF",
+      "args": {
+        "campaignId": "1",
+        "creator": "0x97ef2AB0C68D957DEB13D4FAA9fF4BfF6D3CD2eF",
+        "amount": "1000000000000000"
+      }
+    },
+    {
+      "id": "0xcdc6f55a18e7a814512a47c3abc7bd4311134da6b967d41ee8d58d69a050dd62:250",
+      "contractName": "Crowdfunding",
+      "contractAddress": "0xb1053A78EAd18984D9Bd074Fa9BC2Af5187562e7",
+      "eventName": "RewardClaimed",
+      "blockNumber": 12322888,
+      "blockTimestamp": 1797086004,
+      "transactionHash": "0xcdc6f55a18e7a814512a47c3abc7bd4311134da6b967d41ee8d58d69a050dd62",
+      "logIndex": 250,
+      "campaignId": "1",
+      "actor": "0xf7DBf073DD40D8851396F6CB1d2157Ab11819345",
+      "args": {
+        "campaignId": "1",
+        "backer": "0xf7DBf073DD40D8851396F6CB1d2157Ab11819345",
+        "rewardAmount": "100000000000000000"
+      }
+    },
+    {
+      "id": "0xcdc6f55a18e7a814512a47c3abc7bd4311134da6b967d41ee8d58d69a050dd62:252",
+      "contractName": "RewardToken",
+      "contractAddress": "0x82837F6Af510246bf61a7B7480FdEc26153aca50",
+      "eventName": "RewardsMinted",
+      "blockNumber": 12322888,
+      "blockTimestamp": 1797086004,
+      "transactionHash": "0xcdc6f55a18e7a814512a47c3abc7bd4311134da6b967d41ee8d58d69a050dd62",
+      "logIndex": 252,
+      "campaignId": null,
+      "actor": "0xf7DBf073DD40D8851396F6CB1d2157Ab11819345",
+      "args": {
+        "to": "0xf7DBf073DD40D8851396F6CB1d2157Ab11819345",
+        "amount": "100000000000000000"
+      }
+    },
+    {
+      "id": "0x16e48dd315ec3044f3b25b6f57d3d93094af9bac9145413f641f08847e42dd47:1",
+      "contractName": "Crowdfunding",
+      "contractAddress": "0xb1053A78EAd18984D9Bd074Fa9BC2Af5187562e7",
+      "eventName": "CampaignCreated",
+      "blockNumber": 12322900,
+      "blockTimestamp": 1797086160,
+      "transactionHash": "0x16e48dd315ec3044f3b25b6f57d3d93094af9bac9145413f641f08847e42dd47",
+      "logIndex": 1,
+      "campaignId": "2",
+      "actor": "0x97ef2AB0C68D957DEB13D4FAA9fF4BfF6D3CD2eF",
+      "args": {
+        "campaignId": "2",
+        "creator": "0x97ef2AB0C68D957DEB13D4FAA9fF4BfF6D3CD2eF",
+        "goal": "5000000000000000",
+        "deadline": "1797086424",
+        "metadataCid": "bafkreibm4xnyqtzhc2cvgpwu6uj4ov2zrlssiclbr524csz5jaamlh4xvy"
+      }
+    },
+    {
+      "id": "0x89d0ce020f3e01df794abb96e8069958a1385abc9d3e97c3e975ff4bfbc43909:4",
+      "contractName": "Crowdfunding",
+      "contractAddress": "0xb1053A78EAd18984D9Bd074Fa9BC2Af5187562e7",
+      "eventName": "ContributionReceived",
+      "blockNumber": 12322902,
+      "blockTimestamp": 1797086196,
+      "transactionHash": "0x89d0ce020f3e01df794abb96e8069958a1385abc9d3e97c3e975ff4bfbc43909",
+      "logIndex": 4,
+      "campaignId": "2",
+      "actor": "0xf7DBf073DD40D8851396F6CB1d2157Ab11819345",
+      "args": {
+        "campaignId": "2",
+        "backer": "0xf7DBf073DD40D8851396F6CB1d2157Ab11819345",
+        "amount": "500000000000000",
+        "totalRaised": "500000000000000"
+      }
+    },
+    {
+      "id": "0x5a29c63303dc7272743d60a62c00a76ea42d64244fa6768b571649c176c155cf:3",
+      "contractName": "Crowdfunding",
+      "contractAddress": "0xb1053A78EAd18984D9Bd074Fa9BC2Af5187562e7",
+      "eventName": "CampaignFinalized",
+      "blockNumber": 12322933,
+      "blockTimestamp": 1797086568,
+      "transactionHash": "0x5a29c63303dc7272743d60a62c00a76ea42d64244fa6768b571649c176c155cf",
+      "logIndex": 3,
+      "campaignId": "2",
+      "actor": null,
+      "args": {
+        "campaignId": "2",
+        "newState": 2,
+        "totalRaised": "500000000000000",
+        "goal": "5000000000000000",
+        "newStateLabel": "Failed"
+      }
+    },
+    {
+      "id": "0xcc3bd0ba5a97e9908ec75f656192bca190002bb7d67e2a86e61f813fba344c25:388",
+      "contractName": "Crowdfunding",
+      "contractAddress": "0xb1053A78EAd18984D9Bd074Fa9BC2Af5187562e7",
+      "eventName": "RefundClaimed",
+      "blockNumber": 12322936,
+      "blockTimestamp": 1797086604,
+      "transactionHash": "0xcc3bd0ba5a97e9908ec75f656192bca190002bb7d67e2a86e61f813fba344c25",
+      "logIndex": 388,
+      "campaignId": "2",
+      "actor": "0xf7DBf073DD40D8851396F6CB1d2157Ab11819345",
+      "args": {
+        "campaignId": "2",
+        "backer": "0xf7DBf073DD40D8851396F6CB1d2157Ab11819345",
+        "amount": "500000000000000"
+      }
+    }
+  ]
+}
