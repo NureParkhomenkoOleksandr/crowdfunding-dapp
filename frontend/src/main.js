@@ -762,11 +762,11 @@ function renderAccountMetricsAndRoles() {
   if (state.roles.isActiveCreator) {
     dom.creatorRoleNotice.className = "banner banner-success mb-16";
     dom.creatorRoleNoticeText.textContent =
-      "Ваш акаунт має статус активного автора (CREATOR_ROLE). Ви можете завантажити метадані в IPFS і створити нову кампанію.";
+      "Ваш акаунт має статус активного автора. Ви можете створити нову кампанію.";
   } else {
     dom.creatorRoleNotice.className = "banner banner-warning mb-16";
     dom.creatorRoleNoticeText.textContent =
-      "Поточний акаунт не є активним автором. Зареєструйте його через вкладку «Адміністрування» або спробуйте створити кампанію, щоб перевірити блокування NotActiveCreator.";
+      "Поточний акаунт не є активним автором. Зверніться до адміністратора або зареєструйте адресу у вкладці «Адміністрування».";
   }
 
   if (state.roles.isAdmin || state.roles.isPauser) {
@@ -776,7 +776,7 @@ function renderAccountMetricsAndRoles() {
   } else {
     dom.adminRoleNotice.className = "banner banner-warning mb-16";
     dom.adminRoleNoticeText.textContent =
-      "Поточний акаунт не має ролі адміністратора. Спроба виконати адміністративну дію поверне декодовану помилку AccessControlUnauthorizedAccount.";
+      "Поточний акаунт не має прав адміністратора. Керування реєстром авторів та аварійною паузою недоступне.";
   }
 }
 
@@ -994,8 +994,7 @@ function renderCampaignCard(c) {
 
   const title = c.metadata?.title || `Кампанія #${c.id}`;
   const description =
-    c.metadata?.description ||
-    "Метадані IPFS недоступні локально — перевірте запуск шлюзу індексатора (npm run indexer).";
+    c.metadata?.description || "Не вдалося завантажити опис кампанії з IPFS.";
   const category = c.metadata?.category || "Загальне";
   const cidUrl = getIpfsGatewayUrl(c.metadataCid);
 
@@ -1043,7 +1042,7 @@ function renderCampaignCard(c) {
             class="btn btn-ghost btn-sm"
             data-action="finalize"
             data-campaign-id="${c.id}"
-            title="До дедлайну поверне декодовану помилку CampaignStillActive"
+            title="Завершити збір після настання дедлайну"
           >
             Фіналізувати
           </button>
@@ -1401,7 +1400,7 @@ async function loadOperationHistory() {
     dom.indexerHealthBadge.className = "pill pill-ok";
     const syncedBlock = health.lastSyncedBlock ?? health.syncedBlock ?? "—";
     const ipfsSuffix = health.ipfsMode
-      ? ` • IPFS: ${health.ipfsMode} (${health.ipfsIsReal ? "мережа" : "офлайн CIDv1"})`
+      ? ` • IPFS: ${health.ipfsIsReal ? "підключено" : "локально"}`
       : "";
     dom.indexerHealthText.textContent = `Індексатор активний (блок #${syncedBlock}${ipfsSuffix})`;
   } catch {
@@ -1447,7 +1446,7 @@ async function loadOperationHistory() {
             </td>
             <td>
               <div><strong>${escapeHtml(ukLabel)}</strong></div>
-              <div class="muted small-text mono">${escapeHtml(evt.contractName)}.${escapeHtml(evt.eventName)}</div>
+              <div class="muted small-text mono">${escapeHtml(evt.contractName)}</div>
             </td>
             <td>${campaignBadge}</td>
             <td>

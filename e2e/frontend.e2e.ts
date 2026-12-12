@@ -15,9 +15,13 @@ const E2E_RESULTS_DIR = path.join(ROOT_DIR, "evidence", "e2e");
 const JSON_REPORT_PATH = path.join(E2E_RESULTS_DIR, "playwright-e2e-results.json");
 const TXT_REPORT_PATH = path.join(E2E_RESULTS_DIR, "playwright-e2e-results.txt");
 
-const HARDHAT_RPC_URL = "http://127.0.0.1:8545";
-const INDEXER_URL = "http://127.0.0.1:4000";
-const FRONTEND_URL = "http://127.0.0.1:5173";
+const HARDHAT_PORT = Number(process.env.E2E_HARDHAT_PORT || 8545);
+const INDEXER_PORT = Number(process.env.E2E_INDEXER_PORT || 4000);
+const FRONTEND_PORT = Number(process.env.E2E_FRONTEND_PORT || 5173);
+const HARDHAT_RPC_URL = `http://127.0.0.1:${HARDHAT_PORT}`;
+const INDEXER_URL = `http://127.0.0.1:${INDEXER_PORT}`;
+const FRONTEND_URL = `http://127.0.0.1:${FRONTEND_PORT}`;
+const WRITE_EVIDENCE_ARTIFACTS = process.env.E2E_WRITE_EVIDENCE !== "false";
 const EXPECTED_CHAIN_ID_HEX = "0x7a69"; // 31337
 const SEPOLIA_CHAIN_ID_HEX = "0xaa36a7"; // 11155111
 
@@ -762,6 +766,9 @@ async function switchTabAndWait(page: Page, tabName: string): Promise<void> {
 }
 
 async function captureScreenshot(page: Page, filename: string): Promise<string> {
+  if (!WRITE_EVIDENCE_ARTIFACTS) {
+    return `(skipped: ${filename})`;
+  }
   fs.mkdirSync(SCREENSHOTS_DIR, { recursive: true });
   const absPath = path.join(SCREENSHOTS_DIR, filename);
   await sleep(250);
@@ -838,6 +845,10 @@ async function main(): Promise<void> {
   const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), "crowdfund-e2e-"));
   const tempIndexerState = path.join(tempDir, "indexer-state.json");
   const tempIpfsStore = path.join(tempDir, "ipfs-store");
+  const frontendDeploymentsPath = path.join(ROOT_DIR, "frontend", "public", "deployments.json");
+  const originalFrontendDeployments = fs.existsSync(frontendDeploymentsPath)
+    ? fs.readFileSync(frontendDeploymentsPath, "utf8")
+    : null;
 
   const managedProcesses: ManagedProcess[] = [];
   const scenarios: ScenarioResult[] = [];
@@ -860,6 +871,13 @@ async function main(): Promise<void> {
     }
     for (const proc of [...managedProcesses].reverse()) {
       killProcessTree(proc);
+    }
+    if (originalFrontendDeployments !== null && !WRITE_EVIDENCE_ARTIFACTS) {
+      try {
+        fs.writeFileSync(frontendDeploymentsPath, originalFrontendDeployments, "utf8");
+      } catch {
+        // Ignore restore error
+      }
     }
     try {
       fs.rmSync(tempDir, { recursive: true, force: true });
@@ -923,14 +941,14 @@ async function main(): Promise<void> {
     // ------------------------------------------------------------------------
     // 1. Spawn Live Hardhat Node
     // ------------------------------------------------------------------------
-    console.log("[e2e] Starting real Hardhat node on 127.0.0.1:8545...");
+    console.log(`[e2e] Starting real Hardhat node on 127.0.0.1:${HARDHAT_PORT}...`);
     const hardhatProc = spawnManagedProcess("hardhat-node", "npx", [
       "hardhat",
       "node",
       "--hostname",
       "127.0.0.1",
       "--port",
-      "8545"
+      String(HARDHAT_PORT)
     ]);
     managedProcesses.push(hardhatProc);
 
@@ -964,13 +982,13 @@ async function main(): Promise<void> {
     const e2eIpfsApiUrl = process.env.IPFS_API_URL || "http://127.0.0.1:5001";
     const e2eIpfsGatewayUrl =
       process.env.IPFS_GATEWAY_URL ||
-      (e2eIpfsMode === "kubo" ? "http://127.0.0.1:8080/ipfs" : "http://127.0.0.1:4000/ipfs");
+      (e2eIpfsMode === "kubo" ? "http://127.0.0.1:8080/ipfs" : `${INDEXER_URL}/ipfs`);
 
     console.log(
-      `[e2e] Starting real Event Indexer + IPFS server on 127.0.0.1:4000 (IPFS_MODE=${e2eIpfsMode})...`
+      `[e2e] Starting real Event Indexer + IPFS server on 127.0.0.1:${INDEXER_PORT} (IPFS_MODE=${e2eIpfsMode})...`
     );
     const indexerProc = spawnManagedProcess("indexer", "npx", ["tsx", "indexer/server.ts"], {
-      INDEXER_PORT: "4000",
+      INDEXER_PORT: String(INDEXER_PORT),
       INDEXER_POLL_INTERVAL_MS: "500",
       INDEXER_RPC_URL: HARDHAT_RPC_URL,
       INDEXER_STATE_FILE: tempIndexerState,
@@ -998,13 +1016,16 @@ async function main(): Promise<void> {
     // ------------------------------------------------------------------------
     // 4. Spawn Real Frontend Vite Dev Server
     // ------------------------------------------------------------------------
-    console.log("[e2e] Starting real Vite frontend server on 127.0.0.1:5173...");
-    const frontendProc = spawnManagedProcess("frontend-vite", "npm", [
-      "--prefix",
-      "frontend",
-      "run",
-      "dev"
-    ]);
+    console.log(`[e2e] Starting real Vite frontend server on 127.0.0.1:${FRONTEND_PORT}...`);
+    const frontendProc = spawnManagedProcess(
+      "frontend-vite",
+      "npm",
+      ["--prefix", "frontend", "run", "dev", "--", "--port", String(FRONTEND_PORT)],
+      {
+        VITE_INDEXER_URL: INDEXER_URL,
+        VITE_RPC_URL: HARDHAT_RPC_URL
+      }
+    );
     managedProcesses.push(frontendProc);
 
     await waitForCondition(
@@ -1260,7 +1281,7 @@ async function main(): Promise<void> {
         await page.locator("#creatorRoleNoticeText").textContent()
       );
       assert(
-        creatorNotice.includes("CREATOR_ROLE"),
+        creatorNotice.includes("статус активного автора"),
         `Expected active creator notice on Create tab, got '${creatorNotice}'`
       );
 
@@ -1425,7 +1446,7 @@ async function main(): Promise<void> {
         );
 
         assert(
-          notCreatorErr.includes("CREATOR_ROLE") && notCreatorErr.includes("активний автор"),
+          notCreatorErr.includes("зареєстрований") && notCreatorErr.includes("активний автор"),
           `Expected Ukrainian NotActiveCreator error, got '${notCreatorErr}'`
         );
         assert(
@@ -1950,10 +1971,12 @@ async function main(): Promise<void> {
       consoleErrors
     };
 
-    writeReports(report);
-    console.log(`\n[e2e] Reports written to:`);
-    console.log(`  - ${JSON_REPORT_PATH}`);
-    console.log(`  - ${TXT_REPORT_PATH}`);
+    if (WRITE_EVIDENCE_ARTIFACTS) {
+      writeReports(report);
+      console.log(`\n[e2e] Reports written to:`);
+      console.log(`  - ${JSON_REPORT_PATH}`);
+      console.log(`  - ${TXT_REPORT_PATH}`);
+    }
     console.log(
       `[e2e] Final status: ${report.summary.overallStatus} (${passedCount}/${scenarios.length} passed, ` +
         `pageErrors=${pageErrors.length}, consoleErrors=${consoleErrors.length})`

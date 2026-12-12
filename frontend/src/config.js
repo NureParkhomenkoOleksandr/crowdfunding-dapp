@@ -71,7 +71,7 @@ export async function loadDeploymentConfig() {
 
   if (!response.ok) {
     throw new Error(
-      `Не вдалося завантажити /deployments.json (HTTP ${response.status}). Виконайте розгортання контрактів (npm run deploy:local).`
+      `Не вдалося завантажити конфігурацію контрактів (HTTP ${response.status}). Спробуйте оновити сторінку пізніше.`
     );
   }
 
@@ -82,7 +82,7 @@ export async function loadDeploymentConfig() {
     !data?.contracts?.Crowdfunding?.address
   ) {
     throw new Error(
-      "Файл /deployments.json має некоректний формат: відсутні адреси виробничих контрактів."
+      "Конфігурація мережі некоректна: відсутні адреси смарт-контрактів."
     );
   }
 

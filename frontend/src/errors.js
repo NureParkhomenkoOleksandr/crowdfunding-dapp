@@ -4,10 +4,10 @@ import { ethers } from "ethers";
  * Known role hashes for human-readable decoding of AccessControlUnauthorizedAccount.
  */
 const ROLE_LABELS = {
-  [ethers.ZeroHash]: "Адміністратор (DEFAULT_ADMIN_ROLE)",
-  [ethers.id("CREATOR_ROLE")]: "Автор кампанії (CREATOR_ROLE)",
-  [ethers.id("PAUSER_ROLE")]: "Оператор паузи (PAUSER_ROLE)",
-  [ethers.id("MINTER_ROLE")]: "Емітент винагород (MINTER_ROLE)",
+  [ethers.ZeroHash]: "Адміністратор",
+  [ethers.id("CREATOR_ROLE")]: "Автор кампанії",
+  [ethers.id("PAUSER_ROLE")]: "Оператор паузи",
+  [ethers.id("MINTER_ROLE")]: "Емітент винагород",
 };
 
 const STATE_LABELS = {
@@ -117,7 +117,7 @@ function translateCustomError(name, args = []) {
 
     // Crowdfunding custom errors
     case "NotActiveCreator":
-      return "Створювати кампанії може лише зареєстрований та активний автор (CREATOR_ROLE).";
+      return "Створювати кампанії може лише зареєстрований та активний автор.";
     case "InvalidGoal":
       return "Цільова сума збору має бути більшою за 0 ETH і не перевищувати ліміт контракту.";
     case "InvalidDeadline":
@@ -331,11 +331,11 @@ export function decodeError(error, contractInterfaces = []) {
     lowerMsg.includes("connection refused") ||
     lowerMsg.includes("econnrefused")
   ) {
-    return "Немає з'єднання з вузлом блокчейну (RPC). Перевірте, чи запущено локальний вузол Hardhat або вибрано правильну мережу.";
+    return "Немає з'єднання з мережею блокчейну. Перевірте підключення та обрану мережу в MetaMask.";
   }
 
   if (code === "NONCE_EXPIRED" || lowerMsg.includes("nonce too low")) {
-    return "Конфлікт nonce транзакції. Спробуйте скинути активність тестового акаунта у MetaMask або повторіть спробу.";
+    return "Конфлікт nonce транзакції. Повторіть спробу або перевірте очікуючі транзакції у MetaMask.";
   }
 
   if (code === "REPLACEMENT_UNDERPRICED") {

@@ -77,7 +77,7 @@ export async function uploadMetadataToIpfs(payload) {
   if (!response.ok || !body?.cid) {
     const serverErr = body?.error || `HTTP ${response.status}`;
     throw new Error(
-      `Не вдалося завантажити метадані в IPFS (${serverErr}). Переконайтеся, що запущено сервіс індексатора (npm run indexer).`
+      `Не вдалося завантажити метадані в IPFS (${serverErr}). Перевірте доступність сервісу IPFS.`
     );
   }
 

@@ -109,9 +109,8 @@
             <div class="banner-body">
               <strong>Аварійна пауза активна.</strong>
               <span>
-                Контракт <code>Crowdfunding</code> тимчасово призупинено адміністратором. Створення
-                кампаній, внески, виплати, повернення та отримання винагород заблоковано до
-                відновлення роботи.
+                Платформу тимчасово призупинено адміністратором. Створення кампаній, внески,
+                виплати, повернення та отримання винагород заблоковано до відновлення роботи.
               </span>
             </div>
           </div>
@@ -120,7 +119,7 @@
             <div class="banner-body">
               <strong>Режим перегляду (Read-Only):</strong>
               <span>
-                Дані блокчейну, IPFS-метадані та історія операцій завантажено через RPC. Підключіть
+                Перегляд активних кампаній, метаданих IPFS та історії операцій. Підключіть
                 MetaMask для виконання транзакцій.
               </span>
             </div>
@@ -170,20 +169,20 @@
           <article class="stat-card card">
             <span class="stat-label">Усього кампаній</span>
             <strong id="statCampaigns" class="stat-value">—</strong>
-            <span class="stat-sub">Пагінація on-chain</span>
+            <span class="stat-sub">Активні та завершені збори</span>
           </article>
           <article class="stat-card card">
             <span class="stat-label">Зареєстровані автори</span>
             <strong id="statCreators" class="stat-value">—</strong>
-            <span class="stat-sub">CreatorRegistry</span>
+            <span class="stat-sub">Перевірені організатори</span>
           </article>
           <article class="stat-card card">
             <span class="stat-label">Ставка винагороди</span>
             <strong id="statRewardRate" class="stat-value">—</strong>
-            <span class="stat-sub">ERC-20 токенів CFR за 1 ETH</span>
+            <span class="stat-sub">Токенів CFR за 1 ETH</span>
           </article>
           <article class="stat-card card">
-            <span class="stat-label">Стан Crowdfunding</span>
+            <span class="stat-label">Стан платформи</span>
             <strong id="statContractStatus" class="stat-value">—</strong>
             <span id="statNetworkLabel" class="stat-sub">Мережа не визначена</span>
           </article>
@@ -192,8 +191,8 @@
         <!-- Deployed Contract Addresses Bar -->
         <details class="contracts-drawer card">
           <summary>
-            <span>Адреси розгорнутих смарт-контрактів та інфраструктура</span>
-            <span id="contractsSummaryHint" class="muted mono">deployments.json</span>
+            <span>Смарт-контракти платформи</span>
+            <span id="contractsSummaryHint" class="muted mono">Завантаження...</span>
           </summary>
           <div id="contractsInfoGrid" class="contracts-grid">
             <div class="muted">Дані розгортання завантажуються...</div>
@@ -246,7 +245,7 @@
             <div>
               <h2>Каталог кампаній</h2>
               <p class="muted">
-                Метадані завантажуються з IPFS за CIDv1, збереженим у блокчейні.
+                Опис та деталі кампаній зберігаються децентралізовано в IPFS.
               </p>
             </div>
             <div class="panel-controls">
@@ -288,8 +287,7 @@
             <div>
               <h2>Створення нової кампанії</h2>
               <p class="muted">
-                Опис кампанії зберігається в IPFS; у блокчейн записується лише незмінний
-                <code>metadataCid</code>.
+                Опис кампанії зберігається в IPFS, а його CID фіксується у блокчейні.
               </p>
             </div>
           </div>
@@ -312,7 +310,7 @@
                   type="text"
                   maxlength="120"
                   required
-                  placeholder="Напр.: Сонячна мікростанція для університетської лабораторії"
+                  placeholder="Напр.: Сонячна мікростанція для громади"
                 />
               </div>
 
@@ -367,7 +365,7 @@
                       value="duration"
                       checked
                     />
-                    <span>Тривалість від часу блоку</span>
+                    <span>Тривалість збору</span>
                   </label>
                   <label class="radio-option">
                     <input type="radio" name="deadlineMode" value="datetime" />
@@ -395,7 +393,7 @@
                   <input id="campaignDeadlineDatetime" type="datetime-local" />
                 </div>
                 <small id="deadlineHint" class="field-hint">
-                  Дедлайн обчислюється відносно актуального часу блокчейну.
+                  Дата завершення визначається автоматично за поточним часом мережі.
                 </small>
               </div>
             </div>
@@ -428,8 +426,7 @@
             <div>
               <h2>Панель адміністратора</h2>
               <p class="muted">
-                Керування реєстром авторів (<code>CreatorRegistry</code>) та аварійною паузою
-                (<code>Pausable</code>).
+                Керування реєстром авторів та аварійним призупиненням платформи.
               </p>
             </div>
           </div>
@@ -437,8 +434,7 @@
           <div id="adminRoleNotice" class="banner banner-info mb-16">
             <div class="banner-body">
               <span id="adminRoleNoticeText">
-                Адміністративні дії вимагають ролей <code>DEFAULT_ADMIN_ROLE</code> або
-                <code>PAUSER_ROLE</code>.
+                Адміністративні дії доступні лише для уповноважених адміністраторів.
               </span>
             </div>
           </div>
@@ -448,8 +444,7 @@
             <form id="registerCreatorForm" class="card form-card" novalidate>
               <h3>Реєстрація нового автора</h3>
               <p class="muted small-text">
-                Призначає роль <code>CREATOR_ROLE</code> та активує профіль у
-                <code>CreatorRegistry</code>.
+                Додає адресу до реєстру авторів із правом створювати кампанії.
               </p>
 
               <div class="form-field">
@@ -479,12 +474,12 @@
                   type="text"
                   maxlength="100"
                   required
-                  placeholder="Напр.: Лабораторія блокчейн-рішень"
+                  placeholder="Напр.: Фонд зеленої енергетики"
                 />
               </div>
 
               <div class="form-field">
-                <label for="creatorBio">Опис профілю (зберігається в IPFS як CID)</label>
+                <label for="creatorBio">Опис профілю (зберігається в IPFS)</label>
                 <textarea
                   id="creatorBio"
                   rows="2"
@@ -502,9 +497,9 @@
 
             <!-- Emergency Pause Controls Card -->
             <div class="card form-card">
-              <h3>Аварійне керування (Pause / Unpause)</h3>
+              <h3>Аварійне керування</h3>
               <p class="muted small-text">
-                Миттєва зупинка критичних функцій контрактів у разі виявлення інциденту безпеки.
+                Тимчасове призупинення операцій платформи у разі інциденту безпеки.
               </p>
 
               <div class="pause-control-item">
@@ -526,22 +521,13 @@
                   Поставити на паузу
                 </button>
               </div>
-
-              <div class="security-note">
-                <strong>Підказка для захисту:</strong>
-                спробуйте виконати адміністративну дію від звичайного акаунта — інтерфейс
-                розшифрує помилку <code>AccessControlUnauthorizedAccount</code> українською мовою.
-              </div>
             </div>
           </div>
 
           <!-- Registered Creators List -->
           <div class="card mt-20">
             <div class="card-header-row">
-              <div>
-                <h3>Зареєстровані автори</h3>
-                <p class="muted small-text">Дані отримано через <code>getCreators(0, 20)</code></p>
-              </div>
+              <h3>Зареєстровані автори</h3>
               <button id="refreshCreatorsBtn" type="button" class="btn btn-ghost btn-sm">
                 Оновити список
               </button>
@@ -569,14 +555,13 @@
           </div>
         </section>
 
-        <!-- TAB 4: Operation History (Event Indexer) -->
+        <!-- TAB 4: Operation History -->
         <section id="panel-history" class="tab-panel" role="tabpanel">
           <div class="panel-header">
             <div>
-              <h2>Історія операцій (Event Indexer)</h2>
+              <h2>Історія операцій</h2>
               <p class="muted">
-                Події контрактів <code>Crowdfunding</code>, <code>CreatorRegistry</code> та
-                <code>RewardToken</code> із дедуплікацією.
+                Хронологія підтверджених подій платформи у блокчейні.
               </p>
             </div>
             <div class="panel-controls">
@@ -595,17 +580,17 @@
               <label for="filterEventName">Тип події</label>
               <select id="filterEventName">
                 <option value="">Усі події</option>
-                <option value="CampaignCreated">CampaignCreated (Створення кампанії)</option>
-                <option value="ContributionReceived">ContributionReceived (Внесок ETH)</option>
-                <option value="CampaignFinalized">CampaignFinalized (Фіналізація)</option>
-                <option value="FundsWithdrawn">FundsWithdrawn (Виведення коштів)</option>
-                <option value="RefundClaimed">RefundClaimed (Повернення внеску)</option>
-                <option value="RewardClaimed">RewardClaimed (Винагорода CFR)</option>
-                <option value="RewardsMinted">RewardsMinted (Карбування CFR)</option>
-                <option value="CreatorRegistered">CreatorRegistered (Реєстрація автора)</option>
-                <option value="CreatorStatusUpdated">CreatorStatusUpdated (Статус автора)</option>
-                <option value="Paused">Paused (Пауза)</option>
-                <option value="Unpaused">Unpaused (Відновлення)</option>
+                <option value="CampaignCreated">Створення кампанії</option>
+                <option value="ContributionReceived">Внесок ETH</option>
+                <option value="CampaignFinalized">Фіналізація кампанії</option>
+                <option value="FundsWithdrawn">Виведення коштів</option>
+                <option value="RefundClaimed">Повернення внеску</option>
+                <option value="RewardClaimed">Отримання винагороди CFR</option>
+                <option value="RewardsMinted">Карбування CFR</option>
+                <option value="CreatorRegistered">Реєстрація автора</option>
+                <option value="CreatorStatusUpdated">Зміна статусу автора</option>
+                <option value="Paused">Аварійна пауза</option>
+                <option value="Unpaused">Відновлення роботи</option>
               </select>
             </div>
 
@@ -656,8 +641,7 @@
 
       <footer class="footer">
         <div class="container footer-inner">
-          <span>CrowdFund dApp • Варіант A (Краудфандинг із поверненням коштів)</span>
-          <span class="muted">OpenZeppelin v5 • IPFS CIDv1 • Event Indexer • ethers.js v6</span>
+          <span class="muted">CrowdFund dApp • Ethereum Sepolia</span>
         </div>
       </footer>
     </div>

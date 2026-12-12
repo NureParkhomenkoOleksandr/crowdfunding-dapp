@@ -1156,15 +1156,6 @@ textarea {
   margin-top: 2px;
 }
 
-.security-note {
-  padding: 12px 14px;
-  border-radius: var(--radius-sm);
-  background: var(--accent-soft);
-  border: 1px solid color-mix(in srgb, var(--accent) 28%, transparent);
-  font-size: 0.82rem;
-  color: var(--text-secondary);
-}
-
 .card-header-row {
   display: flex;
   align-items: center;
@@ -1253,7 +1244,8 @@ textarea {
   padding: 14px 20px;
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;
+  text-align: center;
   gap: 12px;
   font-size: 0.8rem;
   flex-wrap: wrap;
