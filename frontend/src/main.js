@@ -479,8 +479,13 @@ async function setupReadContracts() {
   if (state.browserProvider && state.account && !state.isWrongNetwork) {
     state.readProvider = state.browserProvider;
   } else {
-    const rpcProvider = new ethers.JsonRpcProvider(DEFAULT_RPC_URL);
-    rpcProvider.pollingInterval = 3500;
+    const networkMeta = getNetworkMeta(state.expectedChainId);
+    const readRpcUrl =
+      import.meta.env.VITE_RPC_URL ||
+      (networkMeta.rpcUrls && networkMeta.rpcUrls[0]) ||
+      DEFAULT_RPC_URL;
+    const rpcProvider = new ethers.JsonRpcProvider(readRpcUrl);
+    rpcProvider.pollingInterval = state.expectedChainId === 31337 ? 3500 : 12000;
     state.readProvider = rpcProvider;
   }
 

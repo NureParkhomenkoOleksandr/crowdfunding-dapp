@@ -1,0 +1,10 @@
+﻿{
+    "status":  "ok",
+    "network":  "sepolia",
+    "chainId":  11155111,
+    "lastSyncedBlock":  12322127,
+    "indexedEventsCount":  0,
+    "ipfsMode":  "kubo",
+    "ipfsIsReal":  true,
+    "ipfsGatewayUrl":  "http://127.0.0.1:8080/ipfs"
+}

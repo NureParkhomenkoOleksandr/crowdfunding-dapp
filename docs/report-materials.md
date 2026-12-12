@@ -438,13 +438,23 @@ function claimRefund(uint256 campaignId) external {
 | `Crowdfunding` | `0x9fE46736679d2D9a65F0992F2272dE9f3c7fa6e0` | Розгорнуто, підключено до реєстру та токена |
 
 ### 11.2. Публічна тестова мережа Ethereum Sepolia (`sepolia`, `chainId: 11155111`)
+Джерела: `evidence/deploy/sepolia-deployment.json`, `evidence/deploy/sepolia-verification.md`, `evidence/deploy/sepolia-onchain-check.json`, `evidence/deploy/sepolia-preflight-pass.txt`.
+- **Deployer / Admin:** `0x97ef2AB0C68D957DEB13D4FAA9fF4BfF6D3CD2eF`
+- **Блок розгортання:** `12322074` (`2026-12-12T11:40:48.029Z`)
+- **Параметри:** `REWARD_TOKEN_NAME="CrowdFund Reward"`, `REWARD_TOKEN_SYMBOL="CFR"`, `REWARD_RATE=100`
+- **Фактична вартість розгортання (4 транзакції):** `29,787,537,782,617 wei` (`0.000029787537782617 ETH`), залишок балансу deployer: `0.033609274128433541 ETH`.
+
 | Контракт | Адреса (Sepolia `11155111`) | Посилання на верифікований код (Sepolia Etherscan) | Статус верифікації |
 |---|---|---|---|
-| `CreatorRegistry` | `[Очікує виконання PZ2-04]` | `[Очікує виконання PZ2-04]` | `[Очікує виконання PZ2-04]` |
-| `RewardToken` | `[Очікує виконання PZ2-04]` | `[Очікує виконання PZ2-04]` | `[Очікує виконання PZ2-04]` |
-| `Crowdfunding` | `[Очікує виконання PZ2-04]` | `[Очікує виконання PZ2-04]` | `[Очікує виконання PZ2-04]` |
+| `CreatorRegistry` | `0x2c4670C6aa68F935bEa0efD57374BE50Cd84FE3e` | https://sepolia.etherscan.io/address/0x2c4670C6aa68F935bEa0efD57374BE50Cd84FE3e#code | **Верифіковано (`solc 0.8.24`)** |
+| `RewardToken` | `0x82837F6Af510246bf61a7B7480FdEc26153aca50` | https://sepolia.etherscan.io/address/0x82837F6Af510246bf61a7B7480FdEc26153aca50#code | **Верифіковано (`solc 0.8.24`)** |
+| `Crowdfunding` | `0xb1053A78EAd18984D9Bd074Fa9BC2Af5187562e7` | https://sepolia.etherscan.io/address/0xb1053A78EAd18984D9Bd074Fa9BC2Af5187562e7#code | **Верифіковано (`solc 0.8.24`)** |
 
-Після виконання `npm run deploy:sepolia` та `npm run verify:sepolia` за посібником `docs/sepolia-deployment-guide.md` фактичні адреси й посилання будуть автоматично збережені у `deployments/sepolia.json` та `evidence/deploy/sepolia-verification.md` і мають бути перенесені до таблиці вище.
+**Хеші транзакцій розгортання у Sepolia:**
+- `CreatorRegistry` deploy (блок `12322074`): [`0xe47e7cb11e9d6ad6646482516705cd35805ffdb718b949f04e6c1aa232675de2`](https://sepolia.etherscan.io/tx/0xe47e7cb11e9d6ad6646482516705cd35805ffdb718b949f04e6c1aa232675de2)
+- `RewardToken` deploy (блок `12322075`): [`0x43c8b0c87926c7dbd98fa81507dd411584a7fc4cae67267efdc47b676f5d2814`](https://sepolia.etherscan.io/tx/0x43c8b0c87926c7dbd98fa81507dd411584a7fc4cae67267efdc47b676f5d2814)
+- `Crowdfunding` deploy (блок `12322076`): [`0x3e6ef22df4011f6ba1216f1e4ccbac20669b77ebfbe63933d88d698d2a2793c3`](https://sepolia.etherscan.io/tx/0x3e6ef22df4011f6ba1216f1e4ccbac20669b77ebfbe63933d88d698d2a2793c3)
+- `RewardToken.grantRole(MINTER_ROLE, Crowdfunding)` (блок `12322077`): [`0xfa1c73060419a7629093636c273e0110327eab8940b1406d34ed16cba4e6afbb`](https://sepolia.etherscan.io/tx/0xfa1c73060419a7629093636c273e0110327eab8940b1406d34ed16cba4e6afbb)
 
 ---
 
@@ -456,8 +466,8 @@ function claimRefund(uint256 campaignId) external {
 | 2 | Звіт покриття коду (`npm run coverage` — 100.00% Lines / 98.81% Branches) | Потрібно зняти скріншот термінала / HTML-звіту (текстовий лог уже збережено) | Лог: `evidence/coverage/coverage-report.txt` |
 | 3 | Звіт статичного аналізу Slither (`npm run slither` — 0 High/Medium + vulnerable `reentrancy-eth`) | Потрібно зняти скріншот термінала (текстові логи збережено) | Логи: `evidence/slither/slither-production.txt`, `evidence/slither/slither-vulnerable.txt` |
 | 4 | Газовий звіт і таблиця оптимізацій (`npm run gas-report`, `npm run gas:benchmark`) | Потрібно зняти скріншот термінала (текстові логи збережено) | Логи: `evidence/gas/hardhat-gas-report.txt`, `evidence/gas/gas-optimization-comparison.md` |
-| 5 | Каталог кампаній у вебінтерфейсі з живими даними з блокчейну та IPFS CIDv1 | **Уже збережено (локально)** | `evidence/screenshots/ui-campaigns-live.png`, `03-campaign-created-ipfs.png`, `05-campaigns-paidout-and-failed.png` |
-| 6 | Верифіковані контракти `CreatorRegistry`, `RewardToken`, `Crowdfunding` у Sepolia Etherscan (`Contract` із зеленою галочкою) | `[Очікує виконання PZ2-04]` | Після `npm run deploy:sepolia` та `npm run verify:sepolia` |
+| 5 | Каталог кампаній у вебінтерфейсі з живими даними з блокчейну (Localhost + Sepolia) та IPFS CIDv1 | **Уже збережено** | `evidence/screenshots/sepolia-ui-live.png`, `sepolia-indexer-kubo-live.png`, `ui-campaigns-live.png`, `03-campaign-created-ipfs.png`, `05-campaigns-paidout-and-failed.png` |
+| 6 | Верифіковані контракти `CreatorRegistry`, `RewardToken`, `Crowdfunding` у Sepolia Etherscan (`Contract` із зеленою галочкою) | Верифікацію виконано (3/3); скріншоти вебсторінок Etherscan зняти вручну в браузері (Cloudflare блокує headless) | Посилання `#code` у розд. 11.2 та `evidence/deploy/sepolia-verification.md` |
 | 7 | Попередження неправильної мережі та перемикання на цільову мережу | **Уже збережено (Playwright/локально)**; для MetaMask-вікна на Sepolia — на PZ2-04 | `evidence/screenshots/01-wrong-network-banner.png` |
 | 8 | Покроковий сценарій в інтерфейсі: адміністрування (реєстрація автора), створення кампанії + IPFS CID, декодована українська помилка, виплачена та провалена кампанії | **Уже збережено (Playwright/локально)**; фінальні MetaMask-скріншоти на Sepolia — на PZ2-04 | `evidence/screenshots/02-admin-panel.png`, `03-campaign-created-ipfs.png`, `04-error-decoding-uk.png`, `05-campaigns-paidout-and-failed.png` |
 | 9 | Вкладка «Історія операцій» (індексатор подій із часовими мітками, фільтрами та tx-хешами) | **Уже збережено (Playwright/локально)** | `evidence/screenshots/06-indexer-operation-history.png` |
@@ -483,8 +493,8 @@ function claimRefund(uint256 campaignId) external {
 | M13 | Безпека і тести | Звіт Slither із поясненням до кожного зауваження | **Виконано** | `evidence/slither/slither-production.{txt,json}`, `slither-vulnerable.{txt,json}`, розбір усіх 7 зауважень |
 | M14 | Газ і розгортання | Звіт про газ по функціях | **Виконано** | `evidence/gas/hardhat-gas-report.txt` |
 | M15 | Газ і розгортання | Щонайменше дві реальні оптимізації газу з таблицею «до і після» | **Виконано** | `scripts/gas-benchmark.ts`, `evidence/gas/gas-optimization-comparison.{md,json}` |
-| M16 | Газ і розгортання | Параметризований скрипт розгортання; контракти розгорнуті локально і в Sepolia | **Очікує PZ2-04 (Sepolia)** | Локально виконано (`evidence/deploy/localhost-deployment.json`); для Sepolia готові `scripts/deploy.ts`, `scripts/preflight-sepolia.ts` та `docs/sepolia-deployment-guide.md` |
-| M17 | Газ і розгортання | Адреси контрактів і посилання на верифікований код наведені у звіті | **Очікує PZ2-04 (Sepolia)** | Авто-верифікація в `scripts/deploy.ts` та автономний `scripts/verify-sepolia.ts` (Etherscan V2) готові; локальні адреси зафіксовані |
+| M16 | Газ і розгортання | Параметризований скрипт розгортання; контракти розгорнуті локально і в Sepolia | **Виконано** | Локально (`evidence/deploy/localhost-deployment.json`) і в Sepolia (`evidence/deploy/sepolia-deployment.json`, `sepolia-onchain-check.json`, блок `12322074`) |
+| M17 | Газ і розгортання | Адреси контрактів і посилання на верифікований код наведені у звіті | **Виконано** | Усі 3 контракти верифіковано в Sepolia Etherscan V2 (`evidence/deploy/sepolia-verification.{json,md}`, розд. 11.2) |
 | M18 | Застосунок | Підключення MetaMask і перевірка мережі | **Виконано** | `frontend/src/main.js`, `frontend/src/config.js` (`eth_requestAccounts`, `accountsChanged`, `chainChanged`, `wallet_switchEthereumChain`) |
 | M19 | Застосунок | Читання стану, надсилання транзакцій із відображенням статусу, реакція на події | **Виконано** | `frontend/src/main.js`, `frontend/index.html`, `evidence/screenshots/ui-campaigns-live.png` |
 | M20 | Застосунок | Зрозумілі повідомлення про помилки (декодування Custom Errors) | **Виконано** | `frontend/src/errors.js` (український переклад усіх custom errors, OpenZeppelin і MetaMask помилок без hex) |
@@ -504,7 +514,7 @@ function claimRefund(uint256 campaignId) external {
 - **Покриття коду:** досягнуто **100.00% рядків (Lines)**, **100.00% інструкцій (Stmts)**, **100.00% функцій (Funcs)** та **98.81% гілок (Branches)** для всіх виробничих контрактів (норма методички: >= 90%).
 - **Безпека:** експериментально доведено успішне викрадення **3.0 ETH** жертви через reentrancy у навчальному `VulnerableCrowdfunding` (`reentrancyCount = 3`) і повне відбиття тієї самої атаки у виробничому `Crowdfunding` завдяки CEI + `ReentrancyGuard`. Статичний аналіз **Slither 0.11.6** (102 детектори) зафіксував **0 High**, **0 Medium** та **0 Reentrancy** у виробничих контрактах (усі 7 зауважень `Low`/`Informational` обґрунтовано).
 - **Оптимізація газу:** комбінація пакування структури `Campaign` (із 6 до 2 фіксованих слотів) та кешування/`calldata`/`unchecked` зменшила витрати газу на **−41.69%** для першого внеску `contribute` (з `100,028` до `58,325` gas), на **−37.74%** для `finalizeCampaign` (з `57,270` до `35,659` gas), на **−31.75%** для пагінованого читання `getCampaigns(0, 5)` (з `132,657` до `90,534` gas) та на **−14.41% / −15.75%** для `createCampaign` (до `171,027` / `153,927` gas).
-- **Публічне розгортання:** локальне розгортання виконано повністю; розгортання та верифікація у мережі Sepolia повністю автоматизовані (`scripts/deploy.ts`, посібник `docs/sepolia-deployment-guide.md`) і очікують на виконання етапу **PZ2-04**.
+- **Публічне розгортання та верифікація:** усі три виробничі контракти розгорнуто в **Ethereum Sepolia (`chainId = 11155111`, блок `12322074`)** за `0.000029787537782617 ETH` (`29,787,537,782,617 wei`) і **успішно верифіковано на Sepolia Etherscan V2** (`evidence/deploy/sepolia-verification.md`), індексатор та фронтенд перевірено у зв'язці з Sepolia та живим IPFS Kubo `v0.43.1`.
 
 ---
 

@@ -1,0 +1,10 @@
+﻿{
+    "network":  "sepolia",
+    "chainId":  11155111,
+    "lastSyncedBlock":  12322127,
+    "count":  0,
+    "totalIndexed":  0,
+    "events":  [
+
+               ]
+}

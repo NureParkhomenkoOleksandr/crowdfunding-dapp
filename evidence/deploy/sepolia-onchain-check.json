@@ -1,0 +1,84 @@
+{
+  "checkedAt": "2026-12-12T11:44:56.772Z",
+  "network": "sepolia",
+  "chainId": 11155111,
+  "deployBlock": 12322074,
+  "deployer": "0x97ef2AB0C68D957DEB13D4FAA9fF4BfF6D3CD2eF",
+  "deployerBalanceAfterWei": "33609274128433541",
+  "deployerBalanceAfterEth": "0.033609274128433541",
+  "totalDeploymentGasUsed": "27664479",
+  "totalDeploymentCostWei": "29787537782617",
+  "totalDeploymentCostEth": "0.000029787537782617",
+  "transactions": {
+    "CreatorRegistry": {
+      "hash": "0xe47e7cb11e9d6ad6646482516705cd35805ffdb718b949f04e6c1aa232675de2",
+      "blockNumber": 12322074,
+      "status": 1,
+      "gasUsed": "9182781",
+      "effectiveGasPriceWei": "2000038",
+      "costWei": "18365910945678",
+      "costEth": "0.000018365910945678"
+    },
+    "RewardToken": {
+      "hash": "0x43c8b0c87926c7dbd98fa81507dd411584a7fc4cae67267efdc47b676f5d2814",
+      "blockNumber": 12322075,
+      "status": 1,
+      "gasUsed": "5710487",
+      "effectiveGasPriceWei": "2000036",
+      "costWei": "11421179577532",
+      "costEth": "0.000011421179577532"
+    },
+    "Crowdfunding": {
+      "hash": "0x3e6ef22df4011f6ba1216f1e4ccbac20669b77ebfbe63933d88d698d2a2793c3",
+      "blockNumber": 12322076,
+      "status": 1,
+      "gasUsed": "12637700",
+      "effectiveGasPriceWei": "35",
+      "costWei": "442319500",
+      "costEth": "0.0000000004423195"
+    },
+    "grantMinterRole": {
+      "hash": "0xfa1c73060419a7629093636c273e0110327eab8940b1406d34ed16cba4e6afbb",
+      "blockNumber": 12322077,
+      "status": 1,
+      "gasUsed": "133511",
+      "effectiveGasPriceWei": "37",
+      "costWei": "4939907",
+      "costEth": "0.000000000004939907"
+    }
+  },
+  "contracts": {
+    "CreatorRegistry": {
+      "address": "0x2c4670C6aa68F935bEa0efD57374BE50Cd84FE3e",
+      "bytecodeBytes": 5654,
+      "creatorCount": "0",
+      "paused": false,
+      "deployerHasAdminRole": true,
+      "deployerHasPauserRole": true
+    },
+    "RewardToken": {
+      "address": "0x82837F6Af510246bf61a7B7480FdEc26153aca50",
+      "bytecodeBytes": 3331,
+      "name": "CrowdFund Reward",
+      "symbol": "CFR",
+      "decimals": 18,
+      "totalSupply": "0",
+      "paused": false,
+      "deployerHasAdminRole": true,
+      "crowdfundingHasMinterRole": true
+    },
+    "Crowdfunding": {
+      "address": "0xb1053A78EAd18984D9Bd074Fa9BC2Af5187562e7",
+      "bytecodeBytes": 7815,
+      "creatorRegistryRef": "0x2c4670C6aa68F935bEa0efD57374BE50Cd84FE3e",
+      "rewardTokenRef": "0x82837F6Af510246bf61a7B7480FdEc26153aca50",
+      "wiringMatchesDeployment": true,
+      "rewardRate": "100",
+      "campaignCount": "0",
+      "paused": false,
+      "deployerHasAdminRole": true,
+      "deployerHasPauserRole": true
+    }
+  },
+  "allOnChainAssertionsPassed": true
+}

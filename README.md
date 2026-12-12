@@ -78,8 +78,13 @@ npm run frontend:dev
 npm run demo:local
 ```
 
-## Розгортання та верифікація в Ethereum Sepolia (етап PZ2-04)
-Детальна покрокова інструкція для користувача: **`docs/sepolia-deployment-guide.md`**.
+## Розгортання та верифікація в Ethereum Sepolia (етап PZ2-04 — виконано)
+Усі три виробничі контракти розгорнуто у **Sepolia (`chainId: 11155111`, блок `12322074`)** та верифіковано в **Sepolia Etherscan V2**:
+- **`CreatorRegistry`:** `0x2c4670C6aa68F935bEa0efD57374BE50Cd84FE3e` — https://sepolia.etherscan.io/address/0x2c4670C6aa68F935bEa0efD57374BE50Cd84FE3e#code
+- **`RewardToken` (`CFR`):** `0x82837F6Af510246bf61a7B7480FdEc26153aca50` — https://sepolia.etherscan.io/address/0x82837F6Af510246bf61a7B7480FdEc26153aca50#code
+- **`Crowdfunding`:** `0xb1053A78EAd18984D9Bd074Fa9BC2Af5187562e7` — https://sepolia.etherscan.io/address/0xb1053A78EAd18984D9Bd074Fa9BC2Af5187562e7#code
+
+Детальна покрокова інструкція для відтворення: **`docs/sepolia-deployment-guide.md`**.
 
 ```bash
 # 1. Заповніть .env (SEPOLIA_RPC_URL, DEPLOYER_PRIVATE_KEY, ETHERSCAN_API_KEY, IPFS_MODE=pinata + PINATA_JWT)

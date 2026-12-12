@@ -61,7 +61,13 @@
 - `npm run frontend:dev` — запуск вебінтерфейсу Vite
 - `npm run demo:local` — консольний локальний E2E-сценарій від 4 акаунтів
 
-## 6. Прийняті обмеження
+## 6. Розгортання в Ethereum Sepolia (`chainId: 11155111`, блок `12322074`)
+- **`CreatorRegistry`:** `0x2c4670C6aa68F935bEa0efD57374BE50Cd84FE3e` (верифіковано в Etherscan V2)
+- **`RewardToken` (`CFR`):** `0x82837F6Af510246bf61a7B7480FdEc26153aca50` (верифіковано в Etherscan V2)
+- **`Crowdfunding`:** `0xb1053A78EAd18984D9Bd074Fa9BC2Af5187562e7` (верифіковано в Etherscan V2)
+- Повні докази: `deployments/sepolia.json`, `evidence/deploy/sepolia-verification.md`, `evidence/deploy/sepolia-onchain-check.json`.
+
+## 7. Прийняті обмеження
 - Не виконувати транзакцій у Ethereum Mainnet.
 - Не зберігати приватні ключі в коді або репозиторії.
 - Не реалізовувати додаткові завдання, окрім обраних двох (IPFS + індексатор подій).

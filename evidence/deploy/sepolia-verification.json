@@ -1,0 +1,56 @@
+{
+  "verifiedAt": "2026-12-12T12:04:42.011Z",
+  "network": "sepolia",
+  "chainId": 11155111,
+  "deployBlock": 12322074,
+  "deployer": "0x97ef2AB0C68D957DEB13D4FAA9fF4BfF6D3CD2eF",
+  "grantMinterRoleTxHash": "0xfa1c73060419a7629093636c273e0110327eab8940b1406d34ed16cba4e6afbb",
+  "grantMinterRoleTxUrl": "https://sepolia.etherscan.io/tx/0xfa1c73060419a7629093636c273e0110327eab8940b1406d34ed16cba4e6afbb",
+  "allVerified": true,
+  "contracts": {
+    "CreatorRegistry": {
+      "name": "CreatorRegistry",
+      "address": "0x2c4670C6aa68F935bEa0efD57374BE50Cd84FE3e",
+      "constructorArgs": [
+        "0x97ef2AB0C68D957DEB13D4FAA9fF4BfF6D3CD2eF"
+      ],
+      "deployTxHash": "0xe47e7cb11e9d6ad6646482516705cd35805ffdb718b949f04e6c1aa232675de2",
+      "deployTxUrl": "https://sepolia.etherscan.io/tx/0xe47e7cb11e9d6ad6646482516705cd35805ffdb718b949f04e6c1aa232675de2",
+      "etherscanCodeUrl": "https://sepolia.etherscan.io/address/0x2c4670C6aa68F935bEa0efD57374BE50Cd84FE3e#code",
+      "status": "verified",
+      "verified": true,
+      "message": "Verified successfully on Etherscan"
+    },
+    "RewardToken": {
+      "name": "RewardToken",
+      "address": "0x82837F6Af510246bf61a7B7480FdEc26153aca50",
+      "constructorArgs": [
+        "CrowdFund Reward",
+        "CFR",
+        "0x97ef2AB0C68D957DEB13D4FAA9fF4BfF6D3CD2eF"
+      ],
+      "deployTxHash": "0x43c8b0c87926c7dbd98fa81507dd411584a7fc4cae67267efdc47b676f5d2814",
+      "deployTxUrl": "https://sepolia.etherscan.io/tx/0x43c8b0c87926c7dbd98fa81507dd411584a7fc4cae67267efdc47b676f5d2814",
+      "etherscanCodeUrl": "https://sepolia.etherscan.io/address/0x82837F6Af510246bf61a7B7480FdEc26153aca50#code",
+      "status": "verified",
+      "verified": true,
+      "message": "Verified successfully on Etherscan"
+    },
+    "Crowdfunding": {
+      "name": "Crowdfunding",
+      "address": "0xb1053A78EAd18984D9Bd074Fa9BC2Af5187562e7",
+      "constructorArgs": [
+        "0x2c4670C6aa68F935bEa0efD57374BE50Cd84FE3e",
+        "0x82837F6Af510246bf61a7B7480FdEc26153aca50",
+        "100",
+        "0x97ef2AB0C68D957DEB13D4FAA9fF4BfF6D3CD2eF"
+      ],
+      "deployTxHash": "0x3e6ef22df4011f6ba1216f1e4ccbac20669b77ebfbe63933d88d698d2a2793c3",
+      "deployTxUrl": "https://sepolia.etherscan.io/tx/0x3e6ef22df4011f6ba1216f1e4ccbac20669b77ebfbe63933d88d698d2a2793c3",
+      "etherscanCodeUrl": "https://sepolia.etherscan.io/address/0xb1053A78EAd18984D9Bd074Fa9BC2Af5187562e7#code",
+      "status": "verified",
+      "verified": true,
+      "message": "Verified successfully on Etherscan"
+    }
+  }
+}
