@@ -117,10 +117,10 @@
 
           <div id="readOnlyBanner" class="banner banner-info hidden">
             <div class="banner-body">
-              <strong>Режим перегляду (Read-Only):</strong>
+              <strong>Режим перегляду:</strong>
               <span>
-                Перегляд активних кампаній, метаданих IPFS та історії операцій. Підключіть
-                MetaMask для виконання транзакцій.
+                Переглядайте активні кампанії та історію операцій. Підключіть MetaMask, щоб
+                підтримувати проєкти або створювати збори.
               </span>
             </div>
             <button id="readOnlyConnectBtn" type="button" class="btn btn-primary btn-sm">
@@ -130,7 +130,7 @@
 
           <div id="setupErrorBanner" class="banner banner-danger hidden" role="alert">
             <div class="banner-body">
-              <strong>Помилка ініціалізації dApp:</strong>
+              <strong>Помилка завантаження платформи:</strong>
               <span id="setupErrorText"></span>
             </div>
             <button id="retryInitBtn" type="button" class="btn btn-secondary btn-sm">
@@ -161,7 +161,7 @@
         <!-- Live Blockchain Event Notification Pill -->
         <div id="liveEventToast" class="live-toast hidden" role="status" aria-live="polite">
           <span class="pulse-dot"></span>
-          <span id="liveEventToastText">Оновлено за подією блокчейну</span>
+          <span id="liveEventToastText">Дані оновлено</span>
         </div>
 
         <!-- Dashboard Overview Stats -->
@@ -187,17 +187,6 @@
             <span id="statNetworkLabel" class="stat-sub">Мережа не визначена</span>
           </article>
         </section>
-
-        <!-- Deployed Contract Addresses Bar -->
-        <details class="contracts-drawer card">
-          <summary>
-            <span>Смарт-контракти платформи</span>
-            <span id="contractsSummaryHint" class="muted mono">Завантаження...</span>
-          </summary>
-          <div id="contractsInfoGrid" class="contracts-grid">
-            <div class="muted">Дані розгортання завантажуються...</div>
-          </div>
-        </details>
 
         <!-- Primary Navigation Tabs -->
         <nav class="tabs-bar" role="tablist" aria-label="Розділи застосунку">
@@ -245,7 +234,7 @@
             <div>
               <h2>Каталог кампаній</h2>
               <p class="muted">
-                Опис та деталі кампаній зберігаються децентралізовано в IPFS.
+                Обирайте проєкти, стежте за прогресом збору та підтримуйте ініціативи в ETH.
               </p>
             </div>
             <div class="panel-controls">
@@ -266,7 +255,7 @@
 
           <div id="campaignsGrid" class="campaigns-grid">
             <div class="empty-state card">
-              <p>Завантаження кампаній зі смарт-контракту...</p>
+              <p>Завантаження кампаній...</p>
             </div>
           </div>
 
@@ -281,13 +270,13 @@
           </div>
         </section>
 
-        <!-- TAB 2: Creator Panel (IPFS + Create Campaign) -->
+        <!-- TAB 2: Creator Panel -->
         <section id="panel-create" class="tab-panel" role="tabpanel">
           <div class="panel-header">
             <div>
               <h2>Створення нової кампанії</h2>
               <p class="muted">
-                Опис кампанії зберігається в IPFS, а його CID фіксується у блокчейні.
+                Заповніть інформацію про проєкт, вкажіть цільову суму та термін збору коштів.
               </p>
             </div>
           </div>
@@ -329,7 +318,7 @@
             </div>
 
             <div class="form-field">
-              <label for="campaignDescription">Детальний опис кампанії (зберігається в IPFS) *</label>
+              <label for="campaignDescription">Детальний опис кампанії *</label>
               <textarea
                 id="campaignDescription"
                 name="description"
@@ -393,13 +382,13 @@
                   <input id="campaignDeadlineDatetime" type="datetime-local" />
                 </div>
                 <small id="deadlineHint" class="field-hint">
-                  Дата завершення визначається автоматично за поточним часом мережі.
+                  Дата завершення визначається автоматично.
                 </small>
               </div>
             </div>
 
             <div id="ipfsPreviewBox" class="ipfs-preview hidden">
-              <span class="badge badge-ipfs">IPFS CIDv1</span>
+              <span class="badge badge-ipfs">Метадані</span>
               <code id="ipfsPreviewCid" class="mono"></code>
               <a
                 id="ipfsPreviewLink"
@@ -408,13 +397,13 @@
                 rel="noopener noreferrer"
                 class="link-sm"
               >
-                Відкрити JSON ↗
+                Переглянути ↗
               </a>
             </div>
 
             <div class="form-actions">
               <button id="createCampaignBtn" type="submit" class="btn btn-primary">
-                Завантажити метадані в IPFS та створити кампанію
+                Створити кампанію
               </button>
             </div>
           </form>
@@ -479,7 +468,7 @@
               </div>
 
               <div class="form-field">
-                <label for="creatorBio">Опис профілю (зберігається в IPFS)</label>
+                <label for="creatorBio">Опис профілю</label>
                 <textarea
                   id="creatorBio"
                   rows="2"
@@ -504,7 +493,7 @@
 
               <div class="pause-control-item">
                 <div>
-                  <strong>Crowdfunding</strong>
+                  <strong>Кампанії та збори</strong>
                   <div id="cfPauseStatus" class="status-inline muted">Стан: завантаження...</div>
                 </div>
                 <button id="toggleCfPauseBtn" type="button" class="btn btn-warning btn-sm">
@@ -514,7 +503,7 @@
 
               <div class="pause-control-item">
                 <div>
-                  <strong>CreatorRegistry</strong>
+                  <strong>Реєстр авторів</strong>
                   <div id="crPauseStatus" class="status-inline muted">Стан: завантаження...</div>
                 </div>
                 <button id="toggleCrPauseBtn" type="button" class="btn btn-secondary btn-sm">
@@ -539,7 +528,7 @@
                   <tr>
                     <th>Ім'я</th>
                     <th>Адреса</th>
-                    <th>Профіль IPFS CID</th>
+                    <th>Профіль</th>
                     <th>Дата реєстрації</th>
                     <th>Статус</th>
                     <th>Дія</th>
@@ -561,14 +550,10 @@
             <div>
               <h2>Історія операцій</h2>
               <p class="muted">
-                Хронологія підтверджених подій платформи у блокчейні.
+                Хронологія підтверджених подій та транзакцій на платформі.
               </p>
             </div>
             <div class="panel-controls">
-              <span id="indexerHealthBadge" class="pill pill-neutral">
-                <span class="dot"></span>
-                <span id="indexerHealthText">Перевірка індексатора...</span>
-              </span>
               <button id="refreshHistoryBtn" type="button" class="btn btn-secondary btn-sm">
                 Оновити
               </button>
@@ -637,6 +622,37 @@
             </div>
           </div>
         </section>
+        <!-- Collapsible Technical Information Section (Closed by Default) -->
+        <details id="techInfoDrawer" class="contracts-drawer tech-info-drawer card">
+          <summary>
+            <span class="drawer-title">Технічна інформація</span>
+            <span id="contractsSummaryHint" class="muted mono">Завантаження...</span>
+          </summary>
+          <div class="tech-info-body">
+            <div class="tech-meta-grid">
+              <div class="contract-item">
+                <span class="tech-meta-label">Мережа та Chain ID</span>
+                <strong id="techNetworkInfo" class="mono small-text">—</strong>
+              </div>
+              <div class="contract-item">
+                <span class="tech-meta-label">Сховище метаданих (IPFS)</span>
+                <strong id="techIpfsInfo" class="small-text">Перевірка...</strong>
+              </div>
+              <div class="contract-item">
+                <span class="tech-meta-label">Стан індексатора</span>
+                <div>
+                  <span id="indexerHealthBadge" class="pill pill-neutral">
+                    <span class="dot"></span>
+                    <span id="indexerHealthText">Перевірка індексатора...</span>
+                  </span>
+                </div>
+              </div>
+            </div>
+            <div id="contractsInfoGrid" class="contracts-grid">
+              <div class="muted">Дані розгортання завантажуються...</div>
+            </div>
+          </div>
+        </details>
       </main>
 
       <footer class="footer">

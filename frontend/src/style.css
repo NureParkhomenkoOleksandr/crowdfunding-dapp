@@ -679,10 +679,15 @@ a:hover {
   color: var(--text-muted);
 }
 
-/* Contracts Drawer */
+/* Technical Information Drawer */
 .contracts-drawer {
   margin-bottom: 20px;
   padding: 12px 18px;
+}
+
+.tech-info-drawer {
+  margin-top: 28px;
+  margin-bottom: 0;
 }
 
 .contracts-drawer summary {
@@ -691,8 +696,9 @@ a:hover {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  font-size: 0.88rem;
+  font-size: 0.86rem;
   font-weight: 600;
+  color: var(--text-secondary);
   list-style: none;
 }
 
@@ -700,13 +706,44 @@ a:hover {
   display: none;
 }
 
+.drawer-title::before {
+  content: "▸";
+  display: inline-block;
+  margin-right: 8px;
+  color: var(--text-muted);
+  transition: transform var(--transition);
+}
+
+.contracts-drawer[open] .drawer-title::before {
+  transform: rotate(90deg);
+}
+
+.tech-info-body {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.tech-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.tech-meta-label {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+}
+
 .contracts-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 12px;
-  margin-top: 14px;
-  padding-top: 14px;
-  border-top: 1px solid var(--border-subtle);
 }
 
 .contract-item {
@@ -880,6 +917,41 @@ a:hover {
   -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
   overflow: hidden;
+}
+
+.campaign-tech-details {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.campaign-tech-details summary {
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+  color: var(--text-muted);
+  list-style: none;
+  user-select: none;
+}
+
+.campaign-tech-details summary::-webkit-details-marker {
+  display: none;
+}
+
+.campaign-tech-details summary::before {
+  content: "▸";
+  display: inline-block;
+  transition: transform var(--transition);
+}
+
+.campaign-tech-details[open] summary::before {
+  transform: rotate(90deg);
+}
+
+.campaign-tech-details[open] summary {
+  margin-bottom: 8px;
+  color: var(--text-secondary);
 }
 
 .cid-bar {
@@ -1256,6 +1328,7 @@ textarea {
   .stats-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+  .tech-meta-grid,
   .contracts-grid {
     grid-template-columns: 1fr;
   }

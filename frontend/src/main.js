@@ -149,6 +149,8 @@ const dom = {
   statNetworkLabel: $("statNetworkLabel"),
   contractsSummaryHint: $("contractsSummaryHint"),
   contractsInfoGrid: $("contractsInfoGrid"),
+  techNetworkInfo: $("techNetworkInfo"),
+  techIpfsInfo: $("techIpfsInfo"),
 
   campaignsTabCount: $("campaignsTabCount"),
   historyTabCount: $("historyTabCount"),
@@ -432,7 +434,7 @@ function scheduleEventDrivenRefresh(eventName) {
   state.eventRefreshTimer = setTimeout(async () => {
     await refreshAllOnChainData();
     await loadOperationHistory();
-    showLiveToast(`Оновлено за подією блокчейну: ${label}`);
+    showLiveToast(`Оновлено: ${label}`);
   }, 400);
 }
 
@@ -564,8 +566,7 @@ function updateNetworkAndWalletUI() {
   } else {
     dom.wrongNetworkBanner.classList.add("hidden");
     dom.networkBadge.className = "pill pill-ok";
-    const modeLabel = state.account ? "" : " (Read-Only)";
-    dom.networkBadgeText.textContent = `${expectedMeta.shortName}${modeLabel}`;
+    dom.networkBadgeText.textContent = expectedMeta.shortName;
   }
 }
 
@@ -575,7 +576,7 @@ async function syncWalletState(requestAccess = false) {
       showTxBanner(
         "error",
         "MetaMask не знайдено",
-        "Встановіть розширення MetaMask у браузері, щоб підписувати транзакції. Поки що застосунок працює у режимі перегляду (Read-Only)."
+        "Встановіть розширення MetaMask у браузері, щоб підписувати транзакції. Поки що застосунок працює у режимі перегляду."
       );
     }
     state.account = null;
@@ -637,7 +638,7 @@ function bindMetaMaskListeners() {
       updateNetworkAndWalletUI();
       await setupReadContracts();
       await refreshAllOnChainData();
-      showLiveToast("Гаманець відключено (режим Read-Only)");
+      showLiveToast("Гаманець відключено (режим перегляду)");
       return;
     }
     await syncWalletState(false);
@@ -708,13 +709,17 @@ async function switchToExpectedNetwork() {
 
 function renderContractsDrawer() {
   if (!state.deployment) return;
-  const { network, chainId, deployBlock, contracts } = state.deployment;
-  dom.contractsSummaryHint.textContent = `${network} (chainId ${chainId}, block #${deployBlock ?? 0})`;
+  const { chainId, deployBlock, contracts } = state.deployment;
+  const netMeta = getNetworkMeta(chainId);
+  dom.contractsSummaryHint.textContent = `${netMeta.name} • Chain ID ${chainId}`;
+  if (dom.techNetworkInfo) {
+    dom.techNetworkInfo.textContent = `${netMeta.name} (Chain ID ${chainId}) • Блок #${deployBlock ?? 0}`;
+  }
 
   const entries = [
     { key: "Crowdfunding", label: "Crowdfunding (Головний)" },
-    { key: "CreatorRegistry", label: "CreatorRegistry (Автори)" },
-    { key: "RewardToken", label: "RewardToken (ERC-20 CFR)" },
+    { key: "CreatorRegistry", label: "CreatorRegistry (Реєстр авторів)" },
+    { key: "RewardToken", label: "RewardToken (Токен CFR)" },
   ];
 
   dom.contractsInfoGrid.innerHTML = entries
@@ -787,7 +792,7 @@ function renderOverviewStats() {
   dom.campaignsTabCount.textContent = String(state.totalCampaigns);
   dom.statCreators.textContent = String(state.totalCreators);
   dom.statRewardRate.textContent = `${state.rewardRate.toString()} ${state.tokenSymbol}`;
-  dom.statNetworkLabel.textContent = `${netMeta.name} (${netMeta.chainId})`;
+  dom.statNetworkLabel.textContent = netMeta.name;
 
   if (state.cfPaused) {
     dom.statContractStatus.textContent = "На паузі";
@@ -818,7 +823,7 @@ function renderOverviewStats() {
     ? "btn btn-success btn-sm"
     : "btn btn-secondary btn-sm";
 
-  dom.deadlineHint.textContent = `Актуальний час блокчейну: ${formatTimestamp(state.chainTimestamp)}. Дедлайн має бути пізніше.`;
+  dom.deadlineHint.textContent = `Поточний час мережі: ${formatTimestamp(state.chainTimestamp)}. Дедлайн має бути пізніше.`;
 }
 
 // ============================================================================
@@ -959,7 +964,7 @@ function renderCampaignsGrid() {
       <div class="empty-state card">
         <h3>Кампаній поки що немає</h3>
         <p class="mt-16">
-          Зареєструйте автора у вкладці «Адміністрування» та створіть першу кампанію з метаданими в IPFS.
+          Зареєструйте автора у вкладці «Адміністрування» та створіть першу кампанію.
         </p>
       </div>
     `;
@@ -994,7 +999,7 @@ function renderCampaignCard(c) {
 
   const title = c.metadata?.title || `Кампанія #${c.id}`;
   const description =
-    c.metadata?.description || "Не вдалося завантажити опис кампанії з IPFS.";
+    c.metadata?.description || "Опис кампанії тимчасово недоступний.";
   const category = c.metadata?.category || "Загальне";
   const cidUrl = getIpfsGatewayUrl(c.metadataCid);
 
@@ -1233,17 +1238,6 @@ function renderCampaignCard(c) {
 
       <p class="campaign-desc">${escapeHtml(description)}</p>
 
-      <div class="cid-bar">
-        <div class="cid-left">
-          <span class="badge badge-ipfs">IPFS</span>
-          <span class="cid-value mono" title="${escapeHtml(c.metadataCid)}">${escapeHtml(c.metadataCid)}</span>
-        </div>
-        <div class="cid-actions">
-          <button type="button" class="icon-btn" data-copy="${escapeHtml(c.metadataCid)}">CID</button>
-          <a href="${escapeHtml(cidUrl)}" target="_blank" rel="noopener noreferrer" class="icon-btn">JSON ↗</a>
-        </div>
-      </div>
-
       <div class="progress-block">
         <div class="progress-header">
           <span class="progress-amounts">
@@ -1279,6 +1273,20 @@ function renderCampaignCard(c) {
       </div>
 
       ${userBoxHtml}
+
+      <details class="campaign-tech-details">
+        <summary>Технічні деталі</summary>
+        <div class="cid-bar">
+          <div class="cid-left">
+            <span class="badge badge-ipfs">IPFS</span>
+            <span class="cid-value mono" title="${escapeHtml(c.metadataCid)}">${escapeHtml(c.metadataCid)}</span>
+          </div>
+          <div class="cid-actions">
+            <button type="button" class="icon-btn" data-copy="${escapeHtml(c.metadataCid)}">Копіювати CID</button>
+            <a href="${escapeHtml(cidUrl)}" target="_blank" rel="noopener noreferrer" class="icon-btn">Метадані ↗</a>
+          </div>
+        </div>
+      </details>
 
       <div class="campaign-actions">
         ${actionsHtml}
@@ -1316,8 +1324,8 @@ async function loadCreatorsList() {
               <button type="button" class="icon-btn" data-copy="${escapeHtml(creator.account)}">Копіювати</button>
             </td>
             <td>
-              <a href="${escapeHtml(cidUrl)}" target="_blank" rel="noopener noreferrer" class="mono small-text" title="${escapeHtml(creator.metadataCid)}">
-                ${escapeHtml(shortHash(creator.metadataCid))} ↗
+              <a href="${escapeHtml(cidUrl)}" target="_blank" rel="noopener noreferrer" class="small-text" title="${escapeHtml(creator.metadataCid)}">
+                Переглянути ↗
               </a>
             </td>
             <td>${escapeHtml(formatTimestamp(creator.registeredAt))}</td>
@@ -1358,7 +1366,7 @@ function formatEventDetails(evt) {
   const args = evt.args || {};
   switch (evt.eventName) {
     case "CampaignCreated":
-      return `Ціль: ${formatEth(args.goal || 0, 4)} ETH • CID: ${shortHash(args.metadataCid || "")}`;
+      return `Ціль: ${formatEth(args.goal || 0, 4)} ETH`;
     case "ContributionReceived":
       return `Внесок: ${formatEth(args.amount || 0, 4)} ETH (зібрано: ${formatEth(args.totalRaised || 0, 4)} ETH)`;
     case "CampaignFinalized": {
@@ -1372,17 +1380,17 @@ function formatEventDetails(evt) {
     case "RewardClaimed":
       return `Винагорода: ${formatTokens(args.rewardAmount || 0, 2)} ${state.tokenSymbol}`;
     case "RewardsMinted":
-      return `Викарбувано: ${formatTokens(args.amount || 0, 2)} ${state.tokenSymbol}`;
+      return `Нараховано: ${formatTokens(args.amount || 0, 2)} ${state.tokenSymbol}`;
     case "CreatorRegistered":
-      return `Автор «${args.name || "—"}» • CID: ${shortHash(args.metadataCid || "")}`;
+      return `Автор «${args.name || "—"}»`;
     case "CreatorStatusUpdated":
       return `Новий статус: ${args.active ? "Активний" : "Деактивований"}`;
     case "CreatorMetadataUpdated":
-      return `Новий CID: ${shortHash(args.metadataCid || "")}`;
+      return "Оновлено дані профілю автора";
     case "Paused":
-      return `Контракт ${evt.contractName} поставлено на паузу`;
+      return "Роботу платформи тимчасово призупинено";
     case "Unpaused":
-      return `Роботу контракту ${evt.contractName} відновлено`;
+      return "Роботу платформи відновлено";
     default: {
       const entries = Object.entries(args)
         .slice(0, 3)
@@ -1399,13 +1407,20 @@ async function loadOperationHistory() {
     const health = await fetchIndexerHealth();
     dom.indexerHealthBadge.className = "pill pill-ok";
     const syncedBlock = health.lastSyncedBlock ?? health.syncedBlock ?? "—";
-    const ipfsSuffix = health.ipfsMode
-      ? ` • IPFS: ${health.ipfsIsReal ? "підключено" : "локально"}`
-      : "";
-    dom.indexerHealthText.textContent = `Індексатор активний (блок #${syncedBlock}${ipfsSuffix})`;
+    dom.indexerHealthText.textContent = `Індексатор активний (блок #${syncedBlock})`;
+    if (dom.techIpfsInfo) {
+      dom.techIpfsInfo.textContent = health.ipfsMode
+        ? health.ipfsIsReal
+          ? `IPFS ${health.ipfsMode} • підключено`
+          : "IPFS • локальний шлюз"
+        : "IPFS • підключено";
+    }
   } catch {
     dom.indexerHealthBadge.className = "pill pill-error";
-    dom.indexerHealthText.textContent = `Індексатор офлайн (${INDEXER_URL})`;
+    dom.indexerHealthText.textContent = "Індексатор офлайн";
+    if (dom.techIpfsInfo) {
+      dom.techIpfsInfo.textContent = "IPFS • недоступно";
+    }
   }
 
   // 2. Fetch Events
@@ -1418,7 +1433,7 @@ async function loadOperationHistory() {
     const events = Array.isArray(result.events) ? result.events : [];
     const total = Number(result.totalIndexed ?? result.total ?? events.length);
     dom.historyTabCount.textContent = String(total);
-    dom.historyMetaSummary.textContent = `Показано ${events.length} із ${total} індексованих подій • Останній синхронізований блок: #${result.lastSyncedBlock ?? "—"}`;
+    dom.historyMetaSummary.textContent = `Показано ${events.length} із ${total} операцій • Блок #${result.lastSyncedBlock ?? "—"}`;
 
     if (!events.length) {
       dom.eventsTableBody.innerHTML = `
@@ -1446,7 +1461,6 @@ async function loadOperationHistory() {
             </td>
             <td>
               <div><strong>${escapeHtml(ukLabel)}</strong></div>
-              <div class="muted small-text mono">${escapeHtml(evt.contractName)}</div>
             </td>
             <td>${campaignBadge}</td>
             <td>
@@ -1474,7 +1488,7 @@ async function loadOperationHistory() {
       .join("");
   } catch (err) {
     dom.historyMetaSummary.textContent =
-      "Не вдалося отримати дані від індексатора подій.";
+      "Не вдалося завантажити історію операцій.";
     dom.eventsTableBody.innerHTML = `
       <tr>
         <td colspan="6" class="table-empty">
@@ -1613,7 +1627,7 @@ async function handleCreateCampaignSubmit(event) {
 
   // Step 1: Upload campaign metadata to IPFS to obtain CIDv1
   dom.createCampaignBtn.disabled = true;
-  showTxBanner("pending", "Завантаження в IPFS", "Зберігаємо JSON-метадані кампанії в IPFS...");
+  showTxBanner("pending", "Підготовка кампанії", "Зберігаємо дані кампанії...");
 
   let ipfsResult;
   try {
@@ -1623,7 +1637,7 @@ async function handleCreateCampaignSubmit(event) {
     dom.ipfsPreviewBox.classList.remove("hidden");
   } catch (err) {
     dom.createCampaignBtn.disabled = false;
-    showTxBanner("error", "Помилка IPFS", decodeError(err, state.contractInterfaces));
+    showTxBanner("error", "Помилка збереження даних", decodeError(err, state.contractInterfaces));
     return;
   }
 
@@ -1678,7 +1692,7 @@ async function handleRegisterCreatorSubmit(event) {
   }
 
   dom.registerCreatorBtn.disabled = true;
-  showTxBanner("pending", "Підготовка профілю IPFS", "Створюємо IPFS CID для профілю автора...");
+  showTxBanner("pending", "Підготовка профілю", "Зберігаємо дані профілю автора...");
 
   let cid;
   try {
@@ -1690,7 +1704,7 @@ async function handleRegisterCreatorSubmit(event) {
     cid = uploaded.cid;
   } catch (err) {
     dom.registerCreatorBtn.disabled = false;
-    showTxBanner("error", "Помилка IPFS", decodeError(err, state.contractInterfaces));
+    showTxBanner("error", "Помилка збереження профілю", decodeError(err, state.contractInterfaces));
     return;
   }
 
@@ -1780,9 +1794,10 @@ async function handleToggleCreatorStatus(address, nextStatusBool) {
 
 async function handleTogglePause(contractName) {
   const isCurrentlyPaused = contractName === "Crowdfunding" ? state.cfPaused : state.crPaused;
+  const targetLabel = contractName === "Crowdfunding" ? "кампаній" : "реєстру авторів";
   const label = isCurrentlyPaused
-    ? `Відновлення роботи ${contractName}`
-    : `Аварійна пауза ${contractName}`;
+    ? `Відновлення роботи ${targetLabel}`
+    : `Аварійна пауза ${targetLabel}`;
 
   await runTransaction(label, () => {
     const contract = getWriteContract(contractName);

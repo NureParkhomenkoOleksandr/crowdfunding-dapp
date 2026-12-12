@@ -10,7 +10,7 @@ export async function fetchIndexerHealth() {
     cache: "no-store",
   });
   if (!response.ok) {
-    throw new Error(`Індексатор недоступний (HTTP ${response.status})`);
+    throw new Error(`Сервіс історії операцій тимчасово недоступний (HTTP ${response.status})`);
   }
   return response.json();
 }
@@ -43,7 +43,7 @@ export async function fetchIndexedEvents(filters = {}) {
 
   if (!response.ok) {
     throw new Error(
-      `Помилка завантаження історії подій (HTTP ${response.status}). Перевірте, чи запущено індексатор.`
+      `Не вдалося завантажити історію операцій (HTTP ${response.status}).`
     );
   }
 
@@ -77,7 +77,7 @@ export async function uploadMetadataToIpfs(payload) {
   if (!response.ok || !body?.cid) {
     const serverErr = body?.error || `HTTP ${response.status}`;
     throw new Error(
-      `Не вдалося завантажити метадані в IPFS (${serverErr}). Перевірте доступність сервісу IPFS.`
+      `Не вдалося зберегти дані кампанії (${serverErr}). Спробуйте повторити спробу пізніше.`
     );
   }
 

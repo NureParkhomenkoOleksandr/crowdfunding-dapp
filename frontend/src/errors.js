@@ -95,7 +95,7 @@ function translateCustomError(name, args = []) {
 
     // OpenZeppelin ReentrancyGuard
     case "ReentrancyGuardReentrantCall":
-      return "Заблоковано спробу повторного входу (Reentrancy). Операцію відхилено захистом контракту.";
+      return "Операцію відхилено системою захисту платформи.";
 
     // CreatorRegistry & RewardToken shared errors
     case "ZeroAddress":
@@ -105,7 +105,7 @@ function translateCustomError(name, args = []) {
     case "EmptyName":
       return "Ім'я автора не може бути порожнім.";
     case "EmptyMetadataCid":
-      return "IPFS CID метаданих не може бути порожнім. Спочатку завантажте метадані в IPFS.";
+      return "Дані профілю або кампанії не можуть бути порожніми.";
     case "CreatorAlreadyRegistered":
       return "Ця адреса вже зареєстрована у реєстрі авторів.";
     case "CreatorNotFound":
@@ -119,13 +119,13 @@ function translateCustomError(name, args = []) {
     case "NotActiveCreator":
       return "Створювати кампанії може лише зареєстрований та активний автор.";
     case "InvalidGoal":
-      return "Цільова сума збору має бути більшою за 0 ETH і не перевищувати ліміт контракту.";
+      return "Цільова сума збору має бути більшою за 0 ETH.";
     case "InvalidDeadline":
-      return "Дедлайн кампанії має бути у майбутньому (пізніше поточного часу блокчейну).";
+      return "Дедлайн кампанії має бути у майбутньому.";
     case "CampaignNotFound":
       return args?.length
-        ? `Кампанію #${args[0]} не знайдено у смарт-контракті.`
-        : "Вказану кампанію не знайдено у смарт-контракті.";
+        ? `Кампанію #${args[0]} не знайдено.`
+        : "Вказану кампанію не знайдено.";
     case "InvalidCampaignState":
       if (args?.length >= 3) {
         return `Кампанія #${args[0]} перебуває у стані «${formatState(args[2])}», тоді як для цієї дії потрібен стан «${formatState(args[1])}».`;
@@ -139,7 +139,7 @@ function translateCustomError(name, args = []) {
     case "ZeroContribution":
       return "Сума внеску повинна бути більшою за 0 ETH.";
     case "AmountExceedsLimit":
-      return "Сума внеску перевищує максимально допустимий ліміт зберігання контракту.";
+      return "Сума внеску перевищує максимально допустиме значення.";
     case "CampaignStillActive":
       return "Кампанія ще триває: фіналізація можлива лише після настання дедлайну.";
     case "NotCampaignCreator":
@@ -164,7 +164,7 @@ function translateCustomError(name, args = []) {
       return "Некоректна адреса отримувача токенів CFR.";
 
     default:
-      return `Смарт-контракт відхилив операцію (${name}).`;
+      return "Операцію відхилено умовами платформи.";
   }
 }
 
