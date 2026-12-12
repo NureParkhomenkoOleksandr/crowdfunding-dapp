@@ -18,9 +18,9 @@ flowchart LR
     UI -->|"POST /api/ipfs & GET /ipfs/:cid"| IDX
     UI -->|"GET /api/events"| IDX
     IDX -->|"Pin / Fetch by CIDv1"| IPFS
-    IDX -->|"queryFilter + Live Polling"| CF
-    IDX -->|"queryFilter + Live Polling"| CR
-    IDX -->|"queryFilter + Live Polling"| RT
+    IDX -->|"provider.getLogs + Live Polling"| CF
+    IDX -->|"provider.getLogs + Live Polling"| CR
+    IDX -->|"provider.getLogs + Live Polling"| RT
     CF -->|"ICreatorRegistry.isActiveCreator()"| CR
     CF -->|"IRewardToken.mint()"| RT
 ```
@@ -33,7 +33,7 @@ flowchart LR
 
 | Роль | Технічний механізм | Як призначається | Дозволені дії | Перевірка повноважень |
 |---|---|---|---|---|
-| **Адміністратор (Admin)** | `DEFAULT_ADMIN_ROLE` у `CreatorRegistry`, `RewardToken`, `Crowdfunding` | Призначається адресі `admin` у конструкторах контрактів при розгортанні | Реєстрація/деактивація авторів, призначення ролей (`PAUSER_ROLE`, `MINTER_ROLE`), аварійна зупинка та відновлення контрактів (`pause`/`unpause`) | Модифікатор `onlyRole(DEFAULT_ADMIN_ROLE)` |
+| **Адміністратор (Admin)** | `DEFAULT_ADMIN_ROLE` у `CreatorRegistry`, `RewardToken`, `Crowdfunding` | Призначається адресі `admin` у конструкторах контрактів при розгортанні | Реєстрація/деактивація авторів, призначення ролей (`PAUSER_ROLE`, `MINTER_ROLE`), аварійна зупинка `RewardToken` (`pause`/`unpause` у `Crowdfunding` та `CreatorRegistry` виконується через `PAUSER_ROLE`, надану адміністратору) | Модифікатор `onlyRole(DEFAULT_ADMIN_ROLE)` |
 | **Автор кампанії (Creator)** | `CREATOR_ROLE` + `CreatorProfile.active == true` у `CreatorRegistry` | Призначається адміністратором через `CreatorRegistry.registerCreator(creator, name, metadataCid)` | Створення кампаній у `Crowdfunding`, оновлення власного CID профілю, виведення зібраних коштів (`withdrawFunds`) власної успішної кампанії | `creatorRegistry.isActiveCreator(msg.sender)` при створенні; `msg.sender == campaign.creator` при виведенні |
 | **Вкладник (Backer)** | Динамічна доменна роль на основі ончейн-внеску `contributions[campaignId][account] > 0` | Набувається будь-яким зовнішнім акаунтом автоматично після виклику `contribute(campaignId)` | Внесення ETH до активної кампанії, фіналізація кампанії після дедлайну, повернення власного внеску (`claimRefund`) у проваленій кампанії, отримання ERC-20 винагороди (`claimReward`) в успішній кампанії | Перевірка `contributions[campaignId][msg.sender] > 0` та `!rewardClaimed[campaignId][msg.sender]` |
 | **Оператор паузи (Pauser)** | `PAUSER_ROLE` у `Crowdfunding` та `CreatorRegistry` | Надається адміністратору при розгортанні, може бути делегована окремій адресі | Аварійна зупинка (`pause`) та відновлення (`unpause`) критичних функцій | Модифікатор `onlyRole(PAUSER_ROLE)` |
@@ -118,6 +118,6 @@ stateDiagram-v2
 
 ### 6.2. Мінімальний індексатор подій
 - Легковагий сервіс на Node.js + ethers.js v6 без надлишкової СУБД (in-memory індекс + JSON-чекпоінт `.indexer-state.json`).
-- Підтримує історичний backfill (`queryFilter` чанками блоків) та регулярне опитування нових блоків.
+- Підтримує історичний backfill (`provider.getLogs` чанками по 2000 блоків) та регулярне опитування нових блоків.
 - Гарантує відсутність дублікатів завдяки ключу дедуплікації `${transactionHash}:${logIndex}`.
 - Надає HTTP API `GET /api/events` (з фільтрами `campaignId`, `eventName`, `actor`, `limit`), яке відображається в панелі «Історія операцій» у вебінтерфейсі.

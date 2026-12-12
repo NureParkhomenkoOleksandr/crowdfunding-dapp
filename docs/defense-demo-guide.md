@@ -58,7 +58,7 @@ npm run frontend:dev
 
 ### Режим B — Публічна тестова мережа Ethereum Sepolia (`sepolia`, `chainId: 11155111`)
 
-Передумова: виконано етап **PZ2-04** (`npm run deploy:sepolia` за посібником `docs/sepolia-deployment-guide.md`), створено `deployments/sepolia.json` і `frontend/public/deployments.json`, налаштовано `IPFS_MODE=pinata` (або `kubo`).
+Етап **PZ2-04** уже виконано: усі 3 контракти розгорнуто у Sepolia (блок `12322074`, `deployments/sepolia.json`) та верифіковано в Etherscan V2; контейнер `crowdfund-ipfs-kubo` (`ipfs/kubo:v0.43.1`, мережевий режим) запускається командою `docker compose -f docker-compose.ipfs.yml up -d`.
 
 **Термінал 1 — Індексатор подій та IPFS-сервіс проти Sepolia:**
 

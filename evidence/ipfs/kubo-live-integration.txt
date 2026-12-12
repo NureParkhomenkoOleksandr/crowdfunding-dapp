@@ -1,13 +1,13 @@
 === CrowdFund dApp — Real IPFS Kubo Live Integration Evidence ===
-Verified At:       2026-12-11T21:54:36.381Z
+Verified At:       2026-12-12T12:37:25.881Z
 IPFS Mode:         kubo (isRealIpfs=true)
-Kubo Agent:        kubo/0.43.1
-Kubo Peer ID:      12D3KooWNguXuPRr4cqpB9qLng3vYHUus9SNmQCd15RbqMrvRNLP
+Kubo Agent:        kubo/0.43.1/acc53c0/docker
+Kubo Peer ID:      12D3KooWGzrCJdmoEek2NvZCteKXJuLmw8UdbPGNZKAhQLnmhUdU
 Kubo API URL:      http://127.0.0.1:5001
 Kubo Gateway URL:  http://127.0.0.1:8088/ipfs
-Uploaded CIDv1:    bafkreibkremjej6w56t4n3kb3624veecfoc7bjkkquohhrm4pvqcunfzgq
+Uploaded CIDv1:    bafkreih65rnvi5ex7azigo3bp4uz2ftnjeu4jd7hacun4mvryerc36army
 Pin Status:        pinned (recursive)
 Payload Size:      258 bytes
-Gateway Fetch:     PASS (http://127.0.0.1:8088/ipfs/bafkreibkremjej6w56t4n3kb3624veecfoc7bjkkquohhrm4pvqcunfzgq)
+Gateway Fetch:     PASS (http://127.0.0.1:8088/ipfs/bafkreih65rnvi5ex7azigo3bp4uz2ftnjeu4jd7hacun4mvryerc36army)
 RPC /api/v0/cat:   PASS (SHA-256 CIDv1 match)
 Overall Status:    PASSED
